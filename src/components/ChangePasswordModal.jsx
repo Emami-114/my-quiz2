@@ -5,7 +5,7 @@ import {
   hasCustomPassword,
 } from "../services/authService";
 
-export default function ChangePasswordModal({ isOpen, onClose, lang = "de" }) {
+export default function ChangePasswordModal({ isOpen, onClose, lang = "en" }) {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");

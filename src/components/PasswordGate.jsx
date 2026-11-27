@@ -5,7 +5,7 @@ import {
   hasCustomPassword,
 } from "../services/authService";
 
-export default function PasswordGate({ onSuccess, lang = "de" }) {
+export default function PasswordGate({ onSuccess, lang = "en" }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);

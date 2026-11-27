@@ -6,6 +6,7 @@ import networkplusData from "./networkplus.json";
 import secplusData from "./secplus.json";
 import pentestData from "./pentest-plus.json";
 import examtopicData from "./examtopic.json";
+import sc200Data from "./sc200.json";
 import PasswordGate from "./components/PasswordGate";
 import ChangePasswordModal from "./components/ChangePasswordModal";
 import { isAuthenticated, logout } from "./services/authService";
@@ -93,6 +94,16 @@ const TOPIC_CONFIGS = [
     data: examtopicData,
   },
   {
+    id: "sc200",
+    nameDe: "SC-200",
+    nameEn: "SC-200",
+    sub: "MS Security Ops",
+    icon: "🔷",
+    accent: "from-blue-500 to-indigo-600",
+    borderActive: "border-blue-500 shadow-blue-500/30",
+    data: sc200Data,
+  },
+  {
     id: "all",
     nameDe: "Alle Fragen (Zufall)",
     nameEn: "All Questions (Random)",
@@ -138,14 +149,31 @@ function normalizeQuestions(topicId, shuffle = false) {
   return shuffle ? shuffleArray(list) : list;
 }
 
+const ACTIVE_TOPIC_STORAGE_KEY = "activeTopic";
+
+function getSavedTopic() {
+  try {
+    const saved = localStorage.getItem(ACTIVE_TOPIC_STORAGE_KEY);
+    if (saved && TOPIC_CONFIGS.some((t) => t.id === saved)) {
+      return saved;
+    }
+  } catch {
+    // Ignore localStorage access errors
+  }
+  return "core1";
+}
+
 export default function Quiz() {
-  const [activeTopic, setActiveTopic] = useState("core1");
-  const [questions, setQuestions] = useState(() => normalizeQuestions("core1", false));
+  const [activeTopic, setActiveTopic] = useState(() => getSavedTopic());
+  const [questions, setQuestions] = useState(() => {
+    const initialTopic = getSavedTopic();
+    return normalizeQuestions(initialTopic, initialTopic === "all");
+  });
   const [current, setCurrent] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState([]);
   const [score, setScore] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
-  const [lang, setLang] = useState("de"); // "de" oder "en"
+  const [lang, setLang] = useState("en"); // "en" or "de"
   const [isUnlocked, setIsUnlocked] = useState(() => isAuthenticated());
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [answeredIds, setAnsweredIds] = useState([]);
@@ -162,6 +190,13 @@ export default function Quiz() {
   // Switch to a new topic (or "all")
   const switchTopic = useCallback((topicId) => {
     setActiveTopic(topicId);
+    try {
+      if (TOPIC_CONFIGS.some((t) => t.id === topicId)) {
+        localStorage.setItem(ACTIVE_TOPIC_STORAGE_KEY, topicId);
+      }
+    } catch {
+      // Ignore localStorage access errors
+    }
     // If 'all' is chosen, it is ALWAYS randomized. If single topic, randomize only if isRandom is active.
     const newQuestions = normalizeQuestions(topicId, topicId === "all" || isRandom);
     setQuestions(newQuestions);
