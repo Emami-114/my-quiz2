@@ -1,0 +1,838 @@
+[
+  {
+    "id": 1,
+    "de": {
+      "frage": "Sie müssen die Abfrage für fehlgeschlagene Anmeldungen vervollständigen, um die technischen Anforderungen zu erfüllen.\n\nWo finden Sie den Spaltennamen für die where-Klausel?",
+      "optionen": {
+        "A": "In den Sicherheitswarnungen in Azure Security Center",
+        "B": "Im Aktivitätsprotokoll in Azure",
+        "C": "In Azure Advisor",
+        "D": "Im Abfragefenster des Log Analytics-Arbeitsbereichs"
+      },
+      "antwort": "D",
+      "erklärung": "Die Abfrage der Fallstudie filtert bereits nach fehlgeschlagenen Anmeldungen. Für die zweite where-Klausel benötigen Sie Angaben zum Land des Anmeldeversuchs. Öffnen Sie im Log Analytics-Arbeitsbereich die Protokolle und klappen Sie im Bereich „Tabellen“ die Tabelle BehaviorAnalytics auf. Dort sehen Sie die verfügbaren Spaltennamen."
+    },
+    "en": {
+      "question": "You need to complete the query for failed sign-ins to meet the technical requirements.\n\nWhere can you find the column name to complete the where clause?",
+      "options": {
+        "A": "Security alerts in Azure Security Center",
+        "B": "Activity log in Azure",
+        "C": "Azure Advisor",
+        "D": "the query windows of the Log Analytics workspace"
+      },
+      "answer": "D",
+      "explanation": "The case study query already filters for failed sign-ins. The second where clause needs information about the country of the sign-in attempt. Open Logs in the Log Analytics workspace and expand BehaviorAnalytics in the Tables pane to see the available column names."
+    }
+  },
+  {
+    "id": 2,
+    "label": "2-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFG"],
+    "image": "sc-200/2-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen Azure-Sentinel-Abfragen für Contoso und Fabrikam implementieren, um die technischen Anforderungen zu erfüllen.\n\nWas sollte die Lösung enthalten? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Wie viele Log Analytics-Arbeitsbereiche sind im Azure-Abonnement von Fabrikam mindestens erforderlich? (A–D)\n2. Welches Abfrageelement benötigen Sie, um Daten mandantenübergreifend zu korrelieren? (E–G)",
+      "optionen": {
+        "A": "0",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "E": "extend",
+        "F": "project",
+        "G": "workspace"
+      },
+      "antwort": "B, G",
+      "erklärung": "1. Fabrikam benötigt einen eigenen Log Analytics-Arbeitsbereich für die mandantenspezifischen Azure-AD-Protokolle. Gefragt ist nur nach Fabrikams Abonnement. Der Arbeitsbereich von Contoso zählt deshalb nicht mit.\n\n2. Mit workspace() kann die Abfrage auf Tabellen im jeweils anderen Arbeitsbereich zugreifen. extend fügt berechnete Spalten hinzu und project wählt Spalten aus."
+    },
+    "en": {
+      "question": "You need to implement Azure Sentinel queries for Contoso and Fabrikam to meet the technical requirements.\n\nWhat should you include in the solution? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Minimum number of Log Analytics workspaces required in the Azure subscription of Fabrikam (A–D)\n2. Query element required to correlate data between tenants (E–G)",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "E": "extend",
+        "F": "project",
+        "G": "workspace"
+      },
+      "answer": "B, G",
+      "explanation": "1. Fabrikam needs one Log Analytics workspace of its own to collect tenant-level Azure AD logs. The question asks only about Fabrikam's subscription, so Contoso's workspace does not count.\n\n2. The workspace() expression lets the query reference tables in the other workspace. extend adds calculated columns and project selects columns."
+    }
+  },
+  {
+    "id": 3,
+    "de": {
+      "frage": "Sie müssen aktive Angriffe eindämmen, um die technischen Anforderungen zu erfüllen.\n\nWas sollten Sie in die Lösung aufnehmen?",
+      "optionen": {
+        "A": "Azure Automation-Runbooks",
+        "B": "Azure Logic Apps",
+        "C": "Azure Functions",
+        "D": "Azure Sentinel-Livestreams"
+      },
+      "antwort": "B",
+      "erklärung": "Contoso möchte mit Azure Sentinel schnell auf aktive Angriffe reagieren. Sentinel-Playbooks basieren auf Azure Logic Apps. Eine Automatisierungsregel kann bei einem passenden Vorfall ein Playbook starten, das beispielsweise ein kompromittiertes Benutzerkonto sperrt."
+    },
+    "en": {
+      "question": "You need to remediate active attacks to meet the technical requirements.\n\nWhat should you include in the solution?",
+      "options": {
+        "A": "Azure Automation runbooks",
+        "B": "Azure Logic Apps",
+        "C": "Azure Functions",
+        "D": "Azure Sentinel livestreams"
+      },
+      "answer": "B",
+      "explanation": "Contoso needs to respond quickly to active attacks using Azure Sentinel. Sentinel playbooks run on Azure Logic Apps. When an incident matches an automation rule, the rule can launch a playbook to take action, such as disabling a compromised user account."
+    }
+  },
+  {
+    "id": 4,
+    "label": "4-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/4-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen eine Advanced-Hunting-Abfrage erstellen, um den Verdacht der Geschäftsleitung zu untersuchen. Gesucht sind Dateien in den von Microsoft Defender for Cloud Apps überwachten Anwendungen, für die in den letzten 48 Stunden insgesamt mehr als fünf Aktivitäten erfasst wurden.\n\nWie vervollständigen Sie die Abfrage? Wählen Sie für die Tabelle [1] eine Option aus A–C und für die Aggregation [2] eine Option aus D–F. Jede richtige Auswahl zählt einen Punkt.\n\n[1]\n| where Timestamp > ago(2d)\n| where ObjectType =~ \"File\" and isnotempty(ObjectId)\n| summarize activityCount = [2] by ApplicationId, AppInstanceId, ObjectId\n| where activityCount > 5",
+      "optionen": {
+        "A": "CloudAppEvents",
+        "B": "DeviceFileEvents",
+        "C": "DeviceProcessEvents",
+        "D": "avg()",
+        "E": "count()",
+        "F": "sum()"
+      },
+      "antwort": "A, E",
+      "erklärung": "CloudAppEvents enthält die Aktivitäten der überwachten Cloud-Apps. DeviceFileEvents erfasst Dateiaktivitäten auf Endgeräten. count() zählt die Ereignisse pro Datei innerhalb einer App-Instanz. Drei Zugriffe und drei Downloads derselben Datei ergeben zusammen sechs Aktivitäten. Eine zusätzliche Gruppierung nach Aktion oder Benutzer könnte dazu führen, dass die Datei den Schwellenwert verfehlt."
+    },
+    "en": {
+      "question": "You need to create an advanced hunting query to investigate the executive team issue. Identify files in applications monitored by Microsoft Defender for Cloud Apps that had more than five activities in total during the past 48 hours.\n\nHow should you complete the query? Select one option from A–C for the table [1] and one from D–F for the aggregation [2]. Each correct selection is worth one point.\n\n[1]\n| where Timestamp > ago(2d)\n| where ObjectType =~ \"File\" and isnotempty(ObjectId)\n| summarize activityCount = [2] by ApplicationId, AppInstanceId, ObjectId\n| where activityCount > 5",
+      "options": {
+        "A": "CloudAppEvents",
+        "B": "DeviceFileEvents",
+        "C": "DeviceProcessEvents",
+        "D": "avg()",
+        "E": "count()",
+        "F": "sum()"
+      },
+      "answer": "A, E",
+      "explanation": "CloudAppEvents records activities in monitored cloud apps. DeviceFileEvents records file activity on endpoints. count() counts events per file within each app instance. Three accesses and three downloads of the same file add up to six activities. Grouping by action or user as well could split those events into groups that fall below the threshold."
+    }
+  },
+  {
+    "id": 5,
+    "de": {
+      "frage": "Sie müssen eine Lösung empfehlen, die die technischen Anforderungen für die virtuellen Computer in Azure erfüllt.\n\nWas sollten Sie in die Empfehlung aufnehmen?",
+      "optionen": {
+        "A": "Just-in-Time-Zugriff (JIT)",
+        "B": "Azure Defender",
+        "C": "Azure Firewall",
+        "D": "Azure Application Gateway"
+      },
+      "antwort": "B",
+      "erklärung": "Contoso möchte bei Brute-Force-Angriffen auf Azure-VMs gewarnt werden. Azure Defender bietet diese Bedrohungserkennung für virtuelle Computer. Heute gehört sie zu Microsoft Defender for Servers in Microsoft Defender for Cloud. Der JIT-Zugriff begrenzt, wann Verwaltungsports wie RDP oder SSH erreichbar sind. Allein erfüllt er die Anforderung an die Warnmeldungen nicht."
+    },
+    "en": {
+      "question": "You need to recommend a solution to meet the technical requirements for the Azure virtual machines. What should you include in the recommendation?",
+      "options": {
+        "A": "just-in-time (JIT) access",
+        "B": "Azure Defender",
+        "C": "Azure Firewall",
+        "D": "Azure Application Gateway"
+      },
+      "answer": "B",
+      "explanation": "Contoso needs alerts for brute-force attacks on Azure VMs. Azure Defender provides this threat detection for virtual machines. Today, this capability is part of Microsoft Defender for Servers in Microsoft Defender for Cloud. JIT access limits when management ports such as RDP or SSH are accessible. On its own, it does not meet the alerting requirement."
+    }
+  },
+  {
+    "id": 6,
+    "label": "6-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/6-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen für Fabrikam Maßnahmen zur Behebung der von Azure Defender gemeldeten Bedrohungen empfehlen.\n\nWelche Maßnahme empfehlen Sie für jede Bedrohung? Wählen Sie je eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Interne Bedrohung (A–C)\n2. Externe Bedrohung (D–F)\n\nAnnahme für diese Aufgabe: Der Schlüsseltresor verwendet das klassische Berechtigungsmodell mit Zugriffsrichtlinien.",
+      "optionen": {
+        "A": "Dem Schlüsseltresor Ressourcensperren hinzufügen.",
+        "B": "Die Zugriffsrichtlinien des Schlüsseltresors ändern.",
+        "C": "Die Einstellungen der rollenbasierten Zugriffssteuerung (RBAC) für den Schlüsseltresor ändern.",
+        "D": "Azure Firewall implementieren.",
+        "E": "Die Firewalleinstellungen des Schlüsseltresors ändern.",
+        "F": "Die Netzwerksicherheitsgruppen (NSGs) ändern."
+      },
+      "antwort": "B, E",
+      "erklärung": "Intern (B): Bei einer möglicherweise kompromittierten Azure-AD-Anwendung von Fabrikam entziehen Sie der Anwendung über die Zugriffsrichtlinie den Zugriff auf die Daten des Schlüsseltresors. Die ursprüngliche Fallstudie nennt das Berechtigungsmodell nicht. Verwendet der Tresor Azure RBAC, ändern Sie stattdessen die Rollenzuweisungen (C).\n\nExtern (E): Beschränken Sie über die integrierte Key-Vault-Firewall den Netzwerkzugriff auf zugelassene IP-Adressen und virtuelle Netzwerke."
+    },
+    "en": {
+      "question": "You need to recommend remediation actions for the Azure Defender alerts for Fabrikam.\n\nWhat should you recommend for each threat? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Internal threat (A–C)\n2. External threat (D–F)\n\nAssumption for this question: The key vault uses the legacy access policy permission model.",
+      "options": {
+        "A": "Add resource locks to the key vault.",
+        "B": "Modify the access policy settings for the key vault.",
+        "C": "Modify the role-based access control (RBAC) settings for the key vault.",
+        "D": "Implement Azure Firewall.",
+        "E": "Modify the Key Vault firewall settings.",
+        "F": "Modify the network security groups (NSGs)."
+      },
+      "answer": "B, E",
+      "explanation": "Internal (B): If one of Fabrikam's Azure AD applications might be compromised, revoke its access to vault data through the access policy. The original case study does not specify the permission model. If the vault uses Azure RBAC, change the role assignments instead (C).\n\nExternal (E): Use the built-in Key Vault firewall to restrict network access to approved IP addresses and virtual networks."
+    }
+  },
+  {
+    "id": 7,
+    "de": {
+      "frage": "Welchem Team kann Microsoft Defender for Office 365 bei dem in der Fallstudie beschriebenen Problem helfen?",
+      "optionen": {
+        "A": "Geschäftsleitung",
+        "B": "Marketing",
+        "C": "Sicherheitsteam",
+        "D": "Vertrieb"
+      },
+      "antwort": "B",
+      "erklärung": "Externe Partner haben Dateien mit Schadsoftware auf die SharePoint-Online-Websites des Marketingteams hochgeladen. Die Funktion „Sichere Anlagen“ (Safe Attachments) in Microsoft Defender for Office 365 sperrt Dateien, die sie als schädlich erkennt. Benutzer können diese Dateien dann in SharePoint weder öffnen noch weitergeben."
+    },
+    "en": {
+      "question": "The issue for which team can be resolved by using Microsoft Defender for Office 365?",
+      "options": {
+        "A": "executive",
+        "B": "marketing",
+        "C": "security",
+        "D": "sales"
+      },
+      "answer": "B",
+      "explanation": "External vendors uploaded files containing malware to the marketing team's SharePoint Online sites. Safe Attachments in Microsoft Defender for Office 365 locks files it identifies as malicious, preventing users from opening or sharing them in SharePoint."
+    }
+  },
+  {
+    "id": 8,
+    "de": {
+      "frage": "Welchem Team kann Microsoft Defender for Endpoint bei dem in der Fallstudie beschriebenen Problem helfen?",
+      "optionen": {
+        "A": "Geschäftsleitung",
+        "B": "Vertrieb",
+        "C": "Marketing"
+      },
+      "antwort": "B",
+      "erklärung": "Das Vertriebsteam tauscht über Drittanbieter-Apps Dateien mit Kunden aus. Seine iOS-Geräte wurden bereits mehrfach angegriffen. Auf iOS schützt Microsoft Defender for Endpoint vor Phishing und kann unsichere Netzwerkverbindungen blockieren. Eine allgemeine Malwareprüfung der ausgetauschten Dateien bietet die iOS-Version nicht."
+    },
+    "en": {
+      "question": "The issue for which team can be resolved by using Microsoft Defender for Endpoint?",
+      "options": {
+        "A": "executive",
+        "B": "sales",
+        "C": "marketing"
+      },
+      "answer": "B",
+      "explanation": "The sales team uses third-party apps to exchange files with customers. Its iOS devices have been attacked several times. On iOS, Microsoft Defender for Endpoint protects against phishing and can block unsafe network connections. The iOS version does not provide general malware scanning of exchanged files."
+    }
+  },
+  {
+    "id": 9,
+    "de": {
+      "frage": "Sie müssen die Einstellungen einer Richtlinie zur Anomalieerkennung ändern, um die Anforderungen an Microsoft Defender for Cloud Apps zu erfüllen und das gemeldete Problem zu beheben.\n\nWelche Richtlinie sollten Sie ändern?",
+      "optionen": {
+        "A": "Aktivität von verdächtigen IP-Adressen (Activity from suspicious IP addresses)",
+        "B": "Riskante Anmeldung (Risky sign-in)",
+        "C": "Aktivität von anonymen IP-Adressen (Activity from anonymous IP addresses)",
+        "D": "Unmögliche Reise (Impossible travel)"
+      },
+      "antwort": "D",
+      "erklärung": "Wenn sich ein Benutzer gleichzeitig per VPN über Boston und Seattle verbindet, können seine Aktivitäten so wirken, als sei er in kürzester Zeit zwischen beiden Städten gereist. Die Richtlinie „Impossible travel“ erkennt solche Muster. Bei niedriger Empfindlichkeit berücksichtigt sie auch typische Aktivitäten im gesamten Mandanten, um Fehlalarme zu reduzieren."
+    },
+    "en": {
+      "question": "You need to modify the anomaly detection policy settings to meet the Microsoft Defender for Cloud Apps requirements and resolve the reported problem.\n\nWhich policy should you modify?",
+      "options": {
+        "A": "Activity from suspicious IP addresses",
+        "B": "Risky sign-in",
+        "C": "Activity from anonymous IP addresses",
+        "D": "Impossible travel"
+      },
+      "answer": "D",
+      "explanation": "Simultaneous VPN connections through Boston and Seattle can make it appear that a user traveled between the two cities in an impossibly short time. The Impossible travel policy detects this pattern. At Low sensitivity, it also considers activity patterns across the tenant to reduce false positives."
+    }
+  },
+  {
+    "id": 10,
+    "de": {
+      "frage": "Sie müssen die Testregel erstellen, um die Anforderungen an Azure Sentinel zu erfüllen. Was sollten Sie beim Erstellen der Regel tun?",
+      "optionen": {
+        "A": "Unter „Regellogik festlegen“ die Unterdrückung deaktivieren.",
+        "B": "In den Details der Analyseregel die Taktiken konfigurieren.",
+        "C": "Unter „Regellogik festlegen“ die Entitäten zuordnen.",
+        "D": "In den Details der Analyseregel den Schweregrad konfigurieren."
+      },
+      "antwort": "C",
+      "erklärung": "Litware möchte die Warnungen für jedes Testkonto in einem eigenen Vorfall bündeln. Ordnen Sie dazu unter „Regellogik festlegen“ das Abfragefeld mit der Benutzerkennung der Entität „Konto“ (Account) zu. Legen Sie anschließend in den Vorfalleinstellungen fest, dass Sentinel Warnungen mit demselben Konto gruppiert."
+    },
+    "en": {
+      "question": "You need to create the test rule to meet the Azure Sentinel requirements. What should you do when you create the rule?",
+      "options": {
+        "A": "From Set rule logic, turn off suppression.",
+        "B": "From Analytics rule details, configure the tactics.",
+        "C": "From Set rule logic, map the entities.",
+        "D": "From Analytics rule details, configure the severity."
+      },
+      "answer": "C",
+      "explanation": "Litware wants one incident per test account. Under Set rule logic, map the query field containing the user identifier to the Account entity. Then configure alert grouping under Incident settings so that Sentinel groups alerts with the same account into one incident."
+    }
+  },
+  {
+    "id": 11,
+    "label": "11-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/11-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen Microsoft Defender for Cloud so implementieren, dass sowohl die Anforderungen an Microsoft Defender for Cloud als auch die Geschäftsanforderungen erfüllt sind.\n\nWas sollte die Lösung enthalten? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Welcher Log Analytics-Arbeitsbereich soll verwendet werden? (A–C)\n2. Welche Windows-Sicherheitsereignisse sollen erfasst werden? (D–F)",
+      "optionen": {
+        "A": "Ein neuer Log Analytics-Arbeitsbereich in der Azure-Region East US",
+        "B": "Der von Azure Security Center erstellte Standardarbeitsbereich",
+        "C": "LA1",
+        "D": "Alle Ereignisse (All Events)",
+        "E": "Häufig (Common)",
+        "F": "Minimal"
+      },
+      "antwort": "C, E",
+      "erklärung": "1. LA1 sammelt bereits die Protokolle aller Azure-Ressourcen und lokalen Server von Litware. Damit erfüllt LA1 die Anforderung, alle Serverprotokolle in einem gemeinsamen Arbeitsbereich zu speichern.\n\n2. Common enthält die Ereignisse für einen vollständigen Prüfpfad der Benutzeraktivitäten, einschließlich Anmeldungen und Abmeldungen. Gegenüber All Events reduziert Common das Datenvolumen und damit die Erfassungskosten. Bei Minimal fehlen unter anderem die Abmeldungen."
+    },
+    "en": {
+      "question": "You need to implement Microsoft Defender for Cloud to meet the Microsoft Defender for Cloud requirements and the business requirements.\n\nWhat should you include in the solution? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Log Analytics workspace to use (A–C)\n2. Windows security events to collect (D–F)",
+      "options": {
+        "A": "A new Log Analytics workspace in the East US Azure region",
+        "B": "Default workspace created by Azure Security Center",
+        "C": "LA1",
+        "D": "All Events",
+        "E": "Common",
+        "F": "Minimal"
+      },
+      "answer": "C, E",
+      "explanation": "1. LA1 already collects logs from all of Litware's Azure resources and on-premises servers. It meets the requirement to store all server logs in a single workspace.\n\n2. Common provides a full user audit trail, including sign-ins and sign-outs. It reduces data volume and ingestion costs compared with All Events. Minimal omits sign-out events, leaving the audit trail incomplete."
+    }
+  },
+  {
+    "id": 12,
+    "label": "12-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/12-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen die Microsoft Sentinel-Integration gemäß den Anforderungen an Microsoft Sentinel konfigurieren.\n\nWas sollten Sie tun? Wählen Sie für jedes Portal eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Im Portal von Microsoft Defender for Cloud Apps (A–C)\n2. In Microsoft Sentinel im Azure-Portal (D–F)",
+      "optionen": {
+        "A": "Eine Sicherheitserweiterung hinzufügen.",
+        "B": "App-Connectors konfigurieren.",
+        "C": "Protokollsammler konfigurieren.",
+        "D": "Einen Datenconnector hinzufügen.",
+        "E": "Eine Arbeitsmappe hinzufügen.",
+        "F": "Die Einstellungen für Protokolle konfigurieren."
+      },
+      "antwort": "A, D",
+      "erklärung": "Litware möchte Cloud App Security mit Microsoft Sentinel verbinden. Im früheren Cloud-Apps-Portal wurde die SIEM-Integration unter „Security extensions“ eingerichtet (A). Im aktuellen Microsoft Defender-Portal finden Sie die direkte Integration unter Einstellungen > Cloud Apps > System > SIEM-Agents. Wählen Sie dort Sentinel aus. Schließen Sie die Einrichtung in Microsoft Sentinel mit dem Datenconnector für Defender for Cloud Apps ab (D)."
+    },
+    "en": {
+      "question": "You need to configure the Microsoft Sentinel integration to meet the Microsoft Sentinel requirements.\n\nWhat should you do? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. In the Microsoft Defender for Cloud Apps portal (A–C)\n2. From Microsoft Sentinel in the Azure portal (D–F)",
+      "options": {
+        "A": "Add a security extension",
+        "B": "Configure app connectors",
+        "C": "Configure log collectors",
+        "D": "Add a data connector",
+        "E": "Add a workbook",
+        "F": "Configure the Logs settings"
+      },
+      "answer": "A, D",
+      "explanation": "Litware needs to integrate Cloud App Security with Microsoft Sentinel. The former Cloud Apps portal listed SIEM integration under Security extensions (A). In the current Microsoft Defender portal, go to Settings > Cloud Apps > System > SIEM agents and select Sentinel when adding the agent. Complete the integration in Microsoft Sentinel using the Defender for Cloud Apps data connector (D)."
+    }
+  },
+  {
+    "id": 13,
+    "de": {
+      "frage": "Sie müssen die Nutzung von Cloud-Apps auf CLIENT1 einschränken, um die Anforderungen an Microsoft Defender for Endpoint zu erfüllen.\n\nWelche zwei Konfigurationen sollten Sie ändern? Jede richtige Antwort ist Teil der Lösung und zählt einen Punkt.",
+      "optionen": {
+        "A": "Die Cloud Discovery-Einstellungen in Microsoft Defender for Cloud Apps",
+        "B": "Die Onboardingeinstellungen unter „Einstellungen > Geräteverwaltung“ im Microsoft 365 Defender-Portal",
+        "C": "Die Richtlinien zur Anomalieerkennung in Microsoft Defender for Cloud Apps",
+        "D": "Die erweiterten Funktionen unter „Einstellungen > Endpunkte“ im Microsoft 365 Defender-Portal"
+      },
+      "antwort": "A, D",
+      "erklärung": "Litware möchte auf CLIENT1 alle als nicht genehmigt markierten Cloud-Apps blockieren. Aktivieren Sie unter Cloud Discovery > Microsoft Defender for Endpoint die Option „Enforce app access“ (A). Aktivieren Sie außerdem unter Endpunkte > Erweiterte Funktionen die benutzerdefinierten Netzwerkindikatoren („Custom network indicators“, D). Damit kann der Netzwerkschutz auf CLIENT1 den Zugriff auf die zugehörigen Domänen blockieren."
+    },
+    "en": {
+      "question": "You need to restrict cloud apps running on CLIENT1 to meet the Microsoft Defender for Endpoint requirements.\n\nWhich two configurations should you modify? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "the Cloud Discovery settings in Microsoft Defender for Cloud Apps",
+        "B": "the Onboarding settings from Device management in Settings in Microsoft 365 Defender portal",
+        "C": "Microsoft Defender for Cloud Apps anomaly detection policies",
+        "D": "Advanced features from the Endpoints Settings in the Microsoft 365 Defender portal"
+      },
+      "answer": "A, D",
+      "explanation": "Litware needs to block all unsanctioned cloud apps on CLIENT1. Under Cloud Discovery > Microsoft Defender for Endpoint, enable Enforce app access (A). Under Endpoints > Advanced features, enable Custom network indicators (D). This allows network protection on CLIENT1 to block access to the domains associated with those apps."
+    }
+  },
+  {
+    "id": 14,
+    "label": "14-new",
+    "type": "order-list",
+    "image": "sc-200/14-new.png",
+    "imageRole": "question",
+    "reconstructedOptions": ["E"],
+    "de": {
+      "frage": "Sie müssen den Ereignissen Notizen hinzufügen, um die Anforderungen an Azure Sentinel zu erfüllen.\n\nWelche drei Aktionen sollten Sie in welcher Reihenfolge ausführen? Verschieben Sie die passenden Aktionen aus der Liste in den Antwortbereich und ordnen Sie sie in der richtigen Reihenfolge an.",
+      "optionen": {
+        "A": "Ein Lesezeichen hinzufügen und eine Entität zuordnen.",
+        "B": "In Azure Monitor eine Log Analytics-Abfrage ausführen.",
+        "C": "Die Abfrage zu den Favoriten hinzufügen.",
+        "D": "Ein Abfrageergebnis auswählen.",
+        "E": "In Azure Sentinel eine Hunting-Abfrage ausführen und die Ergebnisse anzeigen."
+      },
+      "antwort": "E, D, A",
+      "erklärung": "1. Führen Sie die Abfrage in Azure Sentinel aus und öffnen Sie die Ergebnisse. Wenn Sie das Protokollfenster direkt aus Azure Monitor öffnen, können Sie dort keine Sentinel-Lesezeichen erstellen.\n2. Wählen Sie das Ergebnis mit dem relevanten Datenzugriff aus.\n3. Erstellen Sie ein Lesezeichen, fügen Sie die Notiz hinzu und ordnen Sie die IP-Adressspalte der Entität „IP“ zu. So können Sie die Adresse im Untersuchungsdiagramm verfolgen.\n\nHinweis: Der untere Teil des Bildes fehlt. Option E wurde anhand der Microsoft-Dokumentation sinngemäß ergänzt."
+    },
+    "en": {
+      "question": "You need to add notes to the events to meet the Azure Sentinel requirements.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+      "options": {
+        "A": "Add a bookmark and map an entity.",
+        "B": "From Azure Monitor, run a Log Analytics query.",
+        "C": "Add the query to favorites.",
+        "D": "Select a query result.",
+        "E": "From Azure Sentinel, run a hunting query and view the results."
+      },
+      "answer": "E, D, A",
+      "explanation": "1. Run the query in Azure Sentinel and open its results. Opening Logs directly from Azure Monitor does not allow you to create Sentinel bookmarks.\n2. Select the result that shows the relevant data access.\n3. Add a bookmark, enter the note, and map the IP address column to the IP entity so you can trace the address in the investigation graph.\n\nNote: The bottom of the screenshot is missing. Option E was reconstructed from Microsoft documentation."
+    }
+  },
+  {
+    "id": 15,
+    "label": "15-new",
+    "type": "order-list",
+    "image": "sc-200/15-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie müssen DC1 so konfigurieren, dass die Geschäftsanforderungen erfüllt sind.\n\nWelche vier Aktionen sollten Sie in welcher Reihenfolge ausführen? Verschieben Sie die passenden Aktionen aus der Liste in den Antwortbereich und ordnen Sie sie in der richtigen Reihenfolge an.\n\nÜbungsvariante mit zwei zusätzlichen Optionen (F und G). Sie sind noch nicht angemeldet und Litware hat noch keine Defender for Identity-Instanz. DC1 erfüllt die Voraussetzungen für Sensor v3.x und ist nicht in Defender for Endpoint eingebunden. Verwenden Sie die manuelle Bereitstellung.",
+      "optionen": {
+        "A": "Anmeldeinformationen eines Domänenadministrators für die Active Directory-Domäne litware.com angeben.",
+        "B": "Eine Instanz von Microsoft Defender for Identity erstellen.",
+        "C": "Anmeldeinformationen eines globalen Administrators für den Azure-AD-Mandanten litware.com angeben.",
+        "D": "Den Sensor auf DC1 installieren.",
+        "E": "Den eigenständigen Sensor auf DC1 installieren.",
+        "F": "Im Microsoft Defender-Portal für litware.com mit der Rolle Sicherheitsadministrator anmelden.",
+        "G": "Das Onboardingpaket für den Defender for Identity-Sensor v3.x aus dem Portal herunterladen."
+      },
+      "antwort": "F, B, G, D",
+      "erklärung": "1. F – Melden Sie sich als Sicherheitsadministrator an. Diese Rolle genügt, um den Arbeitsbereich einzurichten.\n2. B – Erstellen Sie die Defender for Identity-Instanz für Litware.\n3. G – Laden Sie das Onboardingpaket für den Sensor v3.x herunter.\n4. D – Führen Sie das Paket auf DC1 mit den nötigen Installationsrechten aus. DC1 ist ein Domänencontroller und benötigt den regulären Sensor.\n\nDie Abbildung zeigt nur die Originaloptionen A–E. Die Schritte F und G wurden für diese Übung ergänzt. Die ursprüngliche Lösungsvorgabe C, B, A beschreibt weitergehende Administratorrechte als für die Portal- und Verzeichniszugriffe dieser Variante erforderlich."
+    },
+    "en": {
+      "question": "You need to configure DC1 to meet the business requirements.\n\nWhich four actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.\n\nPractice version with two additional options (F and G). You are not yet signed in and Litware has no Defender for Identity instance. DC1 meets the sensor v3.x prerequisites and is not onboarded to Defender for Endpoint. Use manual deployment.",
+      "options": {
+        "A": "Provide domain administrator credentials to the litware.com Active Directory domain.",
+        "B": "Create an instance of Microsoft Defender for Identity.",
+        "C": "Provide global administrator credentials to the litware.com Azure AD tenant.",
+        "D": "Install the sensor on DC1.",
+        "E": "Install the standalone sensor on DC1.",
+        "F": "Sign in to the Microsoft Defender portal as a Security Administrator for litware.com.",
+        "G": "Download the Defender for Identity sensor v3.x onboarding package from the portal."
+      },
+      "answer": "F, B, G, D",
+      "explanation": "1. F – Sign in as a Security Administrator. This role is sufficient to create the workspace.\n2. B – Create the Defender for Identity instance for Litware.\n3. G – Download the sensor v3.x onboarding package.\n4. D – Run the package on DC1 with the required installation permissions. DC1 is a domain controller and uses the regular sensor.\n\nThe screenshot contains only the original options A–E. Steps F and G were added for this exercise. The supplied sequence C, B, A uses more privileges than this scenario requires for portal and directory access."
+    },
+    "reconstructedOptions": [
+      "F",
+      "G"
+    ]
+  },
+  {
+    "id": 16,
+    "label": "16-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/16-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen die Analyseregel erstellen, um die Anforderungen an Azure Sentinel zu erfüllen.\n\nWas sollten Sie tun? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Welchen Regeltyp sollten Sie erstellen? (A–C)\n2. Was sollte das Playbook enthalten? (D–F)",
+      "optionen": {
+        "A": "Fusion",
+        "B": "Microsoft-Vorfallserstellung (Microsoft incident creation)",
+        "C": "Geplant (Scheduled)",
+        "D": "Diagnoseeinstellungen",
+        "E": "Einen Dienstprinzipal",
+        "F": "Einen Trigger"
+      },
+      "antwort": "C, F",
+      "erklärung": "Litware benötigt eine Analyseregel, die eine eigene KQL-Abfrage regelmäßig ausführt. Dafür eignet sich der Regeltyp „Scheduled“ (C). Das Playbook benötigt einen passenden Sentinel-Trigger (F). Für den automatischen Start kann eine Automatisierungsregel das Playbook beispielsweise aufrufen, sobald die Analyseregel einen Vorfall erzeugt. In diesem Fall verwendet das Playbook einen Vorfalltrigger."
+    },
+    "en": {
+      "question": "You need to create the analytics rule to meet the Azure Sentinel requirements.\n\nWhat should you do? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Create the rule of type (A–C)\n2. Configure the playbook to include (D–F)",
+      "options": {
+        "A": "Fusion",
+        "B": "Microsoft incident creation",
+        "C": "Scheduled",
+        "D": "Diagnostics settings",
+        "E": "A service principal",
+        "F": "A trigger"
+      },
+      "answer": "C, F",
+      "explanation": "A Scheduled analytics rule (C) runs Litware's custom KQL query at regular intervals. The playbook needs a matching Sentinel trigger (F). For example, an automation rule can run the playbook when this analytics rule creates an incident. In that case, the playbook uses an incident trigger."
+    }
+  },
+  {
+    "id": 17,
+    "de": {
+      "frage": "Sie müssen admin1 eine Rolle für die rollenbasierte Zugriffssteuerung (RBAC) zuweisen, um die Anforderungen an Azure Sentinel und die Geschäftsanforderungen zu erfüllen.\n\nWelche Rolle sollten Sie zuweisen?",
+      "optionen": {
+        "A": "Automation Operator",
+        "B": "Automation Runbook Operator",
+        "C": "Azure Sentinel Contributor",
+        "D": "Logic App Contributor"
+      },
+      "antwort": "D",
+      "erklärung": "admin1 muss Playbooks konfigurieren können. Sentinel-Playbooks basieren auf Azure Logic Apps. Von den vier Rollen erlaubt nur Logic App Contributor das Erstellen und Bearbeiten von Playbooks. Um das Prinzip der geringsten Rechte einzuhalten, beschränken Sie die Zuweisung auf die benötigten Ressourcen."
+    },
+    "en": {
+      "question": "You need to assign a role-based access control (RBAC) role to admin1 to meet the Azure Sentinel requirements and the business requirements.\n\nWhich role should you assign?",
+      "options": {
+        "A": "Automation Operator",
+        "B": "Automation Runbook Operator",
+        "C": "Azure Sentinel Contributor",
+        "D": "Logic App Contributor"
+      },
+      "answer": "D",
+      "explanation": "admin1 must be able to configure playbooks. Sentinel playbooks are built on Azure Logic Apps. Of the four roles, only Logic App Contributor allows admin1 to create and edit playbooks. To follow the principle of least privilege, scope the assignment to the resources admin1 needs."
+    }
+  },
+  {
+    "id": 18,
+    "de": {
+      "frage": "Sie müssen die Anforderungen an Azure Information Protection erfüllen. Was sollten Sie zuerst konfigurieren?",
+      "optionen": {
+        "A": "Die Einstellungen für Geräteintegritäts- und Konformitätsberichte im Microsoft Defender Security Center",
+        "B": "Scannercluster für Azure Information Protection im Azure-Portal",
+        "C": "Aufträge zur Inhaltsüberprüfung für Azure Information Protection im Azure-Portal",
+        "D": "Unter „Einstellungen“ die „Erweiterten Funktionen“ im Microsoft Defender Security Center"
+      },
+      "antwort": "D",
+      "erklärung": "Litware möchte gekennzeichnete Dateien auf Windows-10-Geräten im Dashboard „Data discovery“ von Azure Information Protection (AIP) sehen. In der damaligen Version aktivierte man dafür zuerst die AIP-Integration im Microsoft Defender Security Center unter „Settings > Advanced features“. Microsoft hat diese Integration inzwischen als veraltet eingestuft und verweist auf Endpoint DLP."
+    },
+    "en": {
+      "question": "You need to implement the Azure Information Protection requirements. What should you configure first?",
+      "options": {
+        "A": "Device health and compliance reports settings in Microsoft Defender Security Center",
+        "B": "scanner clusters in Azure Information Protection from the Azure portal",
+        "C": "content scan jobs in Azure Information Protection from the Azure portal",
+        "D": "Advanced features from Settings in Microsoft Defender Security Center"
+      },
+      "answer": "D",
+      "explanation": "Litware needs labeled files on Windows 10 devices to appear in the Azure Information Protection (AIP) Data discovery dashboard. In the version described in the case study, the first step was to enable AIP integration under Settings > Advanced features in Microsoft Defender Security Center. Microsoft has since deprecated this integration in favor of Endpoint DLP."
+    }
+  },
+  {
+    "id": 19,
+    "de": {
+      "frage": "Sie müssen sicherstellen, dass die Mitglieder von Group1 die Anforderungen an Microsoft Sentinel erfüllen können.\n\nWelche Rolle sollten Sie Group1 zuweisen?",
+      "optionen": {
+        "A": "Microsoft Sentinel Automation Contributor",
+        "B": "Logic App Contributor",
+        "C": "Automation Operator",
+        "D": "Microsoft Sentinel Playbook Operator"
+      },
+      "antwort": "B",
+      "erklärung": "Bei Adatum müssen die Mitglieder von Group1 Playbooks erstellen und bearbeiten können. Sentinel-Playbooks basieren auf Azure Logic Apps. Die Rolle Logic App Contributor gewährt die dafür erforderlichen Rechte. Mit Microsoft Sentinel Playbook Operator können Mitglieder Playbooks nur auflisten, anzeigen und manuell ausführen."
+    },
+    "en": {
+      "question": "You need to ensure that the Group1 members can meet the Microsoft Sentinel requirements.\n\nWhich role should you assign to Group1?",
+      "options": {
+        "A": "Microsoft Sentinel Automation Contributor",
+        "B": "Logic App Contributor",
+        "C": "Automation Operator",
+        "D": "Microsoft Sentinel Playbook Operator"
+      },
+      "answer": "B",
+      "explanation": "Adatum requires Group1 members to create and edit playbooks. Sentinel playbooks are built on Azure Logic Apps, and Logic App Contributor grants the required permissions. Microsoft Sentinel Playbook Operator only allows members to list, view, and manually run playbooks."
+    }
+  },
+  {
+    "id": 20,
+    "de": {
+      "frage": "Sie müssen die geplante Analyseregel implementieren, die auf Grundlage von rulequery1 Vorfälle erstellt.\n\nWas sollten Sie zuerst konfigurieren?",
+      "optionen": {
+        "A": "Entitätszuordnung (Entity mapping)",
+        "B": "Benutzerdefinierte Details (Custom details)",
+        "C": "Ereignisgruppierung (Event grouping)",
+        "D": "Warnungsdetails (Alert details)"
+      },
+      "antwort": "A",
+      "erklärung": "Adatum möchte die Warnungen zu wiederholten Starts von Azure Cloud Shell pro Benutzer in einem Vorfall bündeln. Ordnen Sie zuerst die Spalten Account_0_Name und Account_0_UPNSuffix aus rulequery1 den Feldern Name und UPNSuffix der Entität „Konto“ zu. Aktivieren Sie anschließend in den Vorfalleinstellungen die Gruppierung von Warnungen nach demselben Konto. Die Ereignisgruppierung (C) legt fest, welche Abfrageergebnisse eine gemeinsame Warnung erzeugen."
+    },
+    "en": {
+      "question": "You need to implement the scheduled rule for incident generation based on rulequery1.\n\nWhat should you configure first?",
+      "options": {
+        "A": "entity mapping",
+        "B": "custom details",
+        "C": "event grouping",
+        "D": "alert details"
+      },
+      "answer": "A",
+      "explanation": "Adatum wants alerts from repeated Azure Cloud Shell launches by the same user grouped into one incident. First, map the Account_0_Name and Account_0_UPNSuffix columns from rulequery1 to the Name and UPNSuffix identifiers of the Account entity. Then configure alert grouping in Incident settings to group alerts by matching account. Event grouping (C) controls which query results generate a single alert."
+    }
+  },
+  {
+    "id": 21,
+    "de": {
+      "frage": "Sie müssen die Anforderungen an Microsoft Defender for Cloud erfüllen.\n\nWelche Rolle sollten Sie Group1 auf Abonnementebene zuweisen?",
+      "optionen": {
+        "A": "Security Admin",
+        "B": "Owner",
+        "C": "Security Assessment Contributor",
+        "D": "Contributor"
+      },
+      "antwort": "A",
+      "erklärung": "Group1 muss Defender-Pläne aktivieren und Initiativen zur Einhaltung gesetzlicher Vorschriften zuweisen können. Laut der Rollentabelle von Defender for Cloud erlaubt Security Admin auf Abonnementebene beides. Owner gewährt dafür unnötig weitreichende Rechte. Contributor kann Pläne aktivieren, aber keine Initiativen zuweisen. Security Assessment Contributor kann nur Sicherheitsbewertungen erstellen und aktualisieren."
+    },
+    "en": {
+      "question": "You need to implement the Defender for Cloud requirements.\n\nWhich subscription-level role should you assign to Group1?",
+      "options": {
+        "A": "Security Admin",
+        "B": "Owner",
+        "C": "Security Assessment Contributor",
+        "D": "Contributor"
+      },
+      "answer": "A",
+      "explanation": "Group1 must be able to enable Defender plans and assign regulatory compliance initiatives. The Defender for Cloud permissions table lists both actions for Security Admin at the subscription level. Owner grants more permissions than necessary. Contributor can enable plans but cannot assign initiatives. Security Assessment Contributor can only create and update security assessments."
+    }
+  },
+  {
+    "id": 22,
+    "de": {
+      "frage": "Sie müssen sicherstellen, dass die Verarbeitung der von rulequery1 generierten Vorfälle die Anforderungen an Microsoft Sentinel erfüllt.\n\nWas sollten Sie zuerst erstellen?",
+      "optionen": {
+        "A": "Ein Playbook mit einem Vorfalltrigger",
+        "B": "Ein Playbook mit einem Entitätstrigger",
+        "C": "Eine Azure Automation-Regel",
+        "D": "Ein Playbook mit einem Warnungstrigger"
+      },
+      "antwort": "A",
+      "erklärung": "Adatum will Vorfälle aus rulequery1 automatisch schließen, wenn ein Mitglied des SecOps-Teams Azure Cloud Shell startet. Erstellen Sie zuerst ein Playbook mit Vorfalltrigger und verknüpfen Sie es anschließend mit einer Sentinel-Automatisierungsregel für neue Vorfälle dieser Analyseregel. Das Playbook kann die Teamzugehörigkeit des Kontos prüfen und den Vorfall bei einem Treffer schließen. Option C ist mehrdeutig. Falls damit eine Microsoft Sentinel-Automatisierungsregel gemeint ist und die SecOps-Konten direkt anhand der Vorfalldaten erkennbar sind, kann die Regel den Vorfall auch ohne Playbook schließen."
+    },
+    "en": {
+      "question": "You need to ensure that the processing of incidents generated by rulequery1 meets the Microsoft Sentinel requirements.\n\nWhat should you create first?",
+      "options": {
+        "A": "a playbook with an incident trigger",
+        "B": "a playbook with an entity trigger",
+        "C": "an Azure Automation rule",
+        "D": "a playbook with an alert trigger"
+      },
+      "answer": "A",
+      "explanation": "Adatum wants to close incidents from rulequery1 automatically when a SecOps team member launches Azure Cloud Shell. First create a playbook with an incident trigger, then attach it to a Sentinel automation rule for new incidents from this analytics rule. The playbook can check whether the account belongs to SecOps and close the incident if it does. Option C is ambiguous. If it refers to a Microsoft Sentinel automation rule and the incident data directly identifies SecOps accounts, that rule can close the incident without a playbook."
+    }
+  },
+  {
+    "id": 23,
+    "label": "23-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/23-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen die Kennwortzurücksetzungen überwachen. Die Lösung muss die Anforderungen an Microsoft Sentinel erfüllen.\n\nWas sollten Sie tun? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Was sollten Sie in der Identitätsumgebung implementieren? (A–C)\n2. Was sollten Sie in Microsoft Sentinel konfigurieren? (D–F)",
+      "optionen": {
+        "A": "Azure AD Password Protection",
+        "B": "Microsoft Defender for Identity",
+        "C": "Intelligente Sperre (Smart lockout)",
+        "D": "Eine Microsoft-Sicherheitsregel",
+        "E": "Den Connector „Windows Security Events via AMA“",
+        "F": "Verhaltensanalyse für Benutzer und Entitäten (UEBA)"
+      },
+      "antwort": "B, F",
+      "erklärung": "B und F sind die wahrscheinlichste Prüfungsantwort. Defender for Identity bindet lokale AD-Benutzer in Sentinel ein. UEBA erkennt Abweichungen vom üblichen Verhalten. Password Protection prüft die Kennwortstärke, und der AMA-Connector allein sammelt nur Ereignisse. Die Aufgabe lässt eine wichtige Voraussetzung offen. Die integrierte UEBA-Erkennung „Anomalous Password Reset“ verwendet Microsoft-Entra-Auditprotokolle. Für rein lokale Zurücksetzungen in corp.adatum.com kann man auf den Domänencontrollern erfolgreiche Ereignisse mit der ID 4724 erfassen und ihre Häufigkeit mit dem üblichen Wert vergleichen."
+    },
+    "en": {
+      "question": "You need to monitor the password resets. The solution must meet the Microsoft Sentinel requirements.\n\nWhat should you do? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. In the identity environment, implement (A–C)\n2. In Microsoft Sentinel, configure (D–F)",
+      "options": {
+        "A": "Azure AD Password Protection",
+        "B": "Microsoft Defender for Identity",
+        "C": "Smart lockout",
+        "D": "A Microsoft security rule",
+        "E": "The Windows Security Events via AMA connector",
+        "F": "User and Entity Behavior Analytics (UEBA)"
+      },
+      "answer": "B, F",
+      "explanation": "B and F are the most likely intended answers. Defender for Identity syncs on-premises AD user entities to Sentinel. UEBA detects deviations from normal behavior. Password Protection checks password strength, and the AMA connector alone only collects events. The question leaves a prerequisite unspecified. The built-in UEBA Anomalous Password Reset detection uses Microsoft Entra audit logs. For resets performed entirely on premises in corp.adatum.com, one approach is to collect successful 4724 events from domain controllers and compare their volume with the historical baseline."
+    }
+  },
+  {
+    "id": 24,
+    "label": "24-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/24-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen die NRT-Analyseregel in Microsoft Sentinel implementieren, um das festgelegte Notfallkonto zu überwachen. Die Lösung muss die Anforderungen an Microsoft Sentinel erfüllen.\n\nWie vervollständigen Sie die Abfrage? Wählen Sie für [1] eine Option aus A–C und für [2] eine Option aus D–F. Jede richtige Auswahl zählt einen Punkt.\n\nSigninLogs\n| [1] kind=inner [2]('breakglass_account')\n    on $left.UserPrincipalName == $right.SearchKey",
+      "optionen": {
+        "A": "join",
+        "B": "lookup",
+        "C": "union",
+        "D": "_GetWatchlist",
+        "E": "external_table",
+        "F": "materialized_view"
+      },
+      "antwort": "A, D",
+      "erklärung": "Die markierte Lösung verwendet join kind=inner und _GetWatchlist('breakglass_account'). Die Watchlist muss den Benutzerprinzipalnamen des Notfallkontos als SearchKey enthalten. So liefert die Abfrage nur Anmeldeereignisse, deren UserPrincipalName mit diesem Schlüssel übereinstimmt. Auch lookup kind=inner (B) kann denselben Abgleich durchführen. Die erste Auswahl ist daher technisch nicht eindeutig."
+    },
+    "en": {
+      "question": "You need to implement the Microsoft Sentinel NRT rule for monitoring the designated break glass account. The solution must meet the Microsoft Sentinel requirements.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\nSelect A–C for [1] and D–F for [2].\n\nSigninLogs\n| [1] kind=inner [2]('breakglass_account')\n    on $left.UserPrincipalName == $right.SearchKey",
+      "options": {
+        "A": "join",
+        "B": "lookup",
+        "C": "union",
+        "D": "_GetWatchlist",
+        "E": "external_table",
+        "F": "materialized_view"
+      },
+      "answer": "A, D",
+      "explanation": "The marked solution uses join kind=inner and _GetWatchlist('breakglass_account'). The watchlist must use the emergency account's user principal name as its SearchKey. The query returns only sign-in events whose UserPrincipalName matches that key. The first selection is technically ambiguous because lookup kind=inner (B) can also perform this match."
+    }
+  },
+  {
+    "id": 25,
+    "de": {
+      "frage": "Sie müssen sicherstellen, dass die Konfiguration von HuntingQuery1 die Anforderungen an Microsoft Sentinel erfüllt.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "HuntingQuery1 einem Livestream hinzufügen.",
+        "B": "Eine Watchlist erstellen.",
+        "C": "Eine Azure Automation-Regel erstellen.",
+        "D": "HuntingQuery1 zu den Favoriten hinzufügen."
+      },
+      "antwort": "D",
+      "erklärung": "Adatum möchte, dass HuntingQuery1 bei jedem Öffnen der Hunting-Seite im Azure-Portal automatisch ausgeführt wird. Microsoft Sentinel führt dabei alle als Favoriten gespeicherten Hunting-Abfragen aus."
+    },
+    "en": {
+      "question": "You need to ensure that the configuration of HuntingQuery1 meets the Microsoft Sentinel requirements.\n\nWhat should you do?",
+      "options": {
+        "A": "Add HuntingQuery1 to a livestream.",
+        "B": "Create a watch list.",
+        "C": "Create an Azure Automation rule.",
+        "D": "Add HuntingQuery1 to favorites."
+      },
+      "answer": "D",
+      "explanation": "Adatum requires HuntingQuery1 to run automatically whenever the Hunting page opens in the Azure portal. Microsoft Sentinel runs all hunting queries saved as favorites each time that page opens."
+    }
+  },
+  {
+    "id": 26,
+    "label": "26-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/26-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen die Abfrage für Workbook1 und Webapp1 implementieren. Die Lösung muss die Anforderungen an Microsoft Sentinel erfüllen.\n\nWie sollten Sie die Abfrage konfigurieren? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Welche Datenquelle sollten Sie abfragen? (A–C)\n2. Was sollten Sie auf Webapp1 konfigurieren? (D–F)",
+      "optionen": {
+        "A": "Einen benutzerdefinierten Endpunkt (Custom Endpoint)",
+        "B": "Einen benutzerdefinierten Ressourcenanbieter",
+        "C": "JSON",
+        "D": "Cross-Origin Resource Sharing (CORS) aktivieren.",
+        "E": "Same Origin Policy (SOP) aktivieren.",
+        "F": "TLS 1.2 erzwingen."
+      },
+      "antwort": "A, D",
+      "erklärung": "Workbook1 soll Daten dynamisch von Webapp1 abrufen. Dafür fragt die Arbeitsmappe über einen benutzerdefinierten Endpunkt die URL von Webapp1 ab. Die Datenquelle JSON verarbeitet statische Inhalte, auch wenn ein Web-Endpunkt ebenfalls JSON liefern kann. Webapp1 muss über CORS den Zugriff vom Ursprung der Arbeitsmappe erlauben, damit der Browser die Antwort lesen kann."
+    },
+    "en": {
+      "question": "You need to implement the query for Workbook1 and Webapp1. The solution must meet the Microsoft Sentinel requirements.\n\nHow should you configure the query? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Data source to query (A–C)\n2. On Webapp1 (D–F)",
+      "options": {
+        "A": "A custom endpoint",
+        "B": "A custom resource provider",
+        "C": "JSON",
+        "D": "Enable Cross-Origin Resource Sharing (CORS).",
+        "E": "Enable Same Origin Policy (SOP).",
+        "F": "Enforce TLS 1.2."
+      },
+      "answer": "A, D",
+      "explanation": "Workbook1 must retrieve data dynamically from Webapp1. A custom endpoint lets the workbook query the URL of Webapp1. The JSON data source uses static content, even though a web endpoint can also return JSON. Webapp1 must allow the workbook's origin through CORS so the browser can read the response."
+    }
+  },
+  {
+    "id": 27,
+    "label": "27-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/27-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen die ASIM-Abfrage für DNS-Anfragen implementieren. Die Lösung muss die Anforderungen an Microsoft Sentinel erfüllen.\n\nWie sollten Sie die Abfrage konfigurieren? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Welchen ASIM-Parser sollten Sie verwenden? (A–C)\n2. Wie sollten Sie nach NXDOMAIN filtern? (D–F)",
+      "optionen": {
+        "A": "_Im_Dns",
+        "B": "_Im_Dns_InfobloxNIOS",
+        "C": "imDns",
+        "D": "Einen Filterparameter",
+        "E": "Einen pack-Parameter",
+        "F": "Die WHERE-Klausel"
+      },
+      "antwort": "B, D",
+      "erklärung": "Wenn Infoblox1 NIOS verwendet, vermeidet der integrierte Parser _Im_Dns_InfobloxNIOS die Abfrage anderer DNS-Parser. _Im_Dns führt dagegen alle konfigurierten DNS-Quellen zusammen. Der Parameter responsecodename='NXDOMAIN' filtert die Ereignisse bereits vor der Verarbeitung. Der Parsername allein identifiziert kein einzelnes Gerät. Wenn DvcHostname den Gerätenamen enthält, zählt diese Abfrage nur die passenden Antworten von Infoblox1.\n\n_Im_Dns_InfobloxNIOS(responsecodename='NXDOMAIN')\n| where DvcHostname =~ 'Infoblox1'\n| count"
+    },
+    "en": {
+      "question": "You need to implement the ASIM query for DNS requests. The solution must meet the Microsoft Sentinel requirements.\n\nHow should you configure the query? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. ASIM parser (A–C)\n2. Filter (D–F)",
+      "options": {
+        "A": "_Im_Dns",
+        "B": "_Im_Dns_InfobloxNIOS",
+        "C": "imDns",
+        "D": "A filtering parameter",
+        "E": "A pack parameter",
+        "F": "The WHERE clause"
+      },
+      "answer": "B, D",
+      "explanation": "Assuming Infoblox1 runs NIOS, the built-in _Im_Dns_InfobloxNIOS parser avoids invoking unrelated DNS parsers. _Im_Dns combines all configured DNS sources. The responsecodename='NXDOMAIN' parameter filters events before parsing. The parser name alone does not identify a single device. If DvcHostname contains the device name, this query counts only matching responses from Infoblox1.\n\n_Im_Dns_InfobloxNIOS(responsecodename='NXDOMAIN')\n| where DvcHostname =~ 'Infoblox1'\n| count"
+    }
+  },
+  {
+    "id": 28,
+    "de": {
+      "frage": "Sie müssen die Anforderungen an Microsoft Defender for Cloud erfüllen.\n\nWas sollten Sie für Server2 konfigurieren?",
+      "optionen": {
+        "A": "Die Microsoft Antimalware-Erweiterung",
+        "B": "Eine Azure-Ressourcensperre",
+        "C": "Ein Azure-Ressourcentag",
+        "D": "Die Azure Automanage-Erweiterung für die Computerkonfiguration unter Windows"
+      },
+      "antwort": "C",
+      "erklärung": "Weisen Sie Server2 ein Azure-Ressourcentag zu und tragen Sie dessen Namen und Wert in Microsoft Defender for Cloud als Ausschluss für den agentlosen Scan ein. Verwenden Sie eine Kombination, die nur Server2 trägt. So bleibt Defender for Servers Plan 2 auf allen Azure-VMs aktiviert."
+    },
+    "en": {
+      "question": "You need to implement the Defender for Cloud requirements.\n\nWhat should you configure for Server2?",
+      "options": {
+        "A": "the Microsoft Antimalware extension",
+        "B": "an Azure resource lock",
+        "C": "an Azure resource tag",
+        "D": "the Azure Automanage machine configuration extension for Windows"
+      },
+      "answer": "C",
+      "explanation": "Assign an Azure resource tag to Server2 and enter its name and value in the agentless scanning exclusion settings in Microsoft Defender for Cloud. Use a combination unique to Server2 so that only this VM is excluded from agentless scanning. Defender for Servers Plan 2 remains enabled on all Azure VMs."
+    }
+  },
+  {
+    "id": 29,
+    "de": {
+      "frage": "Sie müssen die Ereignisüberwachung für Server1 konfigurieren. Die Lösung muss die Anforderungen an Microsoft Sentinel erfüllen.\n\nWas sollten Sie zuerst erstellen?",
+      "optionen": {
+        "A": "Eine Automatisierungsregel in Microsoft Sentinel",
+        "B": "Eine geplante Abfrageregel in Microsoft Sentinel",
+        "C": "Eine Datensammlungsregel (Data Collection Rule, DCR)",
+        "D": "Ein Azure Event Grid-Thema"
+      },
+      "antwort": "C",
+      "erklärung": "Adatum möchte das Sicherheitsereignisprotokoll von Server1 über den Connector „Windows Security Events via AMA“ überwachen. Erstellen Sie im Connector eine Datensammlungsregel (DCR). Darin wählen Sie Server1 als Ressource aus und legen fest, welche Sicherheitsereignisse der Azure Monitor-Agent an Microsoft Sentinel senden soll."
+    },
+    "en": {
+      "question": "You need to configure event monitoring for Server1. The solution must meet the Microsoft Sentinel requirements.\n\nWhat should you create first?",
+      "options": {
+        "A": "a Microsoft Sentinel automation rule",
+        "B": "a Microsoft Sentinel scheduled query rule",
+        "C": "a Data Collection Rule (DCR)",
+        "D": "an Azure Event Grid topic"
+      },
+      "answer": "C",
+      "explanation": "Adatum requires the Windows Security Events via AMA connector to monitor the Security event log on Server1. Create a data collection rule (DCR) in the connector. In the rule, select Server1 as the resource and specify which security events the Azure Monitor Agent should send to Microsoft Sentinel."
+    }
+  }
+]

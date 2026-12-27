@@ -7,6 +7,8 @@ import secplusData from "./secplus.json";
 import pentestData from "./pentest-plus.json";
 import examtopicData from "./examtopic.json";
 import sc200Data from "./sc200.json";
+import sc200NewData from "./sc-200-new.json";
+import Sc200CaseStudy from "./components/Sc200CaseStudy";
 import PasswordGate from "./components/PasswordGate";
 import ChangePasswordModal from "./components/ChangePasswordModal";
 import { isAuthenticated, logout } from "./services/authService";
@@ -94,6 +96,14 @@ const TOPIC_CONFIGS = [
     data: examtopicData,
   },
   {
+    id: "sc200-new",
+    nameDe: "SC-200 Neu",
+    nameEn: "SC-200 New",
+    icon: "🔹",
+    accent: "from-cyan-600 to-blue-600",
+    data: sc200NewData,
+  },
+  {
     id: "sc200",
     nameDe: "SC-200",
     nameEn: "SC-200",
@@ -150,6 +160,11 @@ function normalizeQuestions(topicId, shuffle = false) {
 }
 
 const ACTIVE_TOPIC_STORAGE_KEY = "activeTopic";
+
+function answersMatch(selected, correct, ordered) {
+  return selected.length === correct.length &&
+    selected.every((key, index) => ordered ? key === correct[index] : correct.includes(key));
+}
 
 function getSavedTopic() {
   try {
@@ -216,16 +231,6 @@ export default function Quiz() {
     setShowAnswer(false);
   }, []);
 
-  // Update stored wrong count
-  const refreshWrongCount = () => {
-    try {
-      const wrong = JSON.parse(localStorage.getItem("wrongAnswers") || "[]");
-      setWrongCount(wrong.length);
-    } catch {
-      setWrongCount(0);
-    }
-  };
-
   // Safe localized question content (fall back gracefully if DE is missing like in PenTest+)
   const rawQ = questions[current] || null;
   const qContent = useMemo(() => {
@@ -258,6 +263,12 @@ export default function Quiz() {
   }, [qContent, rawQ]);
 
   const isMultipleChoice = correctAnswers.length > 1;
+  const isOrdered = rawQ?.type === "order-list";
+  const optionGroups = rawQ?.optionGroups;
+  const isCorrect = answersMatch(selectedAnswers, correctAnswers, isOrdered);
+  const canCheck = isOrdered || optionGroups
+    ? selectedAnswers.length === correctAnswers.length
+    : selectedAnswers.length > 0;
 
   // Evaluate answers
   const evaluateAnswers = useCallback(
@@ -265,11 +276,7 @@ export default function Quiz() {
       if (!rawQ || showAnswer || answersToCheck.length === 0) return;
       setShowAnswer(true);
 
-      const isCorrect =
-        answersToCheck.length === correctAnswers.length &&
-        answersToCheck.every((k) => correctAnswers.includes(k));
-
-      if (isCorrect) {
+      if (answersMatch(answersToCheck, correctAnswers, isOrdered)) {
         setScore((prev) => prev + 1);
         try {
           const wrong = JSON.parse(localStorage.getItem("wrongAnswers") || "[]");
@@ -300,20 +307,21 @@ export default function Quiz() {
 
       setAnsweredIds((prev) => [...prev, rawQ._uid || rawQ.id]);
     },
-    [rawQ, showAnswer, selectedAnswers, correctAnswers]
+    [rawQ, showAnswer, selectedAnswers, correctAnswers, isOrdered]
   );
 
   // Handle option click
-  const handleOptionClick = (key) => {
+  const handleOptionClick = useCallback((key) => {
     if (showAnswer) return;
 
     if (isMultipleChoice) {
-      // Toggle selection in multi-select mode
       setSelectedAnswers((prev) => {
-        const next = prev.includes(key)
-          ? prev.filter((k) => k !== key)
-          : [...prev, key];
-        return next;
+        if (prev.includes(key)) return prev.filter((k) => k !== key);
+        if (isOrdered && prev.length === correctAnswers.length) return prev;
+        // A hotspot allows one selection per field, in any click order.
+        const group = optionGroups?.find((keys) => keys.includes(key));
+        const remaining = group ? prev.filter((k) => !group.includes(k)) : prev;
+        return [...remaining, key];
       });
     } else {
       // Single choice: instant evaluate
@@ -321,7 +329,7 @@ export default function Quiz() {
       setSelectedAnswers(single);
       evaluateAnswers(single);
     }
-  };
+  }, [showAnswer, isMultipleChoice, isOrdered, correctAnswers, optionGroups, evaluateAnswers]);
 
   // Next question
   const nextQuestion = useCallback(() => {
@@ -404,19 +412,19 @@ export default function Quiz() {
   useEffect(() => {
     const handleKeyDown = (e) => {
       // Don't trigger if user is typing in an input
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
 
       if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
         if (showAnswer) {
           e.preventDefault();
           nextQuestion();
-        } else if (isMultipleChoice && selectedAnswers.length > 0) {
+        } else if (isMultipleChoice && canCheck) {
           e.preventDefault();
           evaluateAnswers();
         }
       }
 
-      // Keys A-F or 1-6 for quick option selection
+      // Letter keys for quick option selection
       const upperKey = e.key.toUpperCase();
       const optionLetters = optionEntries.map(([k]) => k.toUpperCase());
       if (optionLetters.includes(upperKey) && !showAnswer) {
@@ -426,7 +434,7 @@ export default function Quiz() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [showAnswer, nextQuestion, isMultipleChoice, selectedAnswers, optionEntries, evaluateAnswers]);
+  }, [showAnswer, nextQuestion, isMultipleChoice, canCheck, optionEntries, evaluateAnswers, handleOptionClick]);
 
   // Image source resolution
   const imageName =
@@ -717,7 +725,7 @@ export default function Quiz() {
 
           {/* Card Top Meta: Question ID & Source Topic */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-800 text-purple-300 border border-slate-700">
                 {rawQ._topicIcon || "📌"}{" "}
                 {lang === "de" ? rawQ._topicNameDe : rawQ._topicNameEn} #{rawQ._originalId}
@@ -725,7 +733,11 @@ export default function Quiz() {
 
               {isMultipleChoice && (
                 <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse">
-                  {lang === "de"
+                  {isOrdered
+                    ? (lang === "de" ? "Reihenfolge" : "Order list")
+                    : optionGroups
+                    ? "Hotspot"
+                    : lang === "de"
                     ? `Mehrfachauswahl: ${correctAnswers.length} Antworten`
                     : `Multiple Choice: Select ${correctAnswers.length} answers`}
                 </span>
@@ -742,13 +754,17 @@ export default function Quiz() {
             )}
           </div>
 
+          {rawQ._topicId === "sc200-new" && (
+            <Sc200CaseStudy questionId={rawQ._originalId} lang={lang} />
+          )}
+
           {/* Question Text */}
-          <h1 className="text-lg sm:text-xl md:text-2xl font-semibold text-slate-100 mb-6 leading-relaxed">
+          <h1 className="whitespace-pre-wrap break-words text-lg sm:text-xl md:text-2xl font-semibold text-slate-100 mb-6 leading-relaxed">
             {qContent.frage || qContent.question || "Keine Frage vorhanden"}
           </h1>
 
           {/* Optional Illustration Image */}
-          {imageUrl && (
+          {imageUrl && rawQ.imageRole !== "solution" && (
             <div className="flex justify-center mb-6">
               <img
                 src={imageUrl}
@@ -763,11 +779,57 @@ export default function Quiz() {
             </div>
           )}
 
+          {isOrdered && (
+            <div className="mb-4 text-sm text-slate-300">
+              {!showAnswer && (
+                <p className="mb-2">
+                  {lang === "de"
+                    ? "Wähle die Schritte der Reihe nach aus. Erneutes Anklicken entfernt einen Schritt."
+                    : "Select the steps in order. Select a step again to remove it."}
+                </p>
+              )}
+              <p aria-live="polite" className="font-semibold text-blue-200">
+                {lang === "de" ? "Deine Reihenfolge" : "Your order"} · {selectedAnswers.join(" → ") || "—"}
+              </p>
+            </div>
+          )}
+
           {/* Options Grid */}
           <div className="space-y-3 sm:space-y-3.5 mb-6">
-            {optionEntries.map(([key, text]) => {
+            {optionGroups ? optionGroups.map((group, index) => {
+              const selected = selectedAnswers.find((key) => group.includes(key));
+              const correct = correctAnswers.find((key) => group.includes(key));
+              const choices = optionEntries.filter(([key]) => group.includes(key));
+              const selectedText = choices.find(([key]) => key === selected)?.[1];
+              const correctText = choices.find(([key]) => key === correct)?.[1];
+              return (
+                <label key={group} className="block text-sm font-medium text-slate-300">
+                  {lang === "de" ? "Feld" : "Field"} {index + 1} ({group[0]}–{group.at(-1)})
+                  <select
+                    className="mt-1.5 block w-full rounded-xl border border-slate-600 bg-slate-800 p-3 text-base text-white"
+                    value={selected || ""}
+                    onChange={(e) => handleOptionClick(e.target.value)}
+                    disabled={showAnswer}
+                  >
+                    <option value="" disabled>{lang === "de" ? "Bitte auswählen" : "Select an option"}</option>
+                    {choices.map(([key, text]) => (
+                      <option key={key} value={key}>{key} · {text}</option>
+                    ))}
+                  </select>
+                  {selectedText?.length > 24 && (
+                    <span className="mt-1 block break-words text-slate-300 md:hidden">{selectedText}</span>
+                  )}
+                  {showAnswer && (
+                    selected === correct
+                      ? <span className="text-emerald-300">✓ {lang === "de" ? "Richtig" : "Correct"}</span>
+                      : <span className="text-rose-300">✗ {lang === "de" ? "Richtige Antwort" : "Correct answer"} · {correct} – {correctText}</span>
+                  )}
+                </label>
+              );
+            }) : optionEntries.map(([key, text]) => {
               const isSelected = selectedAnswers.includes(key);
               const isCorrectAnswer = correctAnswers.includes(key);
+              const correctPosition = !isOrdered || selectedAnswers.indexOf(key) === correctAnswers.indexOf(key);
 
               // Styling calculation based on state
               let btnStyle =
@@ -775,12 +837,12 @@ export default function Quiz() {
               let badgeStyle = "bg-slate-700 text-slate-300";
 
               if (showAnswer) {
-                if (isSelected && isCorrectAnswer) {
+                if (isSelected && isCorrectAnswer && correctPosition) {
                   // User chose correct
                   btnStyle =
                     "bg-emerald-950/60 text-emerald-100 border-emerald-500 shadow-md shadow-emerald-900/30";
                   badgeStyle = "bg-emerald-500 text-white font-bold";
-                } else if (isSelected && !isCorrectAnswer) {
+                } else if (isSelected) {
                   // User chose wrong
                   btnStyle =
                     "bg-rose-950/60 text-rose-100 border-rose-500 shadow-md shadow-rose-900/30";
@@ -805,7 +867,7 @@ export default function Quiz() {
                 <button
                   key={key}
                   onClick={() => handleOptionClick(key)}
-                  disabled={showAnswer}
+                  disabled={showAnswer || (isOrdered && canCheck && !isSelected)}
                   className={`w-full p-3.5 sm:p-4 rounded-2xl text-left transition-all duration-200 cursor-pointer flex items-start gap-3 border ${btnStyle}`}
                 >
                   <span
@@ -814,6 +876,9 @@ export default function Quiz() {
                     {key}
                   </span>
                   <span className="text-sm sm:text-base leading-snug pt-1">{text}</span>
+                  {isOrdered && isSelected && (
+                    <span className="ml-auto font-semibold">{selectedAnswers.indexOf(key) + 1}.</span>
+                  )}
                 </button>
               );
             })}
@@ -824,11 +889,11 @@ export default function Quiz() {
             <div className="flex justify-end mb-4">
               <button
                 onClick={() => evaluateAnswers()}
-                disabled={selectedAnswers.length === 0}
+                disabled={!canCheck}
                 className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer flex items-center gap-2 ${
                   selectedAnswers.length === correctAnswers.length
                     ? "bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-500/30 animate-pulse hover:scale-105"
-                    : selectedAnswers.length > 0
+                  : canCheck
                     ? "bg-purple-600 hover:bg-purple-500 text-white shadow-md"
                     : "bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed opacity-60"
                 }`}
@@ -845,21 +910,16 @@ export default function Quiz() {
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">
-                    {selectedAnswers.length === correctAnswers.length &&
-                    selectedAnswers.every((k) => correctAnswers.includes(k))
-                      ? "✅"
-                      : "❌"}
+                    {isCorrect ? "✅" : "❌"}
                   </span>
                   <h3
                     className={`font-bold text-base sm:text-lg ${
-                      selectedAnswers.length === correctAnswers.length &&
-                      selectedAnswers.every((k) => correctAnswers.includes(k))
+                      isCorrect
                         ? "text-emerald-400"
                         : "text-rose-400"
                     }`}
                   >
-                    {selectedAnswers.length === correctAnswers.length &&
-                    selectedAnswers.every((k) => correctAnswers.includes(k))
+                    {isCorrect
                       ? lang === "de"
                         ? "Richtig! Hervorragend!"
                         : "Correct! Well done!"
@@ -874,13 +934,21 @@ export default function Quiz() {
                 </span>
               </div>
 
+              {imageUrl && rawQ.imageRole === "solution" && (
+                <img
+                  src={imageUrl}
+                  alt={lang === "de" ? "Markierte Lösung" : "Marked solution"}
+                  className="mt-3 w-full rounded-xl border border-slate-700"
+                />
+              )}
+
               {/* Explanation Content */}
               {(qContent.erklärung || qContent.explanation) && (
                 <div className="text-slate-300 text-sm sm:text-base leading-relaxed mt-2 border-t border-slate-700/80 pt-3">
                   <span className="font-semibold text-slate-100 block mb-1">
                     {lang === "de" ? "Erklärung:" : "Explanation:"}
                   </span>
-                  <p>{qContent.erklärung || qContent.explanation}</p>
+                  <p className="whitespace-pre-wrap break-words">{qContent.erklärung || qContent.explanation}</p>
                 </div>
               )}
 
