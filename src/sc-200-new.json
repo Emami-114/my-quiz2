@@ -2049,5 +2049,351 @@
       "answer": "A, F, K",
       "explanation": "1. Microsoft Editor checks grammar and style. For example, it can suggest ways to make a sentence clearer and more concise.\n2. Tap (Reuse Files) finds relevant files used by your team. You can insert content such as a table from one of those files into your document.\n3. Similarity checker in Editor compares passages with online sources and reports the percentage of matching text. You decide whether to insert a citation for each match. The check cannot prove that a text is original."
     }
+  },
+  {
+    "id": 70,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, in dem Microsoft Defender for Cloud aktiviert ist.\n\nAuf einem virtuellen Computer mit Windows 10 ist der Log Analytics-Agent installiert.\n\nSie müssen auf dem virtuellen Computer einen Angriff simulieren, der eine Warnung auslöst.\n\nWas sollten Sie zuerst tun?\n\nHinweis: Die Frage bezieht sich auf das frühere Testverfahren mit dem Log Analytics-Agent.",
+      "optionen": {
+        "A": "Das Log Analytics-Problembehandlungstool ausführen.",
+        "B": "Eine ausführbare Datei kopieren und die Kopie in ASC_AlertTest_662jfi039N.exe umbenennen.",
+        "C": "Die Einstellungen des Microsoft Monitoring Agent ändern.",
+        "D": "Die ausführbare Datei MMASetup mit dem Argument -foo ausführen."
+      },
+      "antwort": "B",
+      "erklärung": "Beim früheren Windows-Test kopierten Sie zunächst eine ausführbare Datei wie calc.exe und benannten die Kopie in ASC_AlertTest_662jfi039N.exe um. Erst danach führten Sie die umbenannte Kopie mit einem Testargument wie -foo aus. MMASetup war das Installationsprogramm des Agents.\n\nDer Dateiname in Option B wurde anhand der Microsoft-Dokumentation von 2022 korrigiert. Der Log Analytics-Agent ist inzwischen außer Betrieb. Das aktuelle Windows-Testverfahren setzt Microsoft Defender for Endpoint über Defender for Servers und aktivierten Echtzeitschutz voraus. Dafür trifft keine der vier Optionen zu."
+    },
+    "en": {
+      "question": "You have an Azure subscription that has Microsoft Defender for Cloud enabled.\n\nYou have a virtual machine that runs Windows 10 and has the Log Analytics agent installed.\n\nYou need to simulate an attack on the virtual machine that will generate an alert.\n\nWhat should you do first?\n\nNote: This question refers to the legacy test procedure that used the Log Analytics agent.",
+      "options": {
+        "A": "Run the Log Analytics Troubleshooting Tool.",
+        "B": "Copy an executable and rename the copy to ASC_AlertTest_662jfi039N.exe.",
+        "C": "Modify the settings of the Microsoft Monitoring Agent.",
+        "D": "Run the MMASetup executable and specify the -foo argument."
+      },
+      "answer": "B",
+      "explanation": "In the legacy Windows test, you first copied an executable such as calc.exe and renamed the copy to ASC_AlertTest_662jfi039N.exe. You then ran the renamed copy with a test argument such as -foo. MMASetup was the agent installer.\n\nThe file name in option B was corrected using Microsoft's 2022 documentation. The Log Analytics agent has since been retired. The current Windows test requires Microsoft Defender for Endpoint deployed through Defender for Servers with real-time protection enabled. None of the four options describes the current procedure."
+    }
+  },
+  {
+    "id": 71,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das Microsoft Defender for Endpoint verwendet.\n\nSie müssen sicherstellen, dass Sie eine benutzerdefinierte Auswahl von IP-Adressen und URLs zulassen oder blockieren können.\n\nWelche Funktion sollten Sie im Microsoft 365 Defender-Portal unter „Einstellungen“ → „Endpunkte“ → „Erweiterte Funktionen“ zuerst aktivieren?",
+      "optionen": {
+        "A": "Endpunkterkennung und -reaktion (EDR) im Blockierungsmodus",
+        "B": "Benutzerdefinierte Netzwerkindikatoren",
+        "C": "Webinhaltsfilterung",
+        "D": "Livereaktion für Server"
+      },
+      "antwort": "B",
+      "erklärung": "Aktivieren Sie „Benutzerdefinierte Netzwerkindikatoren“. Damit können Sie für einzelne IP-Adressen, URLs und Domänen festlegen, ob Defender for Endpoint den Zugriff zulässt oder blockiert. Die Webinhaltsfilterung steuert den Zugriff nach Websitekategorien.\n\nDer englische Begriff „range“ ist hier mehrdeutig. Gemeint ist eine Liste einzelner Ziele. Für einen zusammenhängenden IP-Bereich müssen Sie jede Adresse als eigenen Indikator erfassen. IP-Bereiche und CIDR-Blöcke werden als einzelner Indikator nicht unterstützt."
+    },
+    "en": {
+      "question": "You have an Azure subscription that uses Microsoft Defender for Endpoint.\n\nYou need to ensure that you can allow or block a user-specified range of IP addresses and URLs.\n\nWhat should you enable first under Settings → Endpoints → Advanced features in the Microsoft 365 Defender portal?",
+      "options": {
+        "A": "endpoint detection and response (EDR) in block mode",
+        "B": "custom network indicators",
+        "C": "web content filtering",
+        "D": "Live response for servers"
+      },
+      "answer": "B",
+      "explanation": "Enable Custom network indicators. This lets you specify whether Defender for Endpoint allows or blocks access to individual IP addresses, URLs, and domains. Web content filtering controls access by website category.\n\nThe word “range” is ambiguous here. It refers to a list of individual destinations. To cover a contiguous IP range, create a separate indicator for each address. Defender for Endpoint does not accept an IP range or CIDR block as a single custom indicator."
+    }
+  },
+  {
+    "id": 72,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, in dem Microsoft Defender for Cloud aktiviert ist. Das Abonnement enthält eine Ressourcengruppe namens RG1 mit virtuellen Computern.\n\nSie müssen den Just-in-Time-Zugriff (JIT) für die virtuellen Computer in RG1 konfigurieren. Die Lösung muss folgende Anforderungen erfüllen:\n\n• Die maximale Zugriffsdauer pro Anforderung auf zwei Stunden begrenzen.\n• Den JIT-Zugriff ausschließlich über das Remotedesktopprotokoll (RDP) zulassen.\n• Den Verwaltungsaufwand möglichst gering halten.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Azure AD Privileged Identity Management (PIM)",
+        "B": "Azure Policy",
+        "C": "Azure Front Door",
+        "D": "Azure Bastion"
+      },
+      "antwort": "B",
+      "erklärung": "B ist unter den angebotenen Optionen die beste Wahl, wenn eine benutzerdefinierte Richtlinie vorgesehen ist. Sie können RG1 eine Azure Policy mit dem Effekt DeployIfNotExists zuweisen, deren Vorlage eine JIT-Netzwerkzugriffsrichtlinie bereitstellt. Für die vorhandenen VMs führen Sie einen Korrekturtask aus. Die Vorlage lässt nur den RDP-Port 3389 für JIT-Anforderungen zu und setzt maxRequestAccessDuration auf PT2H (zwei Stunden).\n\nDie Frage ist unvollständig. Die integrierte Azure Policy für JIT prüft nur den Schutz der Verwaltungsports (AuditIfNotExists). Sie konfiguriert weder Port noch Dauer. Für eine einmalige Einrichtung können Sie die VMs in Defender for Cloud unter „Just-in-Time-VM-Zugriff“ gemeinsam auswählen und die Werte direkt festlegen. Diese Option fehlt. JIT setzt Defender for Servers Plan 2 voraus."
+    },
+    "en": {
+      "question": "You have an Azure subscription that has Microsoft Defender for Cloud enabled and contains a resource group named RG1. RG1 contains virtual machines.\n\nYou need to configure just-in-time (JIT) VM access for the virtual machines in RG1. The solution must meet the following requirements:\n\n• Limit the maximum request time to two hours.\n• Limit JIT access to Remote Desktop Protocol (RDP) only.\n• Minimize administrative effort.\n\nWhat should you use?",
+      "options": {
+        "A": "Azure AD Privileged Identity Management (PIM)",
+        "B": "Azure Policy",
+        "C": "Azure Front Door",
+        "D": "Azure Bastion"
+      },
+      "answer": "B",
+      "explanation": "B is the best available choice if a custom policy is intended. You can assign a custom Azure Policy definition to RG1 that uses DeployIfNotExists to deploy a JIT network access policy from a template. Run a remediation task for the existing VMs. The template makes only RDP port 3389 available for JIT requests and sets maxRequestAccessDuration to PT2H (two hours).\n\nThe question is incomplete. The built-in Azure Policy definition for JIT only audits management port protection (AuditIfNotExists). It does not configure the port or duration. For a one-time setup, you can select the VMs together under Just-in-time VM access in Defender for Cloud and configure these settings directly. That option is missing. JIT requires Defender for Servers Plan 2."
+    }
+  },
+  {
+    "id": 73,
+    "de": {
+      "frage": "Sie haben eine benutzerdefinierte Microsoft Sentinel-Arbeitsmappe namens Workbook1.\n\nSie müssen Workbook1 ein Raster hinzufügen. Das Raster darf höchstens 100 Zeilen enthalten.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Im Abfrage-Editor die Einstellungen konfigurieren.",
+        "B": "Im Abfrage-Editor „Erweiterter Editor“ auswählen.",
+        "C": "In der Abfrage für das Raster den Operator project verwenden.",
+        "D": "In der Abfrage für das Raster den Operator take verwenden."
+      },
+      "antwort": "D",
+      "erklärung": "Fügen Sie am Ende der KQL-Abfrage | take 100 hinzu. So liefert die Abfrage höchstens 100 Zeilen an das Raster. Der Operator project bestimmt, welche Spalten ausgegeben werden. In den erweiterten Einstellungen der Abfragekomponente lässt sich auch die Anzeige begrenzen. Die Optionen A und B nennen dafür jedoch keine konkrete Einstellung."
+    },
+    "en": {
+      "question": "You have a custom Microsoft Sentinel workbook named Workbook1.\n\nYou need to add a grid to Workbook1. The solution must ensure that the grid contains a maximum of 100 rows.\n\nWhat should you do?",
+      "options": {
+        "A": "In the query editor interface, configure Settings.",
+        "B": "In the query editor interface, select Advanced Editor.",
+        "C": "In the grid query, include the project operator.",
+        "D": "In the grid query, include the take operator."
+      },
+      "answer": "D",
+      "explanation": "Append | take 100 to the KQL query. This limits the result sent to the grid to at most 100 rows. The project operator controls which columns appear. The query component's advanced settings can also limit how many rows the grid displays, but neither A nor B specifies that setting."
+    }
+  },
+  {
+    "id": 74,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich.\n\nSie erhalten mehrere Warnungen zu fehlgeschlagenen Anmeldeversuchen bei einem Konto. Sie stellen fest, dass es sich um Fehlalarme handelt.\n\nSie müssen verhindern, dass für dieses Konto weitere Warnungen zu fehlgeschlagenen Anmeldungen erzeugt werden. Die Lösung muss folgende Anforderungen erfüllen:\n\n• Für andere Konten müssen weiterhin Warnungen zu fehlgeschlagenen Anmeldungen erzeugt werden.\n• Der Verwaltungsaufwand soll möglichst gering sein.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Eine Automatisierungsregel erstellen.",
+        "B": "Eine Watchlist erstellen.",
+        "C": "Die Analyseregel ändern.",
+        "D": "Dem Entitätsverhalten eine Aktivitätsvorlage hinzufügen."
+      },
+      "antwort": "C",
+      "erklärung": "Schließen Sie das betroffene Konto direkt in der Abfrage der Analyseregel aus, beispielsweise mit einem Filter auf UserPrincipalName. So erzeugt diese Regel für das Konto keine weiteren Warnungen zu fehlgeschlagenen Anmeldungen. Alle anderen Konten werden weiterhin geprüft. Eine Automatisierungsregel kann bereits erstellte Vorfälle schließen, greift aber erst nach der Warnungserstellung. Eine separate Watchlist müsste die Abfrage ebenfalls auswerten."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace.\n\nYou receive multiple alerts for failed sign-in attempts to an account. You identify that the alerts are false positives.\n\nYou need to prevent additional failed sign-in alerts from being generated for the account. The solution must meet the following requirements:\n\n• Ensure that failed sign-in alerts are generated for other accounts.\n• Minimize administrative effort.\n\nWhat should you do?",
+      "options": {
+        "A": "Create an automation rule.",
+        "B": "Create a watchlist.",
+        "C": "Modify the analytics rule.",
+        "D": "Add an activity template to the entity behavior."
+      },
+      "answer": "C",
+      "explanation": "Exclude the affected account directly in the analytics rule query, for example by filtering on UserPrincipalName. This prevents the rule from generating further failed sign-in alerts for that account while it continues to evaluate all other accounts. An automation rule can close existing incidents, but it runs after alert creation. A separate watchlist would still require the query to reference it."
+    }
+  },
+  {
+    "id": 75,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich.\n\nSie möchten für einen integrierten, quellenspezifischen Parser des Advanced Security Information Model (ASIM) eine feste Version verwenden. Automatische Updates sollen die verwendete Version dieses Parsers nicht ändern. Andere Parser sollen weiterhin aktualisiert werden.\n\nWelche zwei Aktionen sollten Sie ausführen? Jede richtige Antwort ist Teil der Lösung und zählt einen Punkt.",
+      "optionen": {
+        "A": "In der Watchlist „ASim Disabled Parsers“ den integrierten Parser ohne Versionsangabe über die Felder CallerContext und SourceSpecificParser gezielt ausschließen.",
+        "B": "Eine Hunting-Abfrage erstellen, die auf den integrierten Parser verweist.",
+        "C": "Den integrierten Parser erneut bereitstellen und CallerContext auf „built-in“ setzen.",
+        "D": "Die gewünschte Version des integrierten Parsers in einen benutzerdefinierten vereinheitlichenden Parser einbinden.",
+        "E": "Eine Analyseregel erstellen, die den integrierten Parser verwendet."
+      },
+      "antwort": "A, D",
+      "erklärung": "Binden Sie zuerst die gewünschte Version ein, zum Beispiel _Im_Dns_AzureFirewallV02 (D). Schließen Sie anschließend den automatisch aktualisierten Aufruf über die Watchlist „ASim Disabled Parsers“ aus (A). Für dieses Beispiel setzen Sie CallerContext auf Exclude_Im_Dns und SourceSpecificParser auf Exclude_Im_Dns_AzureFirewall. So bleibt die gewählte Version aktiv, ohne dass derselbe Datenstrom zusätzlich mit der aktuellen Version verarbeitet wird.\n\nKorrektur der Vorlage: Microsoft dokumentiert zwei Schritte einer Lösung. Die ursprüngliche Option A verlangte eine erneute Bereitstellung mit Any in beiden Feldern. Diese Werte gehören in die Watchlist und würden alle integrierten Parser ausschließen. Die Übung grenzt die Ausnahme auf einen Parser ein."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace.\n\nYou need to pin a built-in, source-specific Advanced Security Information Model (ASIM) parser to a particular version so that automatic updates do not change the version in use. Other parsers must continue to receive updates.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "In the ASim Disabled Parsers watchlist, use CallerContext and SourceSpecificParser to exclude the specific built-in parser without a version suffix.",
+        "B": "Create a hunting query that references the built-in parser.",
+        "C": "Redeploy the built-in parser and set CallerContext to 'built-in'.",
+        "D": "Include the desired version of the built-in parser in a custom unifying parser.",
+        "E": "Create an analytics rule that includes the built-in parser."
+      },
+      "answer": "A, D",
+      "explanation": "First, add the desired version, such as _Im_Dns_AzureFirewallV02, to the custom unifying parser (D). Then exclude the automatically updated parser through the ASim Disabled Parsers watchlist (A). For this example, set CallerContext to Exclude_Im_Dns and SourceSpecificParser to Exclude_Im_Dns_AzureFirewall. This keeps the selected version active without also processing the same data through the latest version.\n\nCorrection to the original question: Microsoft documents two steps in one solution. The original option A called for redeployment with Any in both fields. Those values belong in the watchlist and would exclude all built-in parsers. This exercise limits the exception to one parser."
+    }
+  },
+  {
+    "id": 76,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement, das mit einem hybriden Azure AD-Mandanten (heute Microsoft Entra ID) verknüpft ist.\n\nSie müssen alle Änderungen ermitteln, die in den letzten 30 Tagen an der Gruppe „Domain Admins“ (Domänen-Admins) vorgenommen wurden.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Die Arbeitsmappe „Azure Active Directory Provisioning Analysis“",
+        "B": "Die Übersicht im Insider-Risikomanagement",
+        "C": "Den Bericht über Änderungen an sensiblen Gruppen in Microsoft Defender for Identity",
+        "D": "Die Bewertung des Identitätssicherheitsstatus in Microsoft Defender for Cloud Apps"
+      },
+      "antwort": "C",
+      "erklärung": "Microsoft Defender for Identity stuft die Active Directory-Gruppe „Domain Admins“ standardmäßig als sensibel ein. Der Bericht „Modification to sensitive groups“ listet die erfassten Änderungen an solchen Gruppen auf. Wählen Sie beim Herunterladen die letzten 30 Tage aus und filtern Sie den Bericht nach „Domain Admins“. Für eine vollständige Übersicht muss Defender for Identity die relevanten Ereignisse der Domänencontroller während des gesamten Zeitraums erfasst haben."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that is linked to a hybrid Azure AD tenant.\n\nYou need to identify all the changes made to the Domain Admins group during the past 30 days.\n\nWhat should you use?",
+      "options": {
+        "A": "the Azure Active Directory Provisioning Analysis workbook",
+        "B": "the Overview settings of Insider risk management",
+        "C": "the Modifications of sensitive groups report in Microsoft Defender for Identity",
+        "D": "the identity security posture assessment in Microsoft Defender for Cloud Apps"
+      },
+      "answer": "C",
+      "explanation": "Microsoft Defender for Identity classifies the Domain Admins group in Active Directory as sensitive by default. The Modification to sensitive groups report lists recorded changes to these groups. Select the past 30 days when downloading the report and filter it for Domain Admins. A complete report requires Defender for Identity to have collected the relevant domain controller events throughout that period."
+    }
+  },
+  {
+    "id": 77,
+    "de": {
+      "frage": "Sie haben zwei Azure-Abonnements, die Microsoft Defender for Cloud verwenden.\n\nSie müssen bestimmte Sicherheitswarnungen von Defender for Cloud auf Ebene der Stammverwaltungsgruppe unterdrücken. Der Verwaltungsaufwand soll möglichst gering sein.\n\nWas sollten Sie im Azure-Portal tun?",
+      "optionen": {
+        "A": "Eine Richtlinienzuweisung in Azure Policy erstellen.",
+        "B": "Die Einstellungen für den Workloadschutz in Defender for Cloud ändern.",
+        "C": "Eine Warnungsregel in Azure Monitor erstellen.",
+        "D": "Die Warnungseinstellungen in Defender for Cloud ändern."
+      },
+      "antwort": "A",
+      "erklärung": "Weisen Sie der Stammverwaltungsgruppe in Azure Policy die integrierte Richtlinie „Deploy - Configure suppression rules for Azure Security Center alerts“ zu. Damit können Sie die Unterdrückungsregeln für die ausgewählten Warnungstypen zentral in beiden Abonnements bereitstellen. Die direkte Konfiguration in Defender for Cloud bietet als Geltungsbereich nur Abonnements an."
+    },
+    "en": {
+      "question": "You have two Azure subscriptions that use Microsoft Defender for Cloud.\n\nYou need to ensure that specific Defender for Cloud security alerts are suppressed at the root management group level. The solution must minimize administrative effort.\n\nWhat should you do in the Azure portal?",
+      "options": {
+        "A": "Create an Azure Policy assignment.",
+        "B": "Modify the Workload protections settings in Defender for Cloud.",
+        "C": "Create an alert rule in Azure Monitor.",
+        "D": "Modify the alert settings in Defender for Cloud."
+      },
+      "answer": "A",
+      "explanation": "In Azure Policy, assign the built-in policy “Deploy - Configure suppression rules for Azure Security Center alerts” to the root management group. This single assignment deploys suppression rules for the selected alert types across both subscriptions. The suppression rule settings in Defender for Cloud let you select only subscriptions as the scope."
+    }
+  },
+  {
+    "id": 78,
+    "de": {
+      "frage": "In Ihrem Microsoft Sentinel-Arbeitsbereich liegt ein Vorfall vor, den die Analyseregel „Brute force attack against Azure Portal“ ausgelöst hat.\n\nSie müssen die Geolokationsdaten zu diesem Vorfall ermitteln.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Unter „Übersicht“ die Karte potenziell schädlicher Ereignisse prüfen.",
+        "B": "Unter „Vorfälle“ die Details der mit dem Vorfall verknüpften IP-Entität (IPCustomEntity) prüfen.",
+        "C": "Unter „Vorfälle“ die Details der mit dem Vorfall verknüpften Kontoentität (AccountCustomEntity) prüfen.",
+        "D": "Unter „Untersuchung“ die Erkenntnisse zur Vorfallsentität prüfen."
+      },
+      "antwort": "B",
+      "erklärung": "Öffnen Sie den Vorfall und wählen Sie auf der Registerkarte „Entitäten“ die Quell-IP-Adresse der Anmeldeversuche aus. Die Karte „Info“ zeigt die verfügbaren Geolokationsdaten dieser IP-Adresse an. IPCustomEntity ist die ältere Spaltenbezeichnung für die IP-Zuordnung. Der angezeigte Standort bezieht sich auf die IP-Adresse und kann vom tatsächlichen Standort der Person abweichen."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that contains an incident triggered by the “Brute force attack against Azure Portal” analytics rule.\n\nYou need to identify the geolocation information that corresponds to the incident.\n\nWhat should you do?",
+      "options": {
+        "A": "From Overview, review the Potential malicious events map.",
+        "B": "From Incidents, review the details of the IP entity (IPCustomEntity) associated with the incident.",
+        "C": "From Incidents, review the details of the account entity (AccountCustomEntity) associated with the incident.",
+        "D": "From Investigation, review insights on the incident entity."
+      },
+      "answer": "B",
+      "explanation": "Open the incident and select the source IP address of the sign-in attempts on the Entities tab. The Info card displays any available geolocation data for that IP address. IPCustomEntity is the legacy column name for the IP mapping. The location refers to the IP address and may differ from the actual location of the person making the attempts."
+    }
+  },
+  {
+    "id": 79,
+    "label": "79-new",
+    "type": "order-list",
+    "image": "sc-200/79-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich namens workspace1 und einen virtuellen Azure-Computer namens VM1.\n\nSie erhalten eine Warnung wegen verdächtiger PowerShell-Nutzung auf VM1.\n\nSie müssen den Vorfall untersuchen und ermitteln, welches Ereignis die Warnung ausgelöst hat. Außerdem müssen Sie feststellen, ob nach der Warnung auf VM1 folgende Aktionen stattgefunden haben:\n\n• Mitgliedschaften in lokalen Gruppen wurden geändert.\n• Ereignisprotokolle wurden geleert.\n\nWelche drei Aktionen sollten Sie im Azure-Portal in welcher Reihenfolge ausführen? Verschieben Sie die passenden Aktionen aus der Liste in den Antwortbereich und ordnen Sie sie in der richtigen Reihenfolge an.",
+      "optionen": {
+        "A": "Im Detailbereich des Vorfalls „Untersuchen“ auswählen.",
+        "B": "Unter „Untersuchung“ die Entität auswählen, die VM1 darstellt.",
+        "C": "Unter „Untersuchung“ die Entität auswählen, die powershell.exe darstellt.",
+        "D": "Unter „Untersuchung“ die Option „Zeitachse“ auswählen.",
+        "E": "Unter „Untersuchung“ die Option „Info“ auswählen.",
+        "F": "Unter „Untersuchung“ die Option „Erkenntnisse“ auswählen."
+      },
+      "antwort": "A, B, D",
+      "erklärung": "1. Öffnen Sie mit „Untersuchen“ das Untersuchungsdiagramm des Vorfalls (A).\n2. Wählen Sie die Hostentität VM1 aus (B). Änderungen an lokalen Gruppen und das Leeren von Protokollen können auch von anderen Prozessen als powershell.exe ausgehen.\n3. Öffnen Sie die Zeitachse (D). Suchen Sie die PowerShell-Warnung und prüfen Sie die danach erfassten Aktivitäten auf VM1 auf beide genannten Aktionen.\n\nDie Zeitachse fasst Aktivitäten zusammen. Um das genaue auslösende Ereignis zu prüfen, öffnen Sie in der Vorfallszeitachse die Warnungsdetails und wählen Sie die Systemwarnungs-ID aus. Dieser Detailaufruf fehlt in der Auswahlliste. Fehlen die entsprechenden Protokolldaten, lässt sich aus einem leeren Verlauf nicht schließen, dass die Aktionen ausgeblieben sind."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace named workspace1 and an Azure virtual machine named VM1.\n\nYou receive an alert for suspicious use of PowerShell on VM1.\n\nYou need to investigate the incident, identify which event triggered the alert, and identify whether the following actions occurred on VM1 after the alert:\n\n• The modification of local group memberships\n• The purging of event logs\n\nWhich three actions should you perform in sequence in the Azure portal? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+      "options": {
+        "A": "From the details pane of the incident, select Investigate.",
+        "B": "From the Investigation blade, select the entity that represents VM1.",
+        "C": "From the Investigation blade, select the entity that represents powershell.exe.",
+        "D": "From the Investigation blade, select Timeline.",
+        "E": "From the Investigation blade, select Info.",
+        "F": "From the Investigation blade, select Insights."
+      },
+      "answer": "A, B, D",
+      "explanation": "1. Select Investigate to open the incident investigation graph (A).\n2. Select the VM1 host entity (B). Processes other than powershell.exe can also change local group memberships or clear event logs.\n3. Select Timeline (D). Locate the PowerShell alert and review the subsequent activities recorded on VM1 for both actions.\n\nThe timeline summarizes activities. To verify the exact triggering event, open the alert details on the incident timeline and select the System alert ID. The choices omit this drill-down. If the relevant logs are missing, an empty timeline cannot rule out either action."
+    }
+  },
+  {
+    "id": 80,
+    "label": "80-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/80-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich namens sws1.\n\nSie müssen eine Hunting-Abfrage erstellen, um Benutzer zu ermitteln, die die Zugriffsschlüssel mehrerer Azure-Speicherkonten auflisten. Benutzer, die nur die Schlüssel eines einzigen Speicherkontos auflisten, sollen ausgeschlossen werden.\n\nWie sollten Sie die Abfrage vervollständigen? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n[1]\n| where OperationNameValue == \"microsoft.storage/storageaccounts/listkeys/action\"\n| where ActivityStatusValue == \"Succeeded\"\n| join kind= inner (\n    AzureActivity\n    | where OperationNameValue == \"microsoft.storage/storageaccounts/listkeys/action\"\n    | where ActivityStatusValue == \"Succeeded\"\n    | project ExpectedIpAddress=CallerIpAddress, Caller\n    | evaluate [2]\n) on Caller\n| where CallerIpAddress != ExpectedIpAddress\n| summarize ResourceIds = make_set(ResourceId), ResourceIdCount = dcount(ResourceId)\n        by OperationNameValue, Caller, CallerIpAddress\n\n1. Quelltabelle (A–C)\n2. Plug-In für evaluate (D–F)\n\nHinweis: Wählen Sie die passenden Einträge für die beiden Lücken der Vorlage. Für die vollständige Anforderung muss die Abfrage zusätzlich korrigiert werden.",
+      "optionen": {
+        "A": "AzureActivity",
+        "B": "BehaviorAnalytics",
+        "C": "SecurityEvent",
+        "D": "autocluster()",
+        "E": "bin()",
+        "F": "count()"
+      },
+      "antwort": "A, D",
+      "erklärung": "1. AzureActivity enthält die Verwaltungsvorgänge für Azure-Ressourcen, darunter das Auflisten der Speicherkontoschlüssel (listKeys).\n2. Nur autocluster() passt hier zu evaluate. Das Plug-In erkennt häufige Muster in den Kombinationen aus Aufrufer und IP-Adresse.\n\nKeine Kombination der angebotenen Optionen erfüllt allein die Anforderung. Die Vorlage zählt verschiedene Ressourcen, filtert aber einzelne Konten nicht heraus. Der IP-Vergleich kann gültige Zugriffe ausschließen. Außerdem würden zwei Konten, die ein Benutzer von verschiedenen IP-Adressen aus abfragt, in getrennten Gruppen landen.\n\nKorrigierte Abfrage für sws1. Sie zählt pro Aufrufer jedes Speicherkonto nur einmal und behält nur Aufrufer mit mindestens zwei Konten bei. Falls Caller auch Dienstidentitäten enthält, müssen Sie diese für eine reine Benutzerliste anhand der Identitätsdaten ausschließen.\n\nAzureActivity\n| where OperationNameValue =~ \"Microsoft.Storage/storageAccounts/listKeys/action\"\n| where ActivityStatusValue in~ (\"Succeeded\", \"Success\")\n| extend AccountId = tolower(coalesce(_ResourceId, ResourceId))\n| where isnotempty(Caller) and isnotempty(AccountId)\n| summarize ResourceIds = make_set(AccountId), ResourceIdCount = dcount(AccountId)\n        by Caller = tolower(Caller)\n| where ResourceIdCount > 1"
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace named sws1.\n\nYou need to create a hunting query to identify users that list storage keys of multiple Azure Storage accounts. The solution must exclude users that list storage keys for a single storage account.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n[1]\n| where OperationNameValue == \"microsoft.storage/storageaccounts/listkeys/action\"\n| where ActivityStatusValue == \"Succeeded\"\n| join kind= inner (\n    AzureActivity\n    | where OperationNameValue == \"microsoft.storage/storageaccounts/listkeys/action\"\n    | where ActivityStatusValue == \"Succeeded\"\n    | project ExpectedIpAddress=CallerIpAddress, Caller\n    | evaluate [2]\n) on Caller\n| where CallerIpAddress != ExpectedIpAddress\n| summarize ResourceIds = make_set(ResourceId), ResourceIdCount = dcount(ResourceId)\n        by OperationNameValue, Caller, CallerIpAddress\n\n1. Source table (A–C)\n2. Plugin for evaluate (D–F)\n\nNote: Select the entries that fit the two blanks in the original query. The query needs additional changes to meet the full requirement.",
+      "options": {
+        "A": "AzureActivity",
+        "B": "BehaviorAnalytics",
+        "C": "SecurityEvent",
+        "D": "autocluster()",
+        "E": "bin()",
+        "F": "count()"
+      },
+      "answer": "A, D",
+      "explanation": "1. AzureActivity records Azure resource management operations, including requests to list storage account keys (listKeys).\n2. Only autocluster() fits the evaluate operator here. The plugin identifies common patterns in combinations of callers and IP addresses.\n\nNo combination of the available options fully meets the requirement. The original query counts distinct resources but never filters out single accounts. The IP comparison can discard relevant requests. Grouping by IP address also splits the results when a user accesses two accounts from different IP addresses.\n\nThe corrected query for sws1 counts each storage account once per caller and keeps only callers with at least two accounts. If Caller also includes service identities, use identity data to exclude those for a user-only list.\n\nAzureActivity\n| where OperationNameValue =~ \"Microsoft.Storage/storageAccounts/listKeys/action\"\n| where ActivityStatusValue in~ (\"Succeeded\", \"Success\")\n| extend AccountId = tolower(coalesce(_ResourceId, ResourceId))\n| where isnotempty(Caller) and isnotempty(AccountId)\n| summarize ResourceIds = make_set(AccountId), ResourceIdCount = dcount(AccountId)\n        by Caller = tolower(Caller)\n| where ResourceIdCount > 1"
+    }
+  },
+  {
+    "id": 81,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich namens workspace1, der benutzerdefinierte Kusto-Abfragen enthält.\n\nSie müssen ein Python-basiertes Jupyter-Notebook erstellen, das die Abfrageergebnisse visualisiert. Die Visualisierungen sollen an ein Dashboard angeheftet werden. Der Entwicklungsaufwand soll möglichst gering sein.\n\nWas sollten Sie zum Erstellen der Visualisierungen verwenden?",
+      "optionen": {
+        "A": "Plotly",
+        "B": "TensorFlow",
+        "C": "MSTICPy",
+        "D": "Matplotlib"
+      },
+      "antwort": "C",
+      "erklärung": "Für typische Sentinel-Visualisierungen ist MSTICPy (C) die naheliegende Wahl. Mit QueryProvider.exec_query() können Sie vorhandene KQL-Abfragen für workspace1 ausführen. Für die Ergebnisse bietet MSTICPy fertige Darstellungen wie interaktive Zeitachsen und Prozessbäume. Das spart eigenen Python-Code.\n\nDie Vorlage ist mehrdeutig. Wenn das Notebook Kqlmagic und den KQL-Operator render verwendet, ist auch Plotly (A) plausibel. Die Frage nennt weder den Diagrammtyp noch das Ziel-Dashboard. Für ein Azure-Dashboard dokumentiert Microsoft das Anheften von Abfrageergebnissen aus Log Analytics. Daraus lässt sich kein direktes Anheften von MSTICPy-Diagrammen ableiten."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace named workspace1 that contains custom Kusto queries.\n\nYou need to create a Python-based Jupyter notebook that will create visuals. The visuals will display the results of the queries and be pinned to a dashboard. The solution must minimize development effort.\n\nWhat should you use to create the visuals?",
+      "options": {
+        "A": "Plotly",
+        "B": "TensorFlow",
+        "C": "MSTICPy",
+        "D": "Matplotlib"
+      },
+      "answer": "C",
+      "explanation": "MSTICPy (C) is the most likely choice for typical Sentinel visualizations. You can run existing KQL queries against workspace1 with QueryProvider.exec_query(). MSTICPy provides ready-made visualizations such as interactive timelines and process trees, reducing the amount of Python code you need to write.\n\nThe question is ambiguous. If the notebook uses Kqlmagic with the KQL render operator, Plotly (A) is also plausible. The question specifies neither the chart type nor the target dashboard. For an Azure dashboard, Microsoft documents pinning query results from Log Analytics. That workflow does not establish that MSTICPy charts can be pinned directly."
+    }
+  },
+  {
+    "id": 82,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das Microsoft Sentinel verwendet.\n\nSie müssen den Verwaltungsaufwand für die Reaktion auf Vorfälle und die Behebung der von Microsoft Sentinel erkannten Sicherheitsbedrohungen minimieren.\n\nWelche zwei Funktionen sollten Sie verwenden? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Lesezeichen in Microsoft Sentinel",
+        "B": "Runbooks in Azure Automation",
+        "C": "Automatisierungsregeln in Microsoft Sentinel",
+        "D": "Playbooks in Microsoft Sentinel",
+        "E": "Funktions-Apps in Azure Functions"
+      },
+      "antwort": "C, D",
+      "erklärung": "Eine Automatisierungsregel (C) prüft beim Erstellen oder Aktualisieren eines Vorfalls, ob die festgelegten Bedingungen erfüllt sind. Wenn sie zutreffen, startet die Regel ein Playbook (D). Das Playbook führt die konfigurierten Maßnahmen aus, etwa ein kompromittiertes Konto zu sperren oder ein Gerät vom Netzwerk zu isolieren. So muss das Sicherheitsteam diese Schritte nicht für jeden passenden Vorfall manuell ausführen."
+    },
+    "en": {
+      "question": "You have an Azure subscription that uses Microsoft Sentinel.\n\nYou need to minimize the administrative effort required to respond to incidents and remediate the security threats detected by Microsoft Sentinel.\n\nWhich two features should you use? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Microsoft Sentinel bookmarks",
+        "B": "Azure Automation runbooks",
+        "C": "Microsoft Sentinel automation rules",
+        "D": "Microsoft Sentinel playbooks",
+        "E": "Azure Functions apps"
+      },
+      "answer": "C, D",
+      "explanation": "An automation rule (C) checks whether an incident meets the specified conditions when it is created or updated. If the conditions match, the rule starts a playbook (D). The playbook performs the configured actions, such as blocking a compromised account or isolating a device from the network. This saves the security team from repeating these steps manually for each matching incident."
+    }
   }
 ]
