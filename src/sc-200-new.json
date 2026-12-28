@@ -2395,5 +2395,793 @@
       "answer": "C, D",
       "explanation": "An automation rule (C) checks whether an incident meets the specified conditions when it is created or updated. If the conditions match, the rule starts a playbook (D). The playbook performs the configured actions, such as blocking a compromised account or isolating a device from the network. This saves the security team from repeating these steps manually for each matching incident."
     }
+  },
+  {
+    "id": 83,
+    "label": "83-new",
+    "type": "order-list",
+    "image": "sc-200/83-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement mit zehn virtuellen Computern, die in Microsoft Defender for Cloud eingebunden sind.\n\nSie müssen sicherstellen, dass Sie eine E-Mail erhalten, wenn Defender for Cloud auf einem virtuellen Computer Aktivitäten erkennt, die auf das Mining von Kryptowährungen hindeuten. Die Lösung muss eine Test-E-Mail erzeugen.\n\nWelche drei Aktionen sollten Sie in welcher Reihenfolge ausführen? Verschieben Sie die passenden Aktionen aus der Liste in den Antwortbereich und ordnen Sie sie in der richtigen Reihenfolge an.",
+      "optionen": {
+        "A": "In Defender for Cloud unter „Workflowautomatisierung“ den Status der Workflowautomatisierung ändern.",
+        "B": "Im Logik-App-Designer einen Trigger ausführen.",
+        "C": "In Defender for Cloud unter „Sicherheitswarnungen“ eine Beispielwarnung erstellen.",
+        "D": "Im Logik-App-Designer eine Logik-App erstellen.",
+        "E": "In Defender for Cloud unter „Workflowautomatisierung“ eine Workflowautomatisierung hinzufügen."
+      },
+      "antwort": "E, D, C",
+      "erklärung": "1. Öffnen Sie in Defender for Cloud „Workflowautomatisierung hinzufügen“ (E). Wählen Sie Sicherheitswarnungen als Auslöser und filtern Sie nach dem Titel der Mining-Warnung.\n2. Erstellen Sie über den Bereich „Aktionen“ eine Logik-App (D). Konfigurieren Sie im Designer den Defender-for-Cloud-Trigger für Sicherheitswarnungen und eine Aktion zum Senden einer E-Mail an Ihre Adresse. Kehren Sie zur Automatisierung zurück, wählen Sie die Logik-App aus und speichern Sie die Regel.\n3. Erstellen Sie unter „Sicherheitswarnungen“ eine Beispielwarnung (C) und prüfen Sie den Posteingang. So testen Sie auch die Auslösung durch Defender for Cloud.\n\nHinweis: Die Anleitung auf Microsoft Learn beginnt mit dem Öffnen des Formulars (E). Wenn „hinzufügen“ das endgültige Speichern meint, ist auch D vor E möglich. Beim Erstellen von Beispielwarnungen wählen Sie einen Defender-Plan aus. Eine Mining-Warnung ist dabei nicht garantiert. Falls kein Beispiel zum Filter passt, lassen Sie für den Test vorübergehend den Titel einer erzeugten Beispielwarnung zu, wiederholen Sie den Test und stellen Sie anschließend den Mining-Filter wieder her."
+    },
+    "en": {
+      "question": "You have an Azure subscription. The subscription contains 10 virtual machines that are onboarded to Microsoft Defender for Cloud.\n\nYou need to ensure that when Defender for Cloud detects digital currency mining behavior on a virtual machine, you receive an email notification. The solution must generate a test email.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+      "options": {
+        "A": "From Workflow automation in Defender for Cloud, change the status of the workflow automation.",
+        "B": "From Logic App Designer, run a trigger.",
+        "C": "From Security alerts in Defender for Cloud, create a sample alert.",
+        "D": "From Logic App Designer, create a logic app.",
+        "E": "From Workflow automation in Defender for Cloud, add a workflow automation."
+      },
+      "answer": "E, D, C",
+      "explanation": "1. Open Add workflow automation in Defender for Cloud (E). Choose security alerts as the trigger and filter by the title of the mining alert.\n2. From the Actions section, create a logic app (D). In the designer, configure the Defender for Cloud security alert trigger and an action to send an email to your address. Return to the automation, select the logic app, and save the rule.\n3. Create a sample alert under Security alerts (C) and check your inbox. This also tests whether Defender for Cloud triggers the workflow.\n\nNote: Microsoft Learn starts by opening the form (E). If 'add' means saving the completed rule, D can also precede E. When you generate sample alerts, you select a Defender plan. The samples may not include a mining alert. If none match the filter, temporarily allow the title of a generated sample alert, repeat the test, and then restore the mining filter."
+    }
+  },
+  {
+    "id": 84,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft 365 Defender verwendet.\n\nSie müssen alle Entitäten ermitteln, die von einem Vorfall betroffen sind.\n\nWelche Registerkarte sollten Sie im Microsoft 365 Defender-Portal verwenden?",
+      "optionen": {
+        "A": "Untersuchungen",
+        "B": "Geräte",
+        "C": "Beweise und Reaktion (Evidence and Response)",
+        "D": "Warnungen (Alerts)"
+      },
+      "antwort": "D",
+      "erklärung": "Öffnen Sie im Vorfall die Registerkarte „Warnungen“ (D) und wählen Sie eine Warnung aus. Laut Microsoft Learn zeigt Defender die Warnung im Kontext des gesamten Vorfalls an. Dort sehen Sie alle vom Angriff betroffenen Entitäten, darunter Geräte, Dateien, Benutzer, Cloud-Apps und Postfächer.\n\nDie Frage ist in der klassischen Portalansicht nicht ganz eindeutig. „Beweise und Reaktion“ (C) fasst die unterstützten Ereignisse und verdächtigen Entitäten aus den Warnungen des Vorfalls zusammen. Da die Frage ausdrücklich nach allen betroffenen Entitäten fragt, passt die Beschreibung von „Warnungen“ am besten."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft 365 Defender.\n\nYou need to identify all the entities affected by an incident.\n\nWhich tab should you use in the Microsoft 365 Defender portal?",
+      "options": {
+        "A": "Investigations",
+        "B": "Devices",
+        "C": "Evidence and Response",
+        "D": "Alerts"
+      },
+      "answer": "D",
+      "explanation": "Open the Alerts tab (D) in the incident and select an alert. Microsoft Learn explains that Defender shows the alert in the context of the entire incident. You can see all entities affected by the attack, including devices, files, users, cloud apps, and mailboxes.\n\nThe wording leaves some ambiguity in the classic portal experience. Evidence and Response (C) brings together supported events and suspicious entities from the incident's alerts. Because the question specifically asks for all affected entities, the description of Alerts is the closest match."
+    }
+  },
+  {
+    "id": 85,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, in dem Microsoft 365 Defender aktiviert ist.\n\nSie müssen alle Änderungen ermitteln, die in den letzten sieben Tagen an Vertraulichkeitsbezeichnungen vorgenommen wurden.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Den Bereich „Vorfälle“ im Microsoft 365 Defender-Portal",
+        "B": "Die Einstellungen für „Warnungen“ im Bereich „Verhinderung von Datenverlust“ im Microsoft 365 Compliance Center",
+        "C": "Den Aktivitäts-Explorer im Microsoft 365 Compliance Center",
+        "D": "Die Einstellungen für „Explorer“ im Bereich „E-Mail und Zusammenarbeit“ im Microsoft 365 Defender-Portal"
+      },
+      "antwort": "C",
+      "erklärung": "Öffnen Sie den Aktivitäts-Explorer (C) im heutigen Microsoft Purview-Portal. Stellen Sie den Datumsbereich auf die letzten sieben Tage ein und filtern Sie nach dem Anwenden, Ändern und Entfernen von Vertraulichkeitsbezeichnungen. So sehen Sie beispielsweise, wann jemand die Bezeichnung einer Datei von „Vertraulich“ auf „Allgemein“ geändert hat.\n\nDie Frage lässt offen, was geändert wurde. Antwort C bezieht sich auf die Kennzeichnung von Inhalten wie Dateien und E-Mails. Für administrative Änderungen an den Bezeichnungseinstellungen selbst ist keine der angebotenen Optionen eindeutig passend."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that has Microsoft 365 Defender enabled.\n\nYou need to identify all the changes made to sensitivity labels during the past seven days.\n\nWhat should you use?",
+      "options": {
+        "A": "the Incidents blade of the Microsoft 365 Defender portal",
+        "B": "the Alerts settings on the Data Loss Prevention blade of the Microsoft 365 compliance center",
+        "C": "Activity explorer in the Microsoft 365 compliance center",
+        "D": "the Explorer settings on the Email & collaboration blade of the Microsoft 365 Defender portal"
+      },
+      "answer": "C",
+      "explanation": "Open Activity explorer (C), now in the Microsoft Purview portal. Set the date range to the past seven days and filter for sensitivity labels applied, changed, or removed. For example, you can see when someone changed a file's label from Confidential to General.\n\nThe question leaves the scope of the changes unclear. Answer C applies to labeling activity on content such as files and emails. If the question means administrative changes to the label settings themselves, none of the listed options is a clear fit."
+    }
+  },
+  {
+    "id": 86,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement, mit dem Sie Microsoft SharePoint Online verwenden.\n\nSie löschen Benutzer aus dem Abonnement.\n\nSie möchten benachrichtigt werden, wenn diese Benutzer im Monat vor der Löschung ihrer Konten zahlreiche Dokumente von SharePoint Online-Websites heruntergeladen haben.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Eine Dateirichtlinie in Microsoft Defender for Cloud Apps",
+        "B": "Eine Richtlinie für Zugriffsüberprüfungen",
+        "C": "Eine Warnungsrichtlinie in Microsoft Defender for Office 365",
+        "D": "Eine Insider-Risikorichtlinie"
+      },
+      "antwort": "D",
+      "erklärung": "Verwenden Sie in Microsoft Purview die Richtlinienvorlage „Datendiebstahl durch ausscheidende Benutzer“ (D). Wählen Sie die Kontolöschung in Microsoft Entra ID als Auslöser und stellen Sie die Erkennung früherer Aktivitäten auf 30 Tage ein. So bewertet die Richtlinie die protokollierten SharePoint-Downloads aus der Zeit vor der Löschung und kann bei auffällig vielen Downloads eine Warnung auslösen."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft SharePoint Online.\n\nYou delete users from the subscription.\n\nYou need to be notified if the deleted users downloaded numerous documents from SharePoint Online sites during the month before their accounts were deleted.\n\nWhat should you use?",
+      "options": {
+        "A": "a file policy in Microsoft Defender for Cloud Apps",
+        "B": "an access review policy",
+        "C": "an alert policy in Microsoft Defender for Office 365",
+        "D": "an insider risk policy"
+      },
+      "answer": "D",
+      "explanation": "In Microsoft Purview, use the Data theft by departing users policy template (D). Select Microsoft Entra ID account deletion as the triggering event and set Past activity detection to 30 days. The policy then evaluates SharePoint downloads recorded before the account was deleted and can generate an alert for unusually high download activity."
+    }
+  },
+  {
+    "id": 87,
+    "label": "87-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/87-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, in dem Microsoft 365 Defender verwendet wird und das einen Benutzer namens User1 enthält.\n\nSie werden darüber informiert, dass das Konto von User1 kompromittiert wurde.\n\nSie müssen die Warnungen überprüfen, die auf den Geräten ausgelöst wurden, an denen sich User1 angemeldet hat.\n\nWie sollten Sie die Abfrage vervollständigen? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\nDeviceInfo\n| where LoggedOnUsers contains 'user1'\n| distinct DeviceId\n| [1] kind=inner AlertEvidence on DeviceId\n| project AlertId\n| join AlertInfo on AlertId\n| [2] AlertId, Timestamp, Title, Severity, Category\n\n1. Erster Operator (A–C)\n2. Zweiter Operator (D–F)",
+      "optionen": {
+        "A": "extend",
+        "B": "join",
+        "C": "project",
+        "D": "project",
+        "E": "summarize",
+        "F": "take"
+      },
+      "antwort": "B, D",
+      "erklärung": "1. Mit join kind=inner (B) verknüpfen Sie die ermittelten Geräte über DeviceId mit den passenden Einträgen in AlertEvidence. Der nächste join ruft über AlertId die Warnungsdetails aus AlertInfo ab.\n2. Mit project (D) geben Sie nur die fünf gewünschten Spalten aus. Das sind die Warnungs-ID, der Zeitstempel, der Titel, der Schweregrad und die Kategorie.\n\nHinweis für die Praxis: contains 'user1' sucht nach einer Zeichenfolge und ignoriert die Groß- und Kleinschreibung. Deshalb kann auch User10 erfasst werden. Prüfen Sie für eine eindeutige Zuordnung den vollständigen Kontonamen in LoggedOnUsers."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft 365 Defender and contains a user named User1.\n\nYou are notified that the account of User1 is compromised.\n\nYou need to review the alerts triggered on the devices to which User1 signed in.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\nDeviceInfo\n| where LoggedOnUsers contains 'user1'\n| distinct DeviceId\n| [1] kind=inner AlertEvidence on DeviceId\n| project AlertId\n| join AlertInfo on AlertId\n| [2] AlertId, Timestamp, Title, Severity, Category\n\n1. First operator (A–C)\n2. Second operator (D–F)",
+      "options": {
+        "A": "extend",
+        "B": "join",
+        "C": "project",
+        "D": "project",
+        "E": "summarize",
+        "F": "take"
+      },
+      "answer": "B, D",
+      "explanation": "1. Use join kind=inner (B) to match the identified devices to AlertEvidence records by DeviceId. The next join retrieves alert details from AlertInfo by AlertId.\n2. Use project (D) to return only the five requested columns for each alert. These are the alert ID, timestamp, title, severity, and category.\n\nPractical note: contains 'user1' performs a case-insensitive substring search, so it can also match User10. For an exact match, check the full account name in LoggedOnUsers."
+    }
+  },
+  {
+    "id": 88,
+    "label": "88-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/88-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement mit 200 Windows 10-Geräten, die in Microsoft Defender for Endpoint eingebunden sind.\n\nSie müssen sicherstellen, dass Benutzer direkt aus dem Microsoft 365 Defender-Portal über eine Remoteshell auf die Geräte zugreifen können. Die Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWas sollten Sie im Microsoft 365 Defender-Portal tun? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\nZusatzannahme für diese Übung: Verwenden Sie für die Geräte die von Microsoft empfohlene Automatisierungsstufe.\n\n1. Microsoft Defender for Endpoint konfigurieren (A–C)\n2. Geräte konfigurieren (D–F)",
+      "optionen": {
+        "A": "Endpunkterkennung und -reaktion (EDR) im Blockmodus aktivieren",
+        "B": "Livereaktion (Live Response) aktivieren",
+        "C": "Manipulationsschutz deaktivieren",
+        "D": "Einen Auftrag zur Netzwerkbewertung hinzufügen",
+        "E": "Eine Gerätegruppe mit den Geräten erstellen und die Automatisierungsstufe auf „Vollständig“ (Full) festlegen",
+        "F": "Eine Gerätegruppe mit den Geräten erstellen und die Automatisierungsstufe auf „Keine automatisierte Reaktion“ (No automated response) festlegen"
+      },
+      "antwort": "B, E",
+      "erklärung": "1. Aktivieren Sie unter „Einstellungen > Endpunkte > Erweiterte Funktionen“ die Livereaktion (B). Damit lässt sich im Portal eine Remoteshell auf einem Gerät öffnen.\n2. Fassen Sie die 200 Geräte in einer Gerätegruppe zusammen. Unter der Zusatzannahme ist E richtig, weil Microsoft für die automatische Bedrohungsbehebung „Full“ empfiehlt.\n\nDie ursprüngliche Frage ist im zweiten Feld mehrdeutig. Die Automatisierungsstufe regelt die automatische Untersuchung und Behebung von Bedrohungen. Weder „Full“ noch „No automated response“ erteilt Benutzern Shellzugriff. Option F schränkt die Benutzerrechte nicht weiter ein.\n\nFür die geringsten Rechte fehlt in der Auswahlliste ein Schritt. Beschränken Sie den Zugriff auf diese Gerätegruppe und weisen Sie den vorgesehenen Benutzern über die rollenbasierte Zugriffssteuerung (RBAC) die Berechtigung „Basic live response“ zu. Damit können sie eine Sitzung starten. Erweiterte Rechte zum Ausführen von Skripts sind dafür nicht erforderlich."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that contains 200 Windows 10 devices enrolled in Microsoft Defender for Endpoint.\n\nYou need to ensure that users can access the devices by using a remote shell connection directly from the Microsoft 365 Defender portal. The solution must use the principle of least privilege.\n\nWhat should you do in the Microsoft 365 Defender portal? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\nAdditional assumption for this exercise: Use the automation level that Microsoft recommends for the devices.\n\n1. To configure Microsoft Defender for Endpoint (A–C)\n2. To configure the devices (D–F)",
+      "options": {
+        "A": "Turn on endpoint detection and response (EDR) in block mode",
+        "B": "Turn on Live Response",
+        "C": "Turn off Tamper Protection",
+        "D": "Add a network assessment job",
+        "E": "Create a device group that contains the devices and set Automation level to Full",
+        "F": "Create a device group that contains the devices and set Automation level to No automated response"
+      },
+      "answer": "B, E",
+      "explanation": "1. Turn on Live Response (B) under Settings > Endpoints > Advanced features. This enables remote shell sessions on devices directly from the portal.\n2. Put the 200 devices in a device group. Under the additional assumption, E is correct because Microsoft recommends Full automation for threat remediation.\n\nThe second field in the original question is ambiguous. The automation level controls automated investigation and remediation. Neither Full nor No automated response grants shell access. Choosing F does not further restrict user permissions.\n\nThe options omit a step required for least privilege. Scope access to this device group and grant the intended users the Basic live response permission through role-based access control (RBAC). This lets them start a session without the advanced permission to run scripts."
+    }
+  },
+  {
+    "id": 89,
+    "label": "89-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/89-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das mit einem Azure Active Directory-Mandanten (Azure AD) verknüpft ist. Der Mandant enthält zwei Benutzer namens User1 und User2.\n\nSie planen die Bereitstellung von Azure Defender (heute Microsoft Defender for Cloud).\n\nDie Benutzer müssen auf Abonnementebene die folgenden Aufgaben ausführen können.\n\nUser1\n• Initiativen zuweisen\n• Sicherheitsrichtlinien bearbeiten\n• Automatische Bereitstellung aktivieren\n\nUser2\n• Warnungen und Empfehlungen anzeigen\n• Sicherheitsempfehlungen umsetzen\n• Warnungen verwerfen\n\nDie Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche Rolle sollten Sie jedem Benutzer zuweisen? Wählen Sie für jeden Benutzer eine Rolle. Jede Rolle kann einmal, mehrmals oder gar nicht verwendet werden.\n\n1. User1 (A–D)\n2. User2 (E–H)",
+      "optionen": {
+        "A": "Mitwirkender (Contributor)",
+        "B": "Besitzer (Owner)",
+        "C": "Sicherheitsadministrator (Security administrator)",
+        "D": "Sicherheitsleseberechtigter (Security reader)",
+        "E": "Mitwirkender (Contributor)",
+        "F": "Besitzer (Owner)",
+        "G": "Sicherheitsadministrator (Security administrator)",
+        "H": "Sicherheitsleseberechtigter (Security reader)"
+      },
+      "antwort": "C, E",
+      "erklärung": "1. User1 benötigt die Azure-Rolle Security Admin (C). Damit kann User1 Initiativen zuweisen, Sicherheitsrichtlinien bearbeiten und die automatische Bereitstellung in Azure Defender aktivieren. Contributor darf auf Abonnementebene keine Initiativen zuweisen. Owner würde mehr Rechte als erforderlich gewähren.\n2. User2 benötigt Contributor (E) auf Abonnementebene. Damit kann User2 Warnungen und Empfehlungen anzeigen, Warnungen verwerfen und die betroffenen Ressourcen ändern, um Empfehlungen umzusetzen. Security Admin darf Empfehlungen verwerfen, aber die empfohlenen Änderungen an den Ressourcen nicht allein mit dieser Rolle ausführen.\n\nIm Bild steht „Security administrator“. Gemeint ist hier die Azure-RBAC-Rolle „Security Admin“ für das Abonnement. Die gleichnamige Microsoft Entra-Verzeichnisrolle hat einen anderen Geltungsbereich."
+    },
+    "en": {
+      "question": "You have an Azure subscription linked to an Azure Active Directory (Azure AD) tenant. The tenant contains two users named User1 and User2.\n\nYou plan to deploy Azure Defender (now Microsoft Defender for Cloud).\n\nYou need to enable User1 and User2 to perform the following tasks at the subscription level.\n\nUser1\n• Assign initiatives\n• Edit security policies\n• Enable automatic provisioning\n\nUser2\n• View alerts and recommendations\n• Apply security recommendations\n• Dismiss alerts\n\nThe solution must use the principle of least privilege.\n\nWhich role should you assign to each user? Select one role for each user. Each role may be used once, more than once, or not at all.\n\n1. User1 (A–D)\n2. User2 (E–H)",
+      "options": {
+        "A": "Contributor",
+        "B": "Owner",
+        "C": "Security administrator",
+        "D": "Security reader",
+        "E": "Contributor",
+        "F": "Owner",
+        "G": "Security administrator",
+        "H": "Security reader"
+      },
+      "answer": "C, E",
+      "explanation": "1. Assign Security Admin (C) to User1. This Azure role allows User1 to assign initiatives, edit security policies, and enable automatic provisioning in Azure Defender. Contributor cannot assign initiatives at the subscription level. Owner grants more permissions than necessary.\n2. Assign Contributor (E) to User2 at the subscription level. This allows User2 to view alerts and recommendations, dismiss alerts, and modify the affected resources to apply recommendations. Security Admin can dismiss recommendations but lacks the resource permissions to apply the recommended changes on its own.\n\nThe image uses the name 'Security administrator'. In this subscription context, it refers to the Azure RBAC role Security Admin. The Microsoft Entra Security Administrator directory role has a different scope."
+    }
+  },
+  {
+    "id": 90,
+    "label": "90-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/90-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie verfügen über die folgenden Ressourcen.\n\n• SW1 – Ein Azure Sentinel-Arbeitsbereich.\n• CEF1 – Ein Linux-Server, der Protokolle im Common Event Format (CEF) an SW1 weiterleitet.\n• Server1 – Ein Linux-Server, der CEF-Protokolle an CEF1 sendet.\n• Server2 – Ein Linux-Server, der Syslog-Protokolle an CEF1 sendet.\n\nSie müssen verhindern, dass Ereignisse in SW1 doppelt erfasst werden.\n\nWelche Ressource sollten Sie für die jeweilige Aktion verwenden? Wählen Sie für jede Aktion eine Ressource. Jede Ressource kann einmal, mehrmals oder gar nicht verwendet werden. Jede richtige Auswahl zählt einen Punkt.\n\nAnnahme für diese Übung: Der frühere Log Analytics-Agent synchronisiert die lokale Syslog-Konfiguration auf der CEF-Quelle mit den Einstellungen des Arbeitsbereichs.\n\n1. Die für CEF-Nachrichten verwendeten Facilities aus der Syslog-Konfiguration entfernen. (A–D)\n2. Im Log Analytics-Agent die Syslog-Synchronisierung deaktivieren. (E–H)",
+      "optionen": {
+        "A": "SW1",
+        "B": "CEF1",
+        "C": "Server1",
+        "D": "Server2",
+        "E": "SW1",
+        "F": "CEF1",
+        "G": "Server1",
+        "H": "Server2"
+      },
+      "antwort": "C, G",
+      "erklärung": "1. Server1 (C) sendet CEF-Nachrichten an den Weiterleitungsserver CEF1. Entfernen Sie auf Server1 die für CEF verwendeten Facilities aus der normalen Syslog-Weiterleitung. So gelangen dieselben Ereignisse nicht zusätzlich zur Tabelle CommonSecurityLog auch in die Tabelle Syslog in SW1.\n2. Deaktivieren Sie auf Server1 (G) die Synchronisierung der Syslog-Konfiguration im Log Analytics-Agent. Andernfalls könnten die Einstellungen des Arbeitsbereichs die lokale Änderung überschreiben.\n\nDie archivierte Microsoft-Anleitung nennt für beide Schritte die CEF-Quelle. Die Tabelle lässt offen, ob auf Server1 ein Agent installiert ist. Läuft der Agent nur auf CEF1, lässt sich Schritt 2 auf Server1 nicht ausführen. Beim heutigen Azure Monitor-Agent steuern Datensammlungsregeln die getrennte Erfassung von CEF und Syslog."
+    },
+    "en": {
+      "question": "You have the following resources.\n\n• SW1 – An Azure Sentinel workspace.\n• CEF1 – A Linux server configured to forward Common Event Format (CEF) logs to SW1.\n• Server1 – A Linux server configured to send Common Event Format (CEF) logs to CEF1.\n• Server2 – A Linux server configured to send Syslog logs to CEF1.\n\nYou need to prevent duplicate events from occurring in SW1.\n\nWhat should you use for each action? Select one resource for each action. Each resource may be used once, more than once, or not at all.\n\nNOTE: Each correct selection is worth one point.\n\nAssumption for this exercise: The legacy Log Analytics agent synchronizes the local Syslog configuration on the CEF source with the workspace settings.\n\n1. From the Syslog configuration, remove the facilities that send CEF messages. (A–D)\n2. From the Log Analytics agent, disable Syslog synchronization. (E–H)",
+      "options": {
+        "A": "SW1",
+        "B": "CEF1",
+        "C": "Server1",
+        "D": "Server2",
+        "E": "SW1",
+        "F": "CEF1",
+        "G": "Server1",
+        "H": "Server2"
+      },
+      "answer": "C, G",
+      "explanation": "1. Server1 (C) sends CEF messages to the log forwarder CEF1. On Server1, exclude the facilities used for CEF from plain Syslog forwarding. This prevents the same events from appearing in both the CommonSecurityLog and Syslog tables in SW1.\n2. On Server1 (G), disable Syslog configuration synchronization in the Log Analytics agent. Otherwise, the workspace settings could overwrite the local change.\n\nMicrosoft's archived instructions specify the CEF source for both steps. The table does not say whether Server1 has an agent installed. If the agent runs only on CEF1, step 2 cannot be performed on Server1. With the current Azure Monitor Agent, data collection rules control the separate collection of CEF and Syslog."
+    }
+  },
+  {
+    "id": 91,
+    "label": "91-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/91-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen eine Abfrage für eine Arbeitsmappe erstellen. Die Abfrage muss die folgenden Anforderungen erfüllen.\n\n• Alle Vorfälle nach Vorfallsnummer auflisten.\n• Für jeden Vorfall nur den neuesten Protokolleintrag berücksichtigen.\n\nWie sollten Sie die Abfrage vervollständigen? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\nSecurityIncident\n| [1] [2](LastModifiedTime, *) by IncidentNumber\n\n1. Operator (A–C)\n2. Funktion (D–F)",
+      "optionen": {
+        "A": "project",
+        "B": "sort",
+        "C": "summarize",
+        "D": "arg_max",
+        "E": "limit",
+        "F": "top"
+      },
+      "antwort": "C, D",
+      "erklärung": "Bei jeder Änderung eines Vorfalls legt Microsoft Sentinel einen neuen Eintrag in SecurityIncident an. Mit summarize (C) und by IncidentNumber gruppieren Sie die Einträge nach Vorfallsnummer. arg_max(LastModifiedTime, *) (D) gibt aus jeder Gruppe die Zeile mit dem neuesten Änderungszeitpunkt zurück. Der Stern steht für alle Spalten dieser Zeile.\n\nSecurityIncident\n| summarize arg_max(LastModifiedTime, *) by IncidentNumber\n\nIm Originalbild fehlt in LasModifiedTime ein „t“. Der korrekte Spaltenname lautet LastModifiedTime. Falls die Ausgabe zusätzlich in aufsteigender Reihenfolge erscheinen soll, ergänzen Sie am Ende eine neue Zeile mit | sort by IncidentNumber asc."
+    },
+    "en": {
+      "question": "You need to create a query for a workbook. The query must meet the following requirements:\n\n• List all incidents by incident number.\n• Only include the most recent log for each incident.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\nSecurityIncident\n| [1] [2](LastModifiedTime, *) by IncidentNumber\n\n1. Operator (A–C)\n2. Function (D–F)",
+      "options": {
+        "A": "project",
+        "B": "sort",
+        "C": "summarize",
+        "D": "arg_max",
+        "E": "limit",
+        "F": "top"
+      },
+      "answer": "C, D",
+      "explanation": "Microsoft Sentinel adds a new record to SecurityIncident whenever an incident changes. Use summarize (C) with by IncidentNumber to group the records by incident number. For each group, arg_max(LastModifiedTime, *) (D) returns the row with the most recent modification time. The asterisk returns all columns from that row.\n\nSecurityIncident\n| summarize arg_max(LastModifiedTime, *) by IncidentNumber\n\nThe original image omits the letter 't' in LasModifiedTime. The correct column name is LastModifiedTime. If the results must also appear in ascending order, append | sort by IncidentNumber asc on a new line."
+    }
+  },
+  {
+    "id": 92,
+    "de": {
+      "frage": "Diese Frage gehört zu einer Serie mit demselben Szenario. Bewerten Sie den jeweiligen Lösungsvorschlag unabhängig von den anderen Vorschlägen.\n\nSie konfigurieren Azure Sentinel.\n\nWenn eine Anmeldung von einer bösartigen IP-Adresse an einem virtuellen Azure-Computer erkannt wird, soll Azure Sentinel automatisch einen Vorfall erstellen.\n\nVorgeschlagene Lösung: Sie erstellen aus einer Abfrage einen Livestream.\n\nErfüllt diese Lösung das Ziel?",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein"
+      },
+      "antwort": "B",
+      "erklärung": "Ein Livestream konnte auf neue Abfrageergebnisse hinweisen, erstellte aber bei einem Treffer keinen Vorfall. Verwenden Sie für die Anmeldung von einer bösartigen IP-Adresse eine Analyseregel, die eine Warnung auslöst. Aktivieren Sie in den Vorfalleinstellungen der Regel die Erstellung von Vorfällen aus diesen Warnungen.\n\nDie Frage bezieht sich auf eine frühere Funktion von Azure Sentinel. In Microsoft Sentinel sind Livestreams inzwischen nicht mehr verfügbar."
+    },
+    "en": {
+      "question": "This question is part of a series that presents the same scenario. Evaluate each proposed solution independently.\n\nYou are configuring Azure Sentinel.\n\nYou need to create an incident in Azure Sentinel when a sign-in to an Azure virtual machine from a malicious IP address is detected.\n\nSolution: You create a livestream from a query.\n\nDoes this meet the goal?",
+      "options": {
+        "A": "Yes",
+        "B": "No"
+      },
+      "answer": "B",
+      "explanation": "A livestream could notify you when a query returned new results, but a match did not automatically create an incident. Use an analytics rule that triggers an alert when it detects a sign-in from a malicious IP address. In the rule's incident settings, enable incident creation from those alerts.\n\nThe question refers to a former Azure Sentinel feature. Livestreams are no longer available in Microsoft Sentinel."
+    }
+  },
+  {
+    "id": 93,
+    "de": {
+      "frage": "Diese Frage gehört zu einer Serie mit demselben Szenario. Bewerten Sie den jeweiligen Lösungsvorschlag unabhängig von den anderen Vorschlägen.\n\nSie betreiben virtuelle Linux-Computer in Amazon Web Services (AWS).\n\nSie stellen Azure Defender bereit und aktivieren die automatische Bereitstellung.\n\nSie müssen die virtuellen Computer mit Azure Defender überwachen.\n\nVorgeschlagene Lösung: Sie installieren den Log Analytics-Agent manuell auf den virtuellen Computern.\n\nErfüllt diese Lösung das Ziel?\n\nHinweis: Bewerten Sie die Lösung anhand des früheren Azure Defender-Verfahrens, als der Log Analytics-Agent noch unterstützt wurde.",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein"
+      },
+      "antwort": "A",
+      "erklärung": "Ja. Azure Defender konnte auch Linux-Computer außerhalb von Azure über den Log Analytics-Agent überwachen. Bei der manuellen Installation mussten Sie den Agent mit der ID und dem Schlüssel eines Log Analytics-Arbeitsbereichs verbinden, für den der Serverschutz aktiviert war. Die aktivierte automatische Bereitstellung schloss eine manuelle Installation auf den AWS-Computern nicht aus.\n\nDie Antwort setzt voraus, dass die Installation diese Verbindung einschließt. Ohne sie wurden keine Daten an den Arbeitsbereich gesendet. Microsoft hat dieses Verfahren eingestellt. Für eine neue Bereitstellung von Defender for Servers in AWS empfiehlt Microsoft die Anbindung der EC2-Instanzen über Azure Arc."
+    },
+    "en": {
+      "question": "This question is part of a series that presents the same scenario. Evaluate each proposed solution independently.\n\nYou have Linux virtual machines on Amazon Web Services (AWS).\n\nYou deploy Azure Defender and enable auto-provisioning.\n\nYou need to monitor the virtual machines by using Azure Defender.\n\nSolution: You manually install the Log Analytics agent on the virtual machines.\n\nDoes this meet the goal?\n\nNote: Evaluate the solution using the legacy Azure Defender workflow when the Log Analytics agent was still supported.",
+      "options": {
+        "A": "Yes",
+        "B": "No"
+      },
+      "answer": "A",
+      "explanation": "Yes. Azure Defender could monitor Linux machines outside Azure through the Log Analytics agent. During manual installation, you had to connect the agent to a Log Analytics workspace with server protection enabled by providing the workspace ID and key. Enabling auto-provisioning did not prevent manual installation on the AWS machines.\n\nThis answer assumes that installation includes the workspace connection. Without it, the agent would not send data to the workspace. Microsoft has retired this approach. For a new Defender for Servers deployment on AWS, Microsoft recommends connecting EC2 instances through Azure Arc."
+    }
+  },
+  {
+    "id": 94,
+    "de": {
+      "frage": "Diese Frage gehört zu einer Serie mit demselben Szenario. Bewerten Sie den jeweiligen Lösungsvorschlag unabhängig von den anderen Vorschlägen.\n\nSie betreiben virtuelle Linux-Computer in Amazon Web Services (AWS).\n\nSie stellen Azure Defender bereit und aktivieren die automatische Bereitstellung.\n\nSie müssen die virtuellen Computer mit Azure Defender überwachen.\n\nVorgeschlagene Lösung: Sie aktivieren Azure Arc und binden die virtuellen Computer in Azure Arc ein.\n\nErfüllt diese Lösung das Ziel?",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein"
+      },
+      "antwort": "A",
+      "erklärung": "Ja. Über Azure Arc werden die Linux-VMs in AWS als Server im Azure-Abonnement registriert. Ist dort der Serverschutz aktiviert, kann Defender for Cloud die Computer überwachen. Die automatische Bereitstellung kann die erforderlichen Überwachungskomponenten auf den eingebundenen Servern installieren.\n\nDie Antwort setzt voraus, dass die automatische Bereitstellung auch für Arc-fähige Server konfiguriert ist. Beim früheren Azure Defender gab es dafür eine eigene Einstellung für den Log Analytics-Agent."
+    },
+    "en": {
+      "question": "This question is part of a series that presents the same scenario. Evaluate each proposed solution independently.\n\nYou have Linux virtual machines on Amazon Web Services (AWS).\n\nYou deploy Azure Defender and enable auto-provisioning.\n\nYou need to monitor the virtual machines by using Azure Defender.\n\nSolution: You enable Azure Arc and onboard the virtual machines to Azure Arc.\n\nDoes this meet the goal?",
+      "options": {
+        "A": "Yes",
+        "B": "No"
+      },
+      "answer": "A",
+      "explanation": "Yes. Azure Arc registers the AWS Linux VMs as servers in the Azure subscription. With Defender for Servers enabled on that subscription, Defender for Cloud can monitor them. Auto-provisioning can install the required monitoring components on the connected servers.\n\nThis answer assumes that auto-provisioning includes Arc-enabled servers. The legacy Azure Defender workflow had a separate setting for automatically deploying the Log Analytics agent to those servers."
+    }
+  },
+  {
+    "id": 95,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das einen virtuellen Computer namens VM1 enthält und Azure Defender verwendet. In Azure Defender ist die automatische Bereitstellung aktiviert.\n\nSie müssen eine benutzerdefinierte Regel erstellen, um Fehlalarme wegen verdächtiger PowerShell-Nutzung auf VM1 zu unterdrücken.\n\nWas sollten Sie zuerst tun?",
+      "optionen": {
+        "A": "In Azure Security Center eine Workflowautomatisierung hinzufügen.",
+        "B": "Auf VM1 das Cmdlet Get-MPThreatCatalog ausführen.",
+        "C": "Auf VM1 eine PowerShell-Warnung auslösen.",
+        "D": "Die Warnungen aus Azure Security Center in einen Log Analytics-Arbeitsbereich exportieren."
+      },
+      "antwort": "C",
+      "erklärung": "Eine Unterdrückungsregel in Microsoft Defender for Cloud kann nur für einen Warnungstyp gelten, der bereits mindestens einmal ausgelöst wurde. Falls der Typ noch nie aufgetreten ist, lösen Sie daher zuerst auf VM1 die Warnung wegen verdächtiger PowerShell-Nutzung aus (C). Anschließend können Sie die Regel auf VM1 und das bekannte Fehlalarmmuster eingrenzen.\n\nDie Frage lässt offen, ob es bereits eine passende Warnung gibt. In diesem Fall können Sie die vorhandene Warnung verwenden und müssen keine weitere auslösen."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a virtual machine named VM1 and uses Azure Defender. Azure Defender has automatic provisioning enabled.\n\nYou need to create a custom alert suppression rule that will suppress false positive alerts for suspicious use of PowerShell on VM1.\n\nWhat should you do first?",
+      "options": {
+        "A": "From Azure Security Center, add a workflow automation.",
+        "B": "On VM1, run the Get-MPThreatCatalog cmdlet.",
+        "C": "On VM1, trigger a PowerShell alert.",
+        "D": "From Azure Security Center, export the alerts to a Log Analytics workspace."
+      },
+      "answer": "C",
+      "explanation": "A suppression rule in Microsoft Defender for Cloud can only apply to an alert type that has been triggered at least once. If this type has never occurred, first trigger the alert for suspicious PowerShell use on VM1 (C). You can then narrow the rule to VM1 and the known false positive pattern.\n\nThe question does not say whether a matching alert already exists. If it does, you can use that alert without triggering another one."
+    }
+  },
+  {
+    "id": 96,
+    "label": "96-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/96-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das Azure Defender verwendet.\n\nSie planen, mit der Workflowautomatisierung von Azure Security Center auf Bedrohungswarnungen von Azure Defender zu reagieren.\n\nSie müssen eine Azure-Richtlinie erstellen, die dafür sorgt, dass Bedrohungen automatisch behoben werden.\n\nWas sollte die Lösung enthalten? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Welchen Richtlinieneffekt sollten Sie festlegen? (A–C)\n2. Was sollten Sie für die Behebung verwenden? (D–F)",
+      "optionen": {
+        "A": "Append",
+        "B": "DeployIfNotExists",
+        "C": "EnforceRegoPolicy",
+        "D": "Ein Azure Automation-Runbook mit einem Webhook",
+        "E": "Eine Azure-Logik-App mit dem Trigger „Wenn eine Azure Security Center-Warnung erstellt oder ausgelöst wird“",
+        "F": "Eine Azure-Logik-App mit dem Trigger „Wenn eine Reaktion auf eine Azure Security Center-Warnung ausgelöst wird“"
+      },
+      "antwort": "B, E",
+      "erklärung": "1. Mit DeployIfNotExists (B) stellt Azure Policy die Workflowautomatisierung bereit, falls sie im Zielbereich fehlt.\n2. Sobald eine Sicherheitswarnung die Bedingungen der Automatisierung erfüllt, startet der Trigger aus E die Logik-App. Sie führt die konfigurierten Maßnahmen zur Behebung der Bedrohung aus.\n\nIm heutigen Microsoft Defender for Cloud heißt der Trigger „When a Microsoft Defender for Cloud alert is created or triggered“. Der ältere Trigger in F bezieht sich auf eine Reaktion auf die Warnung. Die Workflowautomatisierung unterstützt diesen Trigger nicht."
+    },
+    "en": {
+      "question": "You have an Azure subscription that uses Azure Defender.\n\nYou plan to use Azure Security Center workflow automation to respond to Azure Defender threat alerts.\n\nYou need to create an Azure policy that will perform threat remediation automatically.\n\nWhat should you include in the solution? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Set available effects to (A–C)\n2. To perform remediation use (D–F)",
+      "options": {
+        "A": "Append",
+        "B": "DeployIfNotExists",
+        "C": "EnforceRegoPolicy",
+        "D": "An Azure Automation runbook that has a webhook",
+        "E": "An Azure Logic Apps app that has the trigger set to When an Azure Security Center Alert is created or triggered",
+        "F": "An Azure Logic Apps app that has the trigger set to When a response to an Azure Security Center alert is triggered"
+      },
+      "answer": "B, E",
+      "explanation": "1. With DeployIfNotExists (B), Azure Policy deploys the workflow automation if it is missing from the target scope.\n2. When a security alert matches the automation conditions, the trigger in E starts the logic app. The logic app performs the configured threat remediation actions.\n\nThe current Microsoft Defender for Cloud trigger is called 'When a Microsoft Defender for Cloud alert is created or triggered'. The legacy trigger in F refers to a response to an alert. Workflow automation does not support that trigger."
+    }
+  },
+  {
+    "id": 97,
+    "de": {
+      "frage": "Sie verwenden eine SIEM-Lösung (Security Information and Event Management) eines Drittanbieters.\n\nSie müssen sicherstellen, dass die SIEM-Lösung für Anmeldeereignisse in Azure Active Directory (Azure AD) nahezu in Echtzeit Warnungen generieren kann.\n\nWie sollten Sie die Ereignisse an die SIEM-Lösung weiterleiten?",
+      "optionen": {
+        "A": "Einen Azure Sentinel-Arbeitsbereich mit dem Connector „Sicherheitsereignisse“ erstellen.",
+        "B": "Die Diagnoseeinstellungen in Azure AD so konfigurieren, dass die Ereignisse an einen Event Hub gestreamt werden.",
+        "C": "Einen Azure Sentinel-Arbeitsbereich mit dem Azure Active Directory-Connector erstellen.",
+        "D": "Die Diagnoseeinstellungen in Azure AD so konfigurieren, dass die Ereignisse in einem Speicherkonto archiviert werden."
+      },
+      "antwort": "B",
+      "erklärung": "Wählen Sie in den Diagnoseeinstellungen von Azure AD (heute Microsoft Entra ID) die benötigten Anmeldeprotokolle aus und streamen Sie diese an einen Event Hub (B). Die SIEM-Lösung liest die Ereignisse fortlaufend aus dem Event Hub und kann mit ihren eigenen Regeln nahezu in Echtzeit Warnungen auslösen. Dafür ist kein Sentinel-Arbeitsbereich erforderlich. Ein Speicherkonto dient der Archivierung."
+    },
+    "en": {
+      "question": "You have a third-party security information and event management (SIEM) solution.\n\nYou need to ensure that the SIEM solution can generate alerts for Azure Active Directory (Azure AD) sign-in events in near real time.\n\nWhat should you do to route events to the SIEM solution?",
+      "options": {
+        "A": "Create an Azure Sentinel workspace that has a Security Events connector.",
+        "B": "Configure the diagnostic settings in Azure AD to stream to an event hub.",
+        "C": "Create an Azure Sentinel workspace that has an Azure Active Directory connector.",
+        "D": "Configure the diagnostic settings in Azure AD to archive to a storage account."
+      },
+      "answer": "B",
+      "explanation": "In the diagnostic settings for Azure AD (now Microsoft Entra ID), select the required sign-in logs and stream them to an event hub (B). The third-party SIEM continuously reads events from the hub and can apply its own rules to generate alerts in near real time. This requires no Sentinel workspace. A storage account serves as an archive."
+    }
+  },
+  {
+    "id": 98,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement mit 1.000 Windows 10-Geräten. Auf den Geräten ist Microsoft Office 365 installiert.\n\nSie müssen die folgenden Bedrohungen für die Geräte eindämmen:\n\n• Microsoft Excel-Makros, die Skripts von nicht vertrauenswürdigen Websites herunterladen\n• Benutzer, die ausführbare Anhänge in Microsoft Outlook öffnen\n• Angriffe, die Outlook-Regeln und -Formulare ausnutzen\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Microsoft Defender Antivirus",
+        "B": "Regeln zur Verringerung der Angriffsfläche in Microsoft Defender for Endpoint",
+        "C": "Windows Defender Firewall",
+        "D": "Adaptive Anwendungssteuerung in Azure Defender"
+      },
+      "antwort": "B",
+      "erklärung": "Mit Regeln zur Verringerung der Angriffsfläche (ASR) in Microsoft Defender for Endpoint können Sie alle drei Risiken gezielt eindämmen.\n\n• Excel: Eine ASR-Regel kann die Ausführung nicht vertrauenswürdiger Dateien blockieren, die ein Makro gespeichert hat. Das schützt auch dann, wenn der Download bereits erfolgt ist.\n• E-Mail-Anhänge: Eine weitere Regel blockiert ausführbare Inhalte aus E-Mail-Programmen wie Outlook und aus Webmail.\n• Outlook-Regeln und -Formulare: Wenn Outlook keine untergeordneten Prozesse starten darf, können Angreifer diese Funktionen schwerer zum Starten anderer Programme missbrauchen."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that contains 1,000 Windows 10 devices. The devices have Microsoft Office 365 installed.\n\nYou need to mitigate the following device threats:\n\n• Microsoft Excel macros that download scripts from untrusted websites\n• Users that open executable attachments in Microsoft Outlook\n• Outlook rules and forms exploits\n\nWhat should you use?",
+      "options": {
+        "A": "Microsoft Defender Antivirus",
+        "B": "attack surface reduction rules in Microsoft Defender for Endpoint",
+        "C": "Windows Defender Firewall",
+        "D": "adaptive application control in Azure Defender"
+      },
+      "answer": "B",
+      "explanation": "Attack surface reduction (ASR) rules in Microsoft Defender for Endpoint can mitigate all three risks.\n\n• Excel: An ASR rule can block untrusted files saved by a macro from running, even if the download has already occurred.\n• Email attachments: Another rule blocks executable content from email clients such as Outlook and from webmail.\n• Outlook rules and forms: Blocking Outlook from creating child processes helps prevent attackers from exploiting these features to launch other programs."
+    }
+  },
+  {
+    "id": 99,
+    "de": {
+      "frage": "Sie haben einen Microsoft 365-Mandanten, in dem Microsoft Exchange Online und Microsoft Defender for Office 365 verwendet werden.\n\nWomit sollten Sie feststellen, ob Zero-Hour Auto Purge (ZAP) eine E-Mail aus dem Postfach eines Benutzers verschoben hat?",
+      "optionen": {
+        "A": "Den Bericht zum Bedrohungsschutzstatus (Threat Protection Status) in Microsoft Defender for Office 365",
+        "B": "Das Postfachüberwachungsprotokoll in Exchange",
+        "C": "Den Bericht zu Dateitypen für sichere Anlagen (Safe Attachments) in Microsoft Defender for Office 365",
+        "D": "Den Nachrichtenflussbericht in Exchange"
+      },
+      "antwort": "A",
+      "erklärung": "Der Bericht zum Bedrohungsschutzstatus (A) zählt unter anderem Nachrichten, die nach der Zustellung von ZAP betroffen waren. Das macht ihn zur besten der angebotenen Optionen. Exchange erfasst ZAP im Postfachüberwachungsprotokoll nicht als Systemaktion.\n\nFür die Prüfung einer einzelnen Nachricht ist die Auswahl unvollständig. Microsoft empfiehlt dafür den Threat Explorer. Filtern Sie auf der Registerkarte „Alle E-Mails“ in der Spalte „Zusätzliche Aktion“ nach „ZAP“ und prüfen Sie die betreffende Nachricht."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 tenant that uses Microsoft Exchange Online and Microsoft Defender for Office 365.\n\nWhat should you use to identify whether zero-hour auto purge (ZAP) moved an email message from the mailbox of a user?",
+      "options": {
+        "A": "the Threat Protection Status report in Microsoft Defender for Office 365",
+        "B": "the mailbox audit log in Exchange",
+        "C": "the Safe Attachments file types report in Microsoft Defender for Office 365",
+        "D": "the mail flow report in Exchange"
+      },
+      "answer": "A",
+      "explanation": "The Threat Protection Status report (A) includes counts of messages affected by ZAP after delivery, making it the best of the listed options. Exchange does not record ZAP as a system action in the mailbox audit log.\n\nFor an individual message, the choices omit the tool Microsoft recommends for checking message details. In Threat Explorer, open the All email tab, filter the Additional action column by ZAP, and check the message in question."
+    }
+  },
+  {
+    "id": 100,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement namens Sub1 und ein Microsoft 365-Abonnement. Sub1 ist mit einem Azure Active Directory-Mandanten (Azure AD) namens contoso.com verknüpft.\n\nSie erstellen einen Azure Sentinel-Arbeitsbereich namens workspace1. In workspace1 aktivieren Sie einen Azure AD-Connector für contoso.com und einen Office 365-Connector für das Microsoft 365-Abonnement.\n\nSie müssen mit der Fusion-Regel mehrstufige Angriffe erkennen, bei denen auf verdächtige Anmeldungen bei contoso.com ungewöhnliche Aktivitäten in Microsoft Office 365 folgen.\n\nWelche zwei Aktionen sollten Sie ausführen? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Eine benutzerdefinierte Regel auf Grundlage der Vorlagen des Office 365-Connectors erstellen.",
+        "B": "Eine Microsoft-Regel zur Vorfallerstellung auf Grundlage von Microsoft Defender for Cloud erstellen.",
+        "C": "Einen Connector für Microsoft Cloud App Security erstellen.",
+        "D": "Einen Connector für Azure AD Identity Protection erstellen."
+      },
+      "antwort": "C, D",
+      "erklärung": "Azure AD Identity Protection (D, heute Microsoft Entra ID Protection) meldet die verdächtige Anmeldung. Microsoft Cloud App Security (C, heute Microsoft Defender for Cloud Apps) meldet die anschließende ungewöhnliche Office 365-Aktivität, etwa eine verdächtige Weiterleitungsregel im Postfach. Fusion verknüpft beide Warnungen zu einem Vorfall. Die bereits aktivierten Azure AD- und Office 365-Connectors allein liefern dafür nicht die erforderlichen Warnungen.\n\nDie Frage setzt einen Arbeitsbereich mit aktiver Fusion-Regel voraus. Bei Arbeitsbereichen, die in das Microsoft Defender-Portal integriert sind, übernimmt Microsoft Defender XDR die Korrelation."
+    },
+    "en": {
+      "question": "You have an Azure subscription named Sub1 and a Microsoft 365 subscription. Sub1 is linked to an Azure Active Directory (Azure AD) tenant named contoso.com.\n\nYou create an Azure Sentinel workspace named workspace1. In workspace1, you activate an Azure AD connector for contoso.com and an Office 365 connector for the Microsoft 365 subscription.\n\nYou need to use the Fusion rule to detect multi-staged attacks that include suspicious sign-ins to contoso.com followed by anomalous Microsoft Office 365 activity.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Create a custom rule based on the Office 365 connector templates.",
+        "B": "Create a Microsoft incident creation rule based on Microsoft Defender for Cloud.",
+        "C": "Create a Microsoft Cloud App Security connector.",
+        "D": "Create an Azure AD Identity Protection connector."
+      },
+      "answer": "C, D",
+      "explanation": "Azure AD Identity Protection (D, now Microsoft Entra ID Protection) flags the suspicious sign-in. Microsoft Cloud App Security (C, now Microsoft Defender for Cloud Apps) flags the subsequent anomalous Office 365 activity, such as a suspicious inbox forwarding rule. Fusion correlates the two alerts into one incident. The existing Azure AD and Office 365 connectors alone do not provide the required alerts.\n\nThis question assumes a workspace with the Fusion rule enabled. For workspaces onboarded to the Microsoft Defender portal, Microsoft Defender XDR handles correlation instead."
+    }
+  },
+  {
+    "id": 101,
+    "de": {
+      "frage": "Sie erstellen eine Hunting-Abfrage in Azure Sentinel.\n\nSie möchten im Azure-Portal benachrichtigt werden, sobald die Hunting-Abfrage einen Treffer liefert. Der Aufwand soll möglichst gering sein.\n\nWas sollten Sie verwenden?\n\nHinweis: Die Frage bezieht sich auf den früheren Funktionsumfang von Azure Sentinel im Azure-Portal.",
+      "optionen": {
+        "A": "Ein Playbook",
+        "B": "Ein Notebook",
+        "C": "Einen Livestream",
+        "D": "Ein Lesezeichen"
+      },
+      "antwort": "C",
+      "erklärung": "Sie konnten direkt aus der vorhandenen Hunting-Abfrage einen Livestream (C) starten. Während der aktiven Sitzung führte Sentinel die Abfrage im Hintergrund aus und benachrichtigte Sie bei neuen Treffern im Azure-Portal. Dafür mussten Sie weder eine Analyseregel noch ein Playbook erstellen.\n\nIn Microsoft Sentinel sind Livestreams inzwischen nicht mehr verfügbar. Für automatisierte Benachrichtigungen kommen heute beispielsweise Analyseregeln und Playbooks infrage."
+    },
+    "en": {
+      "question": "You create a hunting query in Azure Sentinel.\n\nYou need to receive a notification in the Azure portal as soon as the hunting query detects a match. The solution must minimize effort.\n\nWhat should you use?\n\nNote: This question refers to the features previously available in Azure Sentinel in the Azure portal.",
+      "options": {
+        "A": "a playbook",
+        "B": "a notebook",
+        "C": "a livestream",
+        "D": "a bookmark"
+      },
+      "answer": "C",
+      "explanation": "You could start a livestream (C) directly from the existing hunting query. While the session was active, Sentinel ran the query in the background and notified you in the Azure portal when new results appeared. This required no additional analytics rule or playbook.\n\nLivestreams are no longer available in Microsoft Sentinel. Current options for automated notifications include analytics rules and playbooks."
+    }
+  },
+  {
+    "id": 102,
+    "de": {
+      "frage": "Sie verwenden Azure Sentinel.\n\nSie müssen einem Sicherheitsanalysten mit einer integrierten Rolle ermöglichen, die Abfragen in benutzerdefinierten Azure Sentinel-Arbeitsmappen zu bearbeiten. Die Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche Rolle sollten Sie dem Analysten zuweisen?",
+      "optionen": {
+        "A": "Azure Sentinel Contributor",
+        "B": "Security Administrator",
+        "C": "Azure Sentinel Responder",
+        "D": "Logic App Contributor"
+      },
+      "antwort": "A",
+      "erklärung": "Um eine geänderte Abfrage in der Arbeitsmappe zu speichern, benötigt der Analyst Schreibzugriff auf die Arbeitsmappe. Von den angebotenen Rollen enthält nur Azure Sentinel Contributor (A, heute Microsoft Sentinel Contributor) diese Berechtigung über Microsoft.Insights/workbooks/*. Azure Sentinel Responder hat für Arbeitsmappen nur Leserechte.\n\nFür die Praxis gibt es eine enger zugeschnittene integrierte Rolle. Wenn der Analyst bereits auf die benötigten Daten zugreifen kann, genügt zum Bearbeiten und Speichern freigegebener Arbeitsmappen die Rolle Workbook Contributor. Sie steht hier nicht zur Auswahl."
+    },
+    "en": {
+      "question": "You use Azure Sentinel.\n\nYou need to use a built-in role to provide a security analyst with the ability to edit the queries of custom Azure Sentinel workbooks. The solution must use the principle of least privilege.\n\nWhich role should you assign to the analyst?",
+      "options": {
+        "A": "Azure Sentinel Contributor",
+        "B": "Security Administrator",
+        "C": "Azure Sentinel Responder",
+        "D": "Logic App Contributor"
+      },
+      "answer": "A",
+      "explanation": "Saving an edited query in a workbook requires write access to the workbook. Of the listed roles, only Azure Sentinel Contributor (A, now Microsoft Sentinel Contributor) grants that permission through Microsoft.Insights/workbooks/*. Azure Sentinel Responder has read-only access to workbooks.\n\nIn practice, a narrower built-in role is available. If the analyst already has access to the required data, Workbook Contributor is sufficient to edit and save shared workbooks. It is not among the choices."
+    }
+  },
+  {
+    "id": 103,
+    "label": "103-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/103-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement.\n\nSie müssen Berechtigungen für die folgenden Aufgaben delegieren:\n\n• Azure Defender aktivieren und deaktivieren.\n• Sicherheitsempfehlungen für eine Ressource umsetzen.\n\nDie Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche Rolle in Azure Security Center sollten Sie für die jeweilige Aufgabe verwenden? Wählen Sie für jede Aufgabe eine Rolle. Jede Rolle kann einmal, mehrmals oder gar nicht verwendet werden. Jede richtige Auswahl zählt einen Punkt.\n\n1. Azure Defender aktivieren und deaktivieren (A–D)\n2. Sicherheitsempfehlungen für eine Ressource umsetzen (E–H)",
+      "optionen": {
+        "A": "Sicherheitsadministrator (Security Admin)",
+        "B": "Besitzer der Ressourcengruppe (Resource Group Owner)",
+        "C": "Mitwirkender für das Abonnement (Subscription Contributor)",
+        "D": "Besitzer des Abonnements (Subscription Owner)",
+        "E": "Sicherheitsadministrator (Security Admin)",
+        "F": "Besitzer der Ressourcengruppe (Resource Group Owner)",
+        "G": "Mitwirkender für das Abonnement (Subscription Contributor)",
+        "H": "Besitzer des Abonnements (Subscription Owner)"
+      },
+      "antwort": "A, F",
+      "erklärung": "1. Security Admin (A) darf Defender-Pläne auf Abonnementebene aktivieren und deaktivieren. Dafür sind keine allgemeinen Verwaltungsrechte für alle Ressourcen im Abonnement erforderlich.\n2. Um eine Empfehlung über „Beheben“ umzusetzen, benötigt der Benutzer Schreibrechte für die betroffene Ressource. Security Admin allein reicht dafür nicht aus. Resource Group Owner (F) erlaubt die Änderung und beschränkt den Zugriff auf die Ressourcengruppe.\n\nDie zweite Auswahl ist nicht eindeutig. Subscription Contributor (G) kann die Empfehlung ebenfalls umsetzen, hat aber Zugriff auf das gesamte Abonnement. F hat den kleineren Geltungsbereich, erlaubt jedoch zusätzlich die Zuweisung von Rollen. Deshalb gilt hier der kleinste angebotene Geltungsbereich als Auswahlkriterium. In der Praxis genügt laut Microsoft auch Contributor auf Ebene der Ressourcengruppe. Diese Kombination fehlt in der Liste."
+    },
+    "en": {
+      "question": "You have an Azure subscription.\n\nYou need to delegate permissions to meet the following requirements:\n\n• Enable and disable Azure Defender.\n• Apply security recommendations to a resource.\n\nThe solution must use the principle of least privilege.\n\nWhich Azure Security Center role should you use for each requirement? Select one role for each requirement. Each role may be used once, more than once, or not at all.\n\nNOTE: Each correct selection is worth one point.\n\n1. Enable and disable Azure Defender (A–D)\n2. Apply security recommendations to a resource (E–H)",
+      "options": {
+        "A": "Security Admin",
+        "B": "Resource Group Owner",
+        "C": "Subscription Contributor",
+        "D": "Subscription Owner",
+        "E": "Security Admin",
+        "F": "Resource Group Owner",
+        "G": "Subscription Contributor",
+        "H": "Subscription Owner"
+      },
+      "answer": "A, F",
+      "explanation": "1. Security Admin (A) can enable and disable Defender plans at the subscription level. This task does not require general management permissions over all resources in the subscription.\n2. Applying a recommendation with Fix requires permission to modify the affected resource. Security Admin alone is insufficient. Resource Group Owner (F) allows the change and limits access to the resource group.\n\nThe second choice is ambiguous. Subscription Contributor (G) can also apply the recommendation but has access across the subscription. F has a narrower scope but also allows role assignments. This answer prioritizes the narrowest available scope. In practice, Microsoft also lists Contributor at the resource group level as sufficient. That combination is missing from the choices."
+    }
+  },
+  {
+    "id": 104,
+    "label": "104-new",
+    "type": "order-list",
+    "image": "sc-200/104-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben eine Azure-Funktions-App, deren normale Aktivitäten täglich Tausende von Warnungen in Azure Security Center auslösen.\n\nSie müssen diese Warnungen in Security Center automatisch ausblenden.\n\nWelche drei Aktionen sollten Sie in Security Center in welcher Reihenfolge ausführen? Wählen Sie die passenden Aktionen aus und ordnen Sie sie in der richtigen Reihenfolge an. Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "„Preise und Einstellungen“ auswählen.",
+        "B": "„Sicherheitswarnungen“ auswählen.",
+        "C": "„IP“ als Entitätstyp auswählen und die IP-Adresse angeben.",
+        "D": "„Azure-Ressource“ als Entitätstyp auswählen und die Ressourcen-ID angeben.",
+        "E": "„Unterdrückungsregeln“ und anschließend „Neue Unterdrückungsregel erstellen“ auswählen.",
+        "F": "„Sicherheitsrichtlinie“ auswählen."
+      },
+      "antwort": "B, E, D",
+      "erklärung": "1. Öffnen Sie in Azure Security Center (heute Microsoft Defender for Cloud) die Sicherheitswarnungen (B).\n2. Öffnen Sie die Unterdrückungsregeln und erstellen Sie eine neue Regel (E). Wählen Sie die Warnungstypen aus, die bei normaler Aktivität der App auftreten.\n3. Wählen Sie als Entitätstyp „Azure-Ressource“ und geben Sie die Ressourcen-ID der Funktions-App an (D). Damit beschränken Sie die Regel auf diese App.\n\nAktivieren Sie die Regel und wählen Sie „Anwenden“. Künftige passende Warnungen erhalten den Status „Verworfen“. Sie verschwinden aus der Ansicht der aktiven Warnungen und bleiben in der Warnungsliste nachvollziehbar."
+    },
+    "en": {
+      "question": "You have an Azure Functions app that generates thousands of alerts in Azure Security Center each day for normal activity.\n\nYou need to hide the alerts automatically in Security Center.\n\nWhich three actions should you perform in sequence in Security Center? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Select Pricing & settings.",
+        "B": "Select Security alerts.",
+        "C": "Select IP as the entity type and specify the IP address.",
+        "D": "Select Azure Resource as the entity type and specify the ID.",
+        "E": "Select Suppression rules, and then select Create new suppression rule.",
+        "F": "Select Security policy."
+      },
+      "answer": "B, E, D",
+      "explanation": "1. Open Security alerts (B) in Azure Security Center, now Microsoft Defender for Cloud.\n2. Select Suppression rules and create a new suppression rule (E). Choose the alert types that normal app activity triggers.\n3. Select Azure Resource as the entity type and enter the function app's resource ID (D). This limits the rule to that app.\n\nEnable the rule and select Apply. Future matching alerts are marked as Dismissed. They disappear from active alert views but remain available in the alerts list."
+    }
+  },
+  {
+    "id": 105,
+    "de": {
+      "frage": "Ein Sicherheitsadministrator erhält von Azure Defender E-Mail-Benachrichtigungen zu Aktivitäten wie dem Hochladen potenzieller Schadsoftware in ein Speicherkonto und möglicherweise erfolgreichen Brute-Force-Angriffen.\n\nBei fehlgeschlagenen Antimalwaremaßnahmen und verdächtigen Netzwerkaktivitäten erhält der Sicherheitsadministrator KEINE E-Mail-Benachrichtigungen. Die Warnungen werden in Azure Security Center angezeigt.\n\nSie müssen sicherstellen, dass der Sicherheitsadministrator für alle genannten Aktivitäten E-Mail-Benachrichtigungen erhält.\n\nWas sollten Sie in den Einstellungen von Security Center konfigurieren?",
+      "optionen": {
+        "A": "Den Schweregrad für E-Mail-Benachrichtigungen",
+        "B": "Einen Cloudconnector",
+        "C": "Die Azure Defender-Pläne",
+        "D": "Die Integrationseinstellungen für die Bedrohungserkennung"
+      },
+      "antwort": "A",
+      "erklärung": "Die Warnungen sind bereits im Portal sichtbar. Welche davon eine E-Mail auslösen können, hängt vom eingestellten Mindestschweregrad ab. Beispielsweise hat „Antimalware Action Failed“ den Schweregrad „Mittel“. Bei der Einstellung „Hoch“ bleibt die E-Mail dafür aus. Senken Sie den Schwellenwert auf den niedrigsten Schweregrad der genannten Warnungen, damit auch diese und alle höheren Stufen berücksichtigt werden.\n\nMicrosoft Defender for Cloud begrenzt die Versandhäufigkeit pro Empfänger. Die Einstellung garantiert daher keine separate E-Mail für jedes einzelne Ereignis."
+    },
+    "en": {
+      "question": "A security administrator receives email alerts from Azure Defender for activities such as potential malware uploaded to a storage account and potential successful brute force attacks.\n\nThe security administrator does NOT receive email alerts for activities such as antimalware action failed and suspicious network activity. The alerts appear in Azure Security Center.\n\nYou need to ensure that the security administrator receives email alerts for all the activities.\n\nWhat should you configure in the Security Center settings?",
+      "options": {
+        "A": "the severity level of email notifications",
+        "B": "a cloud connector",
+        "C": "the Azure Defender plans",
+        "D": "the integration settings for Threat detection"
+      },
+      "answer": "A",
+      "explanation": "The alerts already appear in the portal. The minimum severity setting determines which alerts qualify for email notifications. For example, Antimalware Action Failed has Medium severity, so a High threshold excludes it. Lower the threshold to the lowest severity among the listed alerts to include that level and all higher levels.\n\nMicrosoft Defender for Cloud limits email frequency per recipient. This setting therefore does not guarantee a separate email for every event."
+    }
+  },
+  {
+    "id": 106,
+    "label": "106-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/106-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben ein Azure-Speicherkonto, auf das während der Entwicklung einer Anwendung mehrere Azure-Funktions-Apps zugreifen werden.\n\nSie müssen die Azure Defender-Warnungen für das Speicherkonto ausblenden.\n\nWelchen Entitätstyp und welches Feld sollten Sie in einer Unterdrückungsregel verwenden? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Entitätstyp (A–D)\n2. Feld (E–H)",
+      "optionen": {
+        "A": "IP-Adresse (IP address)",
+        "B": "Azure-Ressource (Azure Resource)",
+        "C": "Host",
+        "D": "Benutzerkonto (User account)",
+        "E": "Name",
+        "F": "Ressourcen-ID (Resource Id)",
+        "G": "Adresse (Address)",
+        "H": "Befehlszeile (Command line)"
+      },
+      "antwort": "B, F",
+      "erklärung": "1. Wählen Sie „Azure-Ressource“ (B), weil die Unterdrückungsregel für das Speicherkonto gelten soll, auf das alle Funktions-Apps zugreifen.\n2. Geben Sie im Feld „Ressourcen-ID“ (F) die vollständige Azure-Ressourcen-ID des Speicherkontos an. Sie identifiziert das Konto eindeutig, unabhängig davon, welche Funktions-App oder IP-Adresse auf das Konto zugreift.\n\nDie Bedingung allein unterscheidet nicht zwischen Entwicklungszugriffen und anderen Zugriffen. Begrenzen Sie die Regel deshalb auf den Entwicklungszeitraum."
+    },
+    "en": {
+      "question": "You have an Azure Storage account that will be accessed by multiple Azure Function apps during the development of an application.\n\nYou need to hide Azure Defender alerts for the storage account.\n\nWhich entity type and field should you use in a suppression rule? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Entity type (A–D)\n2. Field (E–H)",
+      "options": {
+        "A": "IP address",
+        "B": "Azure Resource",
+        "C": "Host",
+        "D": "User account",
+        "E": "Name",
+        "F": "Resource Id",
+        "G": "Address",
+        "H": "Command line"
+      },
+      "answer": "B, F",
+      "explanation": "1. Select Azure Resource (B) because the suppression rule should apply to the storage account shared by all the function apps.\n2. In the Resource Id field (F), enter the full Azure resource ID of the storage account. It uniquely identifies the account regardless of which function app or IP address accesses it.\n\nThis condition alone cannot distinguish development activity from other access. Set the rule to expire when development ends."
+    }
+  },
+  {
+    "id": 107,
+    "de": {
+      "frage": "Diese Frage gehört zu einer Serie mit demselben Szenario. Bewerten Sie den jeweiligen Lösungsvorschlag unabhängig von den anderen Vorschlägen.\n\nSie konfigurieren die Integration von Microsoft Defender for Identity mit Active Directory.\n\nIm Microsoft Defender for Identity-Portal sollen Sie mehrere Konten als Köder für Angreifer einrichten.\n\nVorgeschlagene Lösung: Sie markieren jedes Konto als sensibel (Sensitive).\n\nErfüllt diese Lösung das Ziel?",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein"
+      },
+      "antwort": "B",
+      "erklärung": "Das Tag „Sensitive“ kennzeichnet besonders schützenswerte Konten und unterstützt bestimmte Erkennungen, etwa bei Änderungen an sensiblen Gruppen. Für Köderkonten verwenden Sie das Tag „Honeytoken“. Solche Konten bleiben im normalen Betrieb ungenutzt. Jede Anmeldung mit einem dieser Konten löst in Defender for Identity eine Warnung aus."
+    },
+    "en": {
+      "question": "This question is part of a series that presents the same scenario. Evaluate each proposed solution independently.\n\nYou are configuring Microsoft Defender for Identity integration with Active Directory.\n\nFrom the Microsoft Defender for Identity portal, you need to configure several accounts for attackers to exploit.\n\nSolution: You add each account as a Sensitive account.\n\nDoes this meet the goal?",
+      "options": {
+        "A": "Yes",
+        "B": "No"
+      },
+      "answer": "B",
+      "explanation": "The Sensitive tag identifies high-value accounts and supports specific detections, such as changes to sensitive groups. To set up decoy accounts, use the Honeytoken tag. These accounts normally remain unused. Any sign-in with one of them triggers an alert in Defender for Identity."
+    }
+  },
+  {
+    "id": 108,
+    "de": {
+      "frage": "Sie konfigurieren Microsoft Cloud App Security.\n\nSie haben eine benutzerdefinierte Richtlinie zur Bedrohungserkennung, die auf den IP-Adressbereichen der US-Niederlassungen Ihres Unternehmens basiert.\n\nSie erhalten zahlreiche Warnungen wegen unmöglicher Reisen („Impossible travel“) und Anmeldungen von riskanten IP-Adressen.\n\nSie stellen fest, dass 99 % der Warnungen auf legitime Anmeldungen aus Ihren Niederlassungen zurückgehen.\n\nSie müssen Warnungen für legitime Anmeldungen von bekannten Standorten verhindern.\n\nWelche zwei Aktionen sollten Sie ausführen? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Die automatische Datenanreicherung überschreiben.",
+        "B": "Die IP-Adressen der Adressbereichskategorie „Unternehmen“ (Corporate) hinzufügen.",
+        "C": "Die Empfindlichkeit der Anomalieerkennungsrichtlinie „Unmögliche Reise“ erhöhen.",
+        "D": "Die IP-Adressen der Adressbereichskategorie „Sonstige“ (Other) hinzufügen und ein Tag zuweisen.",
+        "E": "Eine Aktivitätsrichtlinie erstellen, die die IP-Adressen ausschließt."
+      },
+      "antwort": "A, B",
+      "erklärung": "B: Ordnen Sie die öffentlichen IP-Adressbereiche der Niederlassungen der Kategorie „Corporate“ zu. Diese eigene Einstufung hat Vorrang vor einer automatischen Kennzeichnung als „Risky“. Bei „Impossible travel“ gelten Reisen zwischen zwei als sicher eingestuften IP-Adressen als vertrauenswürdig, solange die Empfindlichkeit nicht auf „Hoch“ steht.\n\nA: Falls Defender eine Büro-IP dem falschen Land zuordnet, überschreiben Sie für diesen Bereich die automatische Standortangabe mit dem tatsächlichen Standort.\n\nDie zweite Auswahl ist nicht eindeutig. Die Frage nennt keine fehlerhaften Standortdaten. Ohne einen solchen Fehler ist A nicht zwingend erforderlich. Eine neue Aktivitätsrichtlinie mit einem Ausschluss (E) ändert die bereits bestehenden Erkennungsrichtlinien nicht."
+    },
+    "en": {
+      "question": "You are configuring Microsoft Cloud App Security.\n\nYou have a custom threat detection policy based on the IP address ranges of your company's United States-based offices.\n\nYou receive many alerts related to impossible travel and sign-ins from risky IP addresses.\n\nYou determine that 99% of the alerts are legitimate sign-ins from your corporate offices.\n\nYou need to prevent alerts for legitimate sign-ins from known locations.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Override automatic data enrichment.",
+        "B": "Add the IP addresses to the corporate address range category.",
+        "C": "Increase the sensitivity level of the impossible travel anomaly detection policy.",
+        "D": "Add the IP addresses to the other address range category and add a tag.",
+        "E": "Create an activity policy that has an exclusion for the IP addresses."
+      },
+      "answer": "A, B",
+      "explanation": "B: Assign the public IP ranges of the offices to the Corporate category. This custom classification takes precedence over a built-in Risky tag. Impossible travel treats travel between two trusted IP addresses as safe unless sensitivity is set to High.\n\nA: If Defender maps an office IP address to the wrong country, override the automatically detected location for that range with the actual office location.\n\nThe second choice is ambiguous. The question does not establish that the location data is incorrect. Without such an error, A is not strictly necessary. Creating a separate activity policy with an exclusion (E) does not change the existing detection policies."
+    }
+  },
+  {
+    "id": 109,
+    "de": {
+      "frage": "Ihr Unternehmen hat ein einziges Büro in Istanbul und ein Microsoft 365-Abonnement.\n\nDas Unternehmen plant, die mehrstufige Authentifizierung (MFA) mithilfe von Richtlinien für bedingten Zugriff zu erzwingen.\n\nSie müssen MFA für alle Benutzer erzwingen, die außerhalb des Büros arbeiten.\n\nWas sollten Sie in die Lösung einbeziehen?",
+      "optionen": {
+        "A": "Eine Betrugswarnung",
+        "B": "Eine Benutzerrisikorichtlinie",
+        "C": "Einen benannten Standort",
+        "D": "Eine Richtlinie für Benutzeranmeldungen"
+      },
+      "antwort": "C",
+      "erklärung": "Erfassen Sie die öffentlichen IP-Adressbereiche des Büros in Istanbul als benannten Standort (C). Legen Sie für alle Benutzer eine Richtlinie für bedingten Zugriff fest, die MFA an allen Standorten verlangt, und schließen Sie nur das Büronetz aus. So müssen auch Benutzer, die von zu Hause in Istanbul arbeiten, MFA durchführen.\n\nDie Richtlinie bewertet die öffentliche IP-Adresse der Verbindung. Wenn ein VPN die Anmeldung über dieselbe öffentliche IP-Adresse wie das Büronetz leitet, greift die Ausnahme auch für diesen Remotezugriff."
+    },
+    "en": {
+      "question": "Your company has a single office in Istanbul and a Microsoft 365 subscription.\n\nThe company plans to use conditional access policies to enforce multi-factor authentication (MFA).\n\nYou need to enforce MFA for all users who work remotely.\n\nWhat should you include in the solution?",
+      "options": {
+        "A": "a fraud alert",
+        "B": "a user risk policy",
+        "C": "a named location",
+        "D": "a sign-in user policy"
+      },
+      "answer": "C",
+      "explanation": "Define the public IP ranges of the Istanbul office as a named location (C). Configure a Conditional Access policy that requires MFA for all users at all locations and exclude only the office network. This way, users working from home in Istanbul also need MFA.\n\nThe policy evaluates the public IP address of the connection. If a VPN routes a remote sign-in through the same public IP address as the office network, the exclusion also applies to that remote sign-in."
+    }
+  },
+  {
+    "id": 110,
+    "de": {
+      "frage": "Sie verfügen über die folgende Umgebung:\n\n• Azure Sentinel\n• Ein Microsoft 365-Abonnement\n• Microsoft Defender for Identity\n• Einen Azure Active Directory-Mandanten (Azure AD)\n\nSie konfigurieren Azure Sentinel so, dass die Sicherheitsprotokolle aller Mitgliedsserver und Domänencontroller in Active Directory erfasst werden.\n\nSie stellen Microsoft Defender for Identity mit eigenständigen Sensoren bereit.\n\nSie müssen sicherstellen, dass Sie Änderungen an sensiblen Gruppen in Active Directory erkennen können.\n\nWelche zwei Aktionen sollten Sie ausführen? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Die erweiterten Überwachungsrichtlinien für die Domänencontroller konfigurieren.",
+        "B": "Die Berechtigungen der Organisationseinheit (OU) „Domain Controllers“ ändern.",
+        "C": "Die Überwachung im Microsoft 365 Compliance Center konfigurieren.",
+        "D": "Die Windows-Ereignisweiterleitung auf den Domänencontrollern konfigurieren."
+      },
+      "antwort": "A, D",
+      "erklärung": "A – Aktivieren Sie auf den Domänencontrollern in der erweiterten Überwachungsrichtlinie die Überwachung der Sicherheitsgruppenverwaltung (Audit Security Group Management). So protokolliert Windows beispielsweise, wenn jemand einer globalen Sicherheitsgruppe ein Mitglied hinzufügt (Ereignis 4728) oder daraus entfernt (Ereignis 4729).\n\nD – Leiten Sie die relevanten Sicherheitsereignisse der Domänencontroller mit der Windows-Ereignisweiterleitung an die eigenständigen Defender for Identity-Sensoren weiter. Die Erfassung in Azure Sentinel allein übermittelt diese Ereignisse nicht automatisch an die Sensoren."
+    },
+    "en": {
+      "question": "You have the following environment:\n\n• Azure Sentinel\n• A Microsoft 365 subscription\n• Microsoft Defender for Identity\n• An Azure Active Directory (Azure AD) tenant\n\nYou configure Azure Sentinel to collect security logs from all the Active Directory member servers and domain controllers.\n\nYou deploy Microsoft Defender for Identity by using standalone sensors.\n\nYou need to ensure that you can detect when sensitive groups are modified in Active Directory.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Configure the Advanced Audit Policy Configuration settings for the domain controllers.",
+        "B": "Modify the permissions of the Domain Controllers organizational unit (OU).",
+        "C": "Configure auditing in the Microsoft 365 compliance center.",
+        "D": "Configure Windows Event Forwarding on the domain controllers."
+      },
+      "answer": "A, D",
+      "explanation": "A – Enable Audit Security Group Management under Advanced Audit Policy Configuration on the domain controllers. For example, Windows then records when someone adds a member to a global security group (event 4728) or removes one (event 4729).\n\nD – Use Windows Event Forwarding to send the relevant security events from the domain controllers to the standalone Defender for Identity sensors. Collecting these events in Azure Sentinel alone does not automatically forward them to the sensors."
+    }
   }
 ]
