@@ -3183,5 +3183,1022 @@
       "answer": "A, D",
       "explanation": "A – Enable Audit Security Group Management under Advanced Audit Policy Configuration on the domain controllers. For example, Windows then records when someone adds a member to a global security group (event 4728) or removes one (event 4729).\n\nD – Use Windows Event Forwarding to send the relevant security events from the domain controllers to the standalone Defender for Identity sensors. Collecting these events in Azure Sentinel alone does not automatically forward them to the sensors."
     }
+  },
+  {
+    "id": 111,
+    "label": "111-new",
+    "type": "order-list",
+    "image": "sc-200/111-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie müssen mit einer Analyseregel in Azure Sentinel die Protokolle von Amazon Web Services (AWS) nach bestimmten Kriterien durchsuchen und Vorfälle erstellen.\n\nWelche drei Aktionen müssen Sie in welcher Reihenfolge ausführen?",
+      "optionen": {
+        "A": "Erstellen Sie eine Regel mithilfe der Regelvorlage „Changes to Amazon VPC settings“.",
+        "B": "Erstellen Sie in Azure Sentinel unter „Analyse“ eine Microsoft-Regel zur Vorfallerstellung.",
+        "C": "Fügen Sie den Amazon Web Services-Connector hinzu.",
+        "D": "Legen Sie die Warnungslogik fest.",
+        "E": "Erstellen Sie in Azure Sentinel unter „Analyse“ eine benutzerdefinierte Analyseregel mit einer geplanten Abfrage.",
+        "F": "Wählen Sie einen Microsoft-Sicherheitsdienst aus.",
+        "G": "Fügen Sie den Syslog-Connector hinzu."
+      },
+      "antwort": "C, E, D",
+      "erklärung": "1. Mit dem AWS-Connector (C) erfassen Sie die AWS-Protokolle in Microsoft Sentinel (früher Azure Sentinel).\n2. Starten Sie unter „Analyse“ den Assistenten für eine benutzerdefinierte Regel mit geplanter Abfrage (E). Die VPC-Vorlage ist auf Änderungen an VPC-Einstellungen zugeschnitten. Die Aufgabe nennt keine solche Einschränkung.\n3. Legen Sie in der Warnungslogik (D) die Suchkriterien per KQL, den Zeitplan und den Schwellenwert für Warnungen fest.\n\nLassen Sie die standardmäßig aktivierte Vorfallerstellung eingeschaltet und speichern Sie die Regel. Eine separate Microsoft-Regel zur Vorfallerstellung ist dafür nicht erforderlich."
+    },
+    "en": {
+      "question": "You need to use an Azure Sentinel analytics rule to search for specific criteria in Amazon Web Services (AWS) logs and to generate incidents.\n\nWhich three actions should you perform in sequence?",
+      "options": {
+        "A": "Create a rule by using the Changes to Amazon VPC settings rule template.",
+        "B": "From Analytics in Azure Sentinel, create a Microsoft incident creation rule.",
+        "C": "Add the Amazon Web Services connector.",
+        "D": "Set the alert logic.",
+        "E": "From Analytics in Azure Sentinel, create a custom analytics rule that uses a scheduled query.",
+        "F": "Select a Microsoft security service.",
+        "G": "Add the Syslog connector."
+      },
+      "answer": "C, E, D",
+      "explanation": "1. Use the AWS connector (C) to ingest AWS logs into Microsoft Sentinel (formerly Azure Sentinel).\n2. In Analytics, start the wizard for a custom scheduled query rule (E). The VPC template targets changes to VPC settings. The question specifies no such restriction.\n3. Set the alert logic (D) by defining the search criteria in KQL, the query schedule, and the alert threshold.\n\nLeave incident creation enabled, which is the default, and save the rule. No separate Microsoft incident creation rule is required."
+    }
+  },
+  {
+    "id": 112,
+    "de": {
+      "frage": "Sie untersuchen in Azure Sentinel einen Vorfall mit mehr als 127 Warnungen.\n\nSie identifizieren acht Warnungen in diesem Vorfall, die eine weitere Untersuchung erfordern.\n\nSie müssen diese Warnungen an einen anderen Azure Sentinel-Administrator eskalieren.\n\nWie stellen Sie dem Administrator die Warnungen zur Verfügung?",
+      "optionen": {
+        "A": "Erstellen Sie eine Microsoft-Regel zur Vorfallerstellung.",
+        "B": "Teilen Sie die URL des Vorfalls.",
+        "C": "Erstellen Sie eine geplante Abfrageregel.",
+        "D": "Weisen Sie den Vorfall zu."
+      },
+      "antwort": "D",
+      "erklärung": "Weisen Sie den Vorfall dem anderen Administrator zu (D). Damit übertragen Sie ihm in Microsoft Sentinel die Verantwortung für die weitere Untersuchung. Das Teilen der URL (B) ändert die Zuständigkeit nicht. Die Regeln in A und C dienen der Erstellung neuer Vorfälle bzw. der Erkennung von Bedrohungen.\n\nDie Frage ist nicht ganz eindeutig. Die Zuweisung gilt für den gesamten Vorfall. Keine der Optionen übergibt ausschließlich die acht Warnungen. Geben Sie deshalb deren IDs in einem Vorfallkommentar an."
+    },
+    "en": {
+      "question": "You are investigating an incident in Azure Sentinel that contains more than 127 alerts.\n\nYou discover eight alerts in the incident that require further investigation.\n\nYou need to escalate the alerts to another Azure Sentinel administrator.\n\nWhat should you do to provide the alerts to the administrator?",
+      "options": {
+        "A": "Create a Microsoft incident creation rule.",
+        "B": "Share the incident URL.",
+        "C": "Create a scheduled query rule.",
+        "D": "Assign the incident."
+      },
+      "answer": "D",
+      "explanation": "Assign the incident to the other administrator (D). This transfers responsibility for the investigation in Microsoft Sentinel. Sharing the URL (B) leaves ownership unchanged. The rules in A and C are used to create new incidents and detect threats, respectively.\n\nThe wording is ambiguous. Assignment applies to the entire incident. None of the options transfers only the eight alerts. To identify them for the administrator, list their IDs in an incident comment."
+    }
+  },
+  {
+    "id": 113,
+    "label": "113-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/113-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie stellen Azure Sentinel bereit.\n\nSie müssen in Azure Sentinel Connectors für die Überwachung von Microsoft Teams und virtuellen Linux-Computern in Azure einrichten. Der Verwaltungsaufwand soll möglichst gering sein.\n\nWelchen Datenconnectortyp sollten Sie für die jeweilige Workload verwenden? Wählen Sie für jede Workload eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Microsoft Teams (A–D)\n2. Virtuelle Linux-Computer in Azure (E–H)",
+      "optionen": {
+        "A": "Benutzerdefiniert (Custom)",
+        "B": "Office 365",
+        "C": "Sicherheitsereignisse (Security Events)",
+        "D": "Syslog",
+        "E": "Benutzerdefiniert (Custom)",
+        "F": "Office 365",
+        "G": "Sicherheitsereignisse (Security Events)",
+        "H": "Syslog"
+      },
+      "antwort": "B, H",
+      "erklärung": "1. Microsoft Teams – Office 365 (B). Der heute als Microsoft 365 bezeichnete Connector erfasst Teams-Aktivitäten aus dem Überwachungsprotokoll und speichert sie in der Tabelle OfficeActivity.\n2. Virtuelle Linux-Computer in Azure – Syslog (H). Der Connector „Syslog via AMA“ erfasst die Syslog-Meldungen der Linux-VMs über den Azure Monitor-Agent. „Security Events“ ist für Windows-Sicherheitsereignisse vorgesehen.\n\nBeide Connectors sind in Microsoft Sentinel verfügbar. Dadurch entfällt der Aufwand für die Entwicklung und Wartung eigener Connectors."
+    },
+    "en": {
+      "question": "You deploy Azure Sentinel.\n\nYou need to implement connectors in Azure Sentinel to monitor Microsoft Teams and Linux virtual machines in Azure. The solution must minimize administrative effort.\n\nWhich data connector type should you use for each workload? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Microsoft Teams (A–D)\n2. Linux virtual machines in Azure (E–H)",
+      "options": {
+        "A": "Custom",
+        "B": "Office 365",
+        "C": "Security Events",
+        "D": "Syslog",
+        "E": "Custom",
+        "F": "Office 365",
+        "G": "Security Events",
+        "H": "Syslog"
+      },
+      "answer": "B, H",
+      "explanation": "1. Microsoft Teams – Office 365 (B). This connector, now called Microsoft 365, collects Teams audit events and stores them in the OfficeActivity table.\n2. Linux virtual machines in Azure – Syslog (H). The Syslog via AMA connector collects Syslog messages from Linux VMs through the Azure Monitor Agent. Security Events is for Windows security events.\n\nUsing the two existing Microsoft Sentinel connectors avoids the work of building and maintaining custom connectors."
+    }
+  },
+  {
+    "id": 114,
+    "de": {
+      "frage": "In Azure Security Center haben Sie eine Unterdrückungsregel für zehn virtuelle Computer eingerichtet, die zu Testzwecken verwendet werden. Auf den virtuellen Computern wird Windows Server ausgeführt.\n\nSie untersuchen ein Problem auf den virtuellen Computern.\n\nSie müssen in Security Center die Warnungen anzeigen, die die virtuellen Computer in den letzten fünf Tagen generiert haben.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Ändern Sie das Ablaufdatum der Unterdrückungsregel.",
+        "B": "Setzen Sie den Status der Unterdrückungsregel auf „Deaktiviert“.",
+        "C": "Ändern Sie den Filter auf der Seite „Sicherheitswarnungen“.",
+        "D": "Sehen Sie sich die Windows-Ereignisprotokolle auf den virtuellen Computern an."
+      },
+      "antwort": "C",
+      "erklärung": "Azure Security Center (heute Microsoft Defender for Cloud) setzt passende Warnungen automatisch auf „Dismissed“. Sie bleiben gespeichert. Schließen Sie auf der Seite „Sicherheitswarnungen“ diesen Status in den Filter ein und grenzen Sie die Anzeige auf die zehn Test-VMs und die letzten fünf Tage ein (C).\n\nEine Änderung des Ablaufdatums (A) oder das Deaktivieren der Regel (B) ändert den Status bereits unterdrückter Warnungen nicht. Die lokalen Windows-Ereignisprotokolle (D) enthalten keine vollständige Liste der Warnungen aus Security Center."
+    },
+    "en": {
+      "question": "You have a suppression rule in Azure Security Center for 10 virtual machines that are used for testing. The virtual machines run Windows Server.\n\nYou are troubleshooting an issue on the virtual machines.\n\nIn Security Center, you need to view the alerts generated by the virtual machines during the last five days.\n\nWhat should you do?",
+      "options": {
+        "A": "Change the rule expiration date of the suppression rule.",
+        "B": "Change the state of the suppression rule to Disabled.",
+        "C": "Modify the filter for the Security alerts page.",
+        "D": "View the Windows event logs on the virtual machines."
+      },
+      "answer": "C",
+      "explanation": "Azure Security Center (now Microsoft Defender for Cloud) automatically sets matching alerts to Dismissed and retains them. On the Security alerts page, include Dismissed in the status filter and narrow the results to the 10 test VMs and the last five days (C).\n\nChanging the expiration date (A) or disabling the rule (B) leaves the status of previously suppressed alerts unchanged. Local Windows event logs (D) do not provide a complete list of Security Center alerts."
+    }
+  },
+  {
+    "id": 115,
+    "de": {
+      "frage": "Sie verwenden Azure Security Center.\n\nSie erhalten in Security Center eine Sicherheitswarnung.\n\nSie müssen in Security Center die empfohlenen Schritte zur Behebung des gemeldeten Problems anzeigen.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Wählen Sie unter „Sicherheitswarnungen“ die Warnung und dann „Maßnahmen ergreifen“ (Take Action) aus. Erweitern Sie anschließend den Abschnitt „Zukünftige Angriffe verhindern“ (Prevent future attacks).",
+        "B": "Wählen Sie unter „Sicherheitswarnungen“ die Option „Maßnahmen ergreifen“ (Take Action) aus und erweitern Sie dann den Abschnitt „Bedrohung mindern“ (Mitigate the threat).",
+        "C": "Laden Sie unter „Einhaltung gesetzlicher Bestimmungen“ (Regulatory compliance) den Bericht herunter.",
+        "D": "Laden Sie unter „Empfehlungen“ (Recommendations) den CSV-Bericht herunter."
+      },
+      "antwort": "B",
+      "erklärung": "Öffnen Sie in Azure Security Center (heute Microsoft Defender for Cloud) zunächst die betreffende Warnung. Unter „Take Action“ → „Mitigate the threat“ (B) finden Sie die manuellen Schritte zur Untersuchung und Behebung des gemeldeten Problems. „Prevent future attacks“ (A) enthält Empfehlungen zur Vorbeugung künftiger Angriffe. Die Berichte in C und D zeigen keine konkreten Schritte für diese Warnung."
+    },
+    "en": {
+      "question": "You use Azure Security Center.\n\nYou receive a security alert in Security Center.\n\nYou need to view recommendations to resolve the alert in Security Center.\n\nWhat should you do?",
+      "options": {
+        "A": "From Security alerts, select the alert, select Take Action, and then expand the Prevent future attacks section.",
+        "B": "From Security alerts, select Take Action, and then expand the Mitigate the threat section.",
+        "C": "From Regulatory compliance, download the report.",
+        "D": "From Recommendations, download the CSV report."
+      },
+      "answer": "B",
+      "explanation": "First open the relevant alert in Azure Security Center (now Microsoft Defender for Cloud). Under Take Action, expand Mitigate the threat (B) to see the manual steps for investigating and resolving the reported issue. Prevent future attacks (A) recommends ways to harden resources against future attacks. The reports in C and D do not provide remediation steps for this specific alert."
+    }
+  },
+  {
+    "id": 116,
+    "label": "116-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/116-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie erwerben ein Microsoft 365-Abonnement.\n\nSie planen, Microsoft Cloud App Security zu konfigurieren.\n\nSie müssen auf Grundlage einer Vorlage eine benutzerdefinierte Richtlinie erstellen, die Verbindungen aus einem Botnetz zu Microsoft 365-Apps erkennt.\n\nWas sollten Sie verwenden? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Typ der Richtlinienvorlage (A–C)\n2. Filterkriterium (D–F)",
+      "optionen": {
+        "A": "Zugriffsrichtlinie (Access policy)",
+        "B": "Aktivitätsrichtlinie (Activity policy)",
+        "C": "Anomalieerkennungsrichtlinie (Anomaly detection policy)",
+        "D": "IP-Adresstag (IP address tag)",
+        "E": "Quelle (Source)",
+        "F": "Benutzer-Agent-Zeichenfolge (User agent string)"
+      },
+      "antwort": "B, D",
+      "erklärung": "1. Aktivitätsrichtlinie (B). Microsoft Cloud App Security (heute Microsoft Defender for Cloud Apps) bietet für Microsoft 365 die Vorlage „Logon from a risky IP address“ an. Diese Aktivitätsrichtlinie lässt sich anpassen.\n2. IP-Adresstag (D). Wählen Sie für die Quell-IP-Adresse das integrierte Tag „Botnet“. So beschränken Sie die Erkennung auf bekannte Botnetz-IP-Adressen. Die gesamte Kategorie „Risky“ würde auch anonyme Proxys und Tor umfassen."
+    },
+    "en": {
+      "question": "You purchase a Microsoft 365 subscription.\n\nYou plan to configure Microsoft Cloud App Security.\n\nYou need to create a custom template-based policy that detects connections to Microsoft 365 apps that originate from a botnet network.\n\nWhat should you use? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Policy template type (A–C)\n2. Filter based on (D–F)",
+      "options": {
+        "A": "Access policy",
+        "B": "Activity policy",
+        "C": "Anomaly detection policy",
+        "D": "IP address tag",
+        "E": "Source",
+        "F": "User agent string"
+      },
+      "answer": "B, D",
+      "explanation": "1. Activity policy (B). Microsoft Cloud App Security (now Microsoft Defender for Cloud Apps) provides the Logon from a risky IP address template for Microsoft 365. You can customize this activity policy.\n2. IP address tag (D). Select the built-in Botnet tag for the source IP address to limit detection to known botnet IP addresses. The broader Risky category also includes anonymous proxies and Tor."
+    }
+  },
+  {
+    "id": 117,
+    "de": {
+      "frage": "Sie müssen Microsoft Cloud App Security so konfigurieren, dass bei der externen Freigabe vertraulicher Dateien Warnungen generiert und Abhilfemaßnahmen ausgelöst werden.\n\nWelche zwei Aktionen sollten Sie im Cloud App Security-Portal ausführen? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Wählen Sie unter „Einstellungen“ die Optionen „Informationsschutz“ und „Azure Information Protection“ aus. Aktivieren Sie dann „Dateien nur auf Azure Information Protection-Klassifizierungsbezeichnungen und Warnungen zur Inhaltsüberprüfung aus diesem Mandanten überprüfen“.",
+        "B": "Öffnen Sie „Untersuchen“ → „Dateien“ und setzen Sie den Filter „App“ auf „Office 365“.",
+        "C": "Öffnen Sie „Untersuchen“ → „Dateien“ und wählen Sie „Neue Richtlinie aus Suche“ (New policy from search) aus.",
+        "D": "Wählen Sie unter „Einstellungen“ die Optionen „Informationsschutz“ und „Azure Information Protection“ aus. Aktivieren Sie dann „Neue Dateien automatisch auf Azure Information Protection-Klassifizierungsbezeichnungen und Warnungen zur Inhaltsüberprüfung überprüfen“.",
+        "E": "Wählen Sie unter „Einstellungen“ die Optionen „Informationsschutz“ und „Dateien“ aus und aktivieren Sie die Dateiüberwachung.",
+        "F": "Öffnen Sie „Untersuchen“ → „Dateien“ und setzen Sie den Filter „Dateityp“ auf „Dokument“."
+      },
+      "antwort": "C, E",
+      "erklärung": "E – Aktivieren Sie die Dateiüberwachung, damit Cloud App Security die Dateien in den verbundenen Apps fortlaufend prüfen kann.\n\nC – Erstellen Sie aus der Suche eine Dateirichtlinie. Kombinieren Sie die Bedingung „Extern freigegeben“ mit einem Kriterium für vertrauliche Inhalte. Aktivieren Sie Warnungen und legen Sie eine automatische Abhilfemaßnahme fest, etwa das Entfernen externer Benutzer aus der Freigabe.\n\nDie Frage bezieht sich auf das frühere Cloud App Security-Portal. Sie setzt keine bestimmte Azure Information Protection-Bezeichnung voraus. A und D betreffen die Suche nach Bezeichnungen, B und F schränken lediglich die Dateiauswahl ein."
+    },
+    "en": {
+      "question": "You need to configure Microsoft Cloud App Security to generate alerts and trigger remediation actions in response to external sharing of confidential files.\n\nWhich two actions should you perform in the Cloud App Security portal? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "From Settings, select Information Protection, select Azure Information Protection, and then select Only scan files for Azure Information Protection classification labels and content inspection warnings from this tenant.",
+        "B": "Select Investigate files, and then filter App to Office 365.",
+        "C": "Select Investigate files, and then select New policy from search.",
+        "D": "From Settings, select Information Protection, select Azure Information Protection, and then select Automatically scan new files for Azure Information Protection classification labels and content inspection warnings.",
+        "E": "From Settings, select Information Protection, select Files, and then enable file monitoring.",
+        "F": "Select Investigate files, and then filter File Type to Document."
+      },
+      "answer": "C, E",
+      "explanation": "E – Enable file monitoring so Cloud App Security can continuously inspect files in connected apps.\n\nC – Create a file policy from the search. Combine the external sharing condition with a criterion that identifies confidential content. Enable alerts and configure an automatic remediation action, such as removing external collaborators.\n\nThe question refers to the legacy Cloud App Security portal. It does not specify a particular Azure Information Protection label. A and D control label scanning, while B and F only narrow the set of files."
+    }
+  },
+  {
+    "id": 118,
+    "de": {
+      "frage": "Diese Frage gehört zu einer Serie mit demselben Szenario. Bewerten Sie den jeweiligen Lösungsvorschlag unabhängig von den anderen Vorschlägen.\n\nSie konfigurieren Azure Sentinel.\n\nWenn eine Anmeldung von einer bösartigen IP-Adresse an einem virtuellen Azure-Computer erkannt wird, soll Azure Sentinel automatisch einen Vorfall erstellen.\n\nVorgeschlagene Lösung: Sie erstellen für einen Datenconnector eine Microsoft-Regel zur Vorfallerstellung.\n\nErfüllt diese Lösung das Ziel?",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein"
+      },
+      "antwort": "A",
+      "erklärung": "Ja, sofern der Datenconnector eine passende Sicherheitswarnung liefert. Beispielsweise kann Microsoft Defender for Cloud eine erfolgreiche Remoteanmeldung von einer bösartigen IP-Adresse an einer Windows-VM melden. Die Microsoft-Regel zur Vorfallerstellung kann nach dem Warnungsnamen filtern und daraus automatisch einen Vorfall in Sentinel erstellen.\n\nDie Frage nennt den Connector nicht. Die Regel selbst prüft keine rohen Anmeldeprotokolle. Die Antwort gilt für das klassische Azure Sentinel ohne Defender-XDR-Vorfallintegration. Im Defender-Portal übernimmt Defender XDR die Zuordnung der Warnungen zu Vorfällen."
+    },
+    "en": {
+      "question": "This question is part of a series that presents the same scenario. Evaluate each proposed solution independently.\n\nYou are configuring Azure Sentinel.\n\nYou need to create an incident in Azure Sentinel when a sign-in to an Azure virtual machine from a malicious IP address is detected.\n\nSolution: You create a Microsoft incident creation rule for a data connector.\n\nDoes this meet the goal?",
+      "options": {
+        "A": "Yes",
+        "B": "No"
+      },
+      "answer": "A",
+      "explanation": "Yes, provided the data connector supplies a matching security alert. For example, Microsoft Defender for Cloud can report a successful remote sign-in to a Windows VM from a malicious IP address. A Microsoft incident creation rule can filter by alert name and automatically create a Sentinel incident from that alert.\n\nThe question does not specify the connector. The rule itself does not analyze raw sign-in logs. This answer applies to classic Azure Sentinel without Defender XDR incident integration. In the Defender portal, Defender XDR correlates alerts into incidents."
+    }
+  },
+  {
+    "id": 119,
+    "de": {
+      "frage": "Diese Frage gehört zu einer Serie mit demselben Szenario. Bewerten Sie den jeweiligen Lösungsvorschlag unabhängig von den anderen Vorschlägen.\n\nSie konfigurieren Azure Sentinel.\n\nWenn eine Anmeldung von einer bösartigen IP-Adresse an einem virtuellen Azure-Computer erkannt wird, soll Azure Sentinel automatisch einen Vorfall erstellen.\n\nVorgeschlagene Lösung: Sie erstellen ein Hunting-Lesezeichen.\n\nErfüllt diese Lösung das Ziel?",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein"
+      },
+      "antwort": "B",
+      "erklärung": "Ein Hunting-Lesezeichen speichert die Abfrage und ausgewählte Ergebnisse für die weitere Untersuchung. Dadurch entsteht bei einer erkannten Anmeldung kein Vorfall. Dafür müssen Sie im Azure-Portal das Lesezeichen auswählen und unter „Vorfallaktionen“ auf „Neuen Vorfall erstellen“ klicken."
+    },
+    "en": {
+      "question": "This question is part of a series that presents the same scenario. Evaluate each proposed solution independently.\n\nYou are configuring Azure Sentinel.\n\nYou need to create an incident in Azure Sentinel when a sign-in to an Azure virtual machine from a malicious IP address is detected.\n\nSolution: You create a hunting bookmark.\n\nDoes this meet the goal?",
+      "options": {
+        "A": "Yes",
+        "B": "No"
+      },
+      "answer": "B",
+      "explanation": "A hunting bookmark saves the query and selected results for further investigation. It does not automatically create an incident when the sign-in is detected. To create an incident from the bookmark in the Azure portal, select the bookmark and choose Incident actions → Create new incident."
+    }
+  },
+  {
+    "id": 120,
+    "de": {
+      "frage": "Diese Frage gehört zu einer Serie mit demselben Szenario. Bewerten Sie den jeweiligen Lösungsvorschlag unabhängig von den anderen Vorschlägen.\n\nSie konfigurieren Azure Sentinel.\n\nWenn eine Anmeldung von einer bösartigen IP-Adresse an einem virtuellen Azure-Computer erkannt wird, soll Azure Sentinel automatisch einen Vorfall erstellen.\n\nVorgeschlagene Lösung: Sie erstellen für einen Datenconnector eine geplante Abfrageregel.\n\nErfüllt diese Lösung das Ziel?",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein"
+      },
+      "antwort": "A",
+      "erklärung": "Ja. Eine geplante Analyseregel in Sentinel kann per KQL die Quell-IP-Adressen der VM-Anmeldungen mit bekannten bösartigen IP-Adressen abgleichen. Konfigurieren Sie die Regel so, dass bereits ein Treffer eine Warnung auslöst. Die automatische Erstellung von Vorfällen aus diesen Warnungen ist standardmäßig aktiviert.\n\nVoraussetzung ist, dass der Datenconnector die Anmeldeereignisse einschließlich der Quell-IP-Adressen liefert und die Abfrage auf passende Bedrohungsindikatoren zugreifen kann. Die Regel läuft im Sentinel-Arbeitsbereich und wertet dort die erfassten Daten aus."
+    },
+    "en": {
+      "question": "This question is part of a series that presents the same scenario. Evaluate each proposed solution independently.\n\nYou are configuring Azure Sentinel.\n\nYou need to create an incident in Azure Sentinel when a sign-in to an Azure virtual machine from a malicious IP address is detected.\n\nSolution: You create a scheduled query rule for a data connector.\n\nDoes this meet the goal?",
+      "options": {
+        "A": "Yes",
+        "B": "No"
+      },
+      "answer": "A",
+      "explanation": "Yes. A scheduled analytics rule in Sentinel can use KQL to compare the source IP addresses of VM sign-ins with known malicious IP addresses. Configure the rule to trigger an alert when it finds at least one match. Automatic incident creation from these alerts is enabled by default.\n\nThis assumes the data connector supplies sign-in events with source IP addresses and the query has access to relevant threat indicators. The rule runs in the Sentinel workspace against the ingested data."
+    }
+  },
+  {
+    "id": 121,
+    "de": {
+      "frage": "Sie erstellen in Azure Sentinel eine benutzerdefinierte Analyseregel zur Erkennung von Bedrohungen.\n\nSie stellen fest, dass die Ausführung der Regel sporadisch fehlschlägt.\n\nWelche zwei Ursachen kommen für diese Fehler infrage? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Die Ausführung der Regelabfrage dauert zu lange und führt zu einer Zeitüberschreitung.",
+        "B": "Der Zielarbeitsbereich wurde gelöscht.",
+        "C": "Die Berechtigungen für die Datenquellen der Regelabfrage wurden geändert.",
+        "D": "Zwischen den Datenquellen und Log Analytics bestehen Verbindungsprobleme."
+      },
+      "antwort": "A, D",
+      "erklärung": "Microsoft Sentinel stuft Zeitüberschreitungen der Abfrage (A) und Verbindungsprobleme zwischen den Datenquellen und Log Analytics (D) als vorübergehende Fehler ein. Die Regel kann beim nächsten Versuch ohne Eingriff wieder erfolgreich laufen.\n\nEin gelöschter Zielarbeitsbereich (B) oder geänderte Berechtigungen, die den Zugriff verhindern (C), führen dagegen zu dauerhaften Fehlern. Sie erfordern einen manuellen Eingriff."
+    },
+    "en": {
+      "question": "You create a custom analytics rule to detect threats in Azure Sentinel.\n\nYou discover that the rule fails intermittently.\n\nWhat are two possible causes of the failures? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "The rule query takes too long to run and times out.",
+        "B": "The target workspace was deleted.",
+        "C": "Permissions to the data sources of the rule query were modified.",
+        "D": "There are connectivity issues between the data sources and Log Analytics."
+      },
+      "answer": "A, D",
+      "explanation": "Microsoft Sentinel classifies query timeouts (A) and connectivity issues between data sources and Log Analytics (D) as transient failures. The rule can succeed on a later attempt without intervention.\n\nDeleting the target workspace (B) or changing permissions in a way that blocks access to a data source (C) causes a permanent failure that requires manual intervention."
+    }
+  },
+  {
+    "id": 122,
+    "de": {
+      "frage": "Sie verfügen über eine Azure Sentinel-Bereitstellung in der Azure-Region „USA, Osten“ (East US).\n\nSie erstellen in der Azure-Region „USA, Westen“ (West US) einen Log Analytics-Arbeitsbereich namens LogsWest.\n\nSie müssen sicherstellen, dass Sie in der vorhandenen Azure Sentinel-Bereitstellung mit geplanten Analyseregeln Warnungen auf Grundlage von Abfragen in LogsWest generieren können.\n\nWas sollten Sie zuerst tun?",
+      "optionen": {
+        "A": "Stellen Sie Azure Data Catalog in der Azure-Region „USA, Westen“ bereit.",
+        "B": "Ändern Sie die Arbeitsbereichseinstellungen der vorhandenen Azure Sentinel-Bereitstellung.",
+        "C": "Fügen Sie einem Arbeitsbereich Microsoft Sentinel hinzu.",
+        "D": "Erstellen Sie in Azure Sentinel einen Datenconnector."
+      },
+      "antwort": "C",
+      "erklärung": "Aktivieren Sie Microsoft Sentinel zuerst für LogsWest (C). Bei einer geplanten Analyseregel muss Sentinel in jedem Arbeitsbereich aktiviert sein, auf den die Abfrage verweist. Die Regel bleibt im vorhandenen Arbeitsbereich in East US. Dort entstehen auch die Warnungen, wenn die Abfrage in LogsWest einen Treffer liefert."
+    },
+    "en": {
+      "question": "You have an Azure Sentinel deployment in the East US Azure region.\n\nYou create a Log Analytics workspace named LogsWest in the West US Azure region.\n\nYou need to ensure that you can use scheduled analytics rules in the existing Azure Sentinel deployment to generate alerts based on queries to LogsWest.\n\nWhat should you do first?",
+      "options": {
+        "A": "Deploy Azure Data Catalog to the West US Azure region.",
+        "B": "Modify the workspace settings of the existing Azure Sentinel deployment.",
+        "C": "Add Microsoft Sentinel to a workspace.",
+        "D": "Create a data connector in Azure Sentinel."
+      },
+      "answer": "C",
+      "explanation": "First enable Microsoft Sentinel on LogsWest (C). A scheduled analytics rule requires Sentinel to be enabled on every workspace referenced by its query. The rule stays in the existing East US workspace. Alerts from the rule appear there even when the matching data comes from LogsWest."
+    }
+  },
+  {
+    "id": 123,
+    "label": "123-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/123-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie überwachen mit Azure Sentinel ungewöhnliche Aktivitäten in Azure.\n\nSie erstellen benutzerdefinierte Analyseregeln zur Erkennung von Bedrohungen. Die Abbildung zeigt die Regel „DeployVM“.\n\nRegelabfrage:\nAzureActivity\n| where OperationName == \"Create or Update Virtual Machine\"\nor OperationName == \"Create Deployment\"\n| where ActivityStatus == \"Succeeded\"\n| make-series dcount(ResourceId) default=0\non EventSubmissionTimestamp in range(ago(7d), now(), 1d) by Caller\n\nRegeleinstellungen:\n• Ausführung alle 5 Minuten, Rückblick auf die letzten 5 Stunden.\n• Warnung bei mehr als 2 Abfrageergebnissen.\n• Alle Ereignisse in einer einzigen Warnung gruppieren.\n• Nach einer Warnung die Abfrage für 5 Stunden aussetzen.\n\nSie legen bei der Regeldefinition KEINE Vorfalleinstellungen fest.\n\nWählen Sie in den Dropdownmenüs die Antwort aus, die die jeweilige Aussage anhand der Abbildung vervollständigt. Jede richtige Auswahl zählt einen Punkt.\n\n1. Wenn ein Benutzer gleichzeitig drei virtuelle Azure-Computer bereitstellt, erhalten Sie in den nächsten fünf Stunden [Antwort auswählen]. (A–D)\n2. Wenn drei verschiedene Benutzer innerhalb von fünf Minuten jeweils einen virtuellen Azure-Computer bereitstellen, erhalten Sie [Antwort auswählen]. (E–H)",
+      "optionen": {
+        "A": "0 Warnungen",
+        "B": "1 Warnung",
+        "C": "2 Warnungen",
+        "D": "3 Warnungen",
+        "E": "0 Warnungen",
+        "F": "1 Warnung",
+        "G": "2 Warnungen",
+        "H": "3 Warnungen"
+      },
+      "antwort": "A, F",
+      "erklärung": "Der Schwellenwert bezieht sich auf die Anzahl der Ergebniszeilen. „make-series … by Caller“ liefert pro unterschiedlichem Aufrufer eine Zeile. „dcount(ResourceId)“ zählt die unterschiedlichen Ressourcen innerhalb der Zeitreihe jedes Aufrufers.\n\n1. Ein Benutzer, drei VMs (A): Die Abfrage liefert nur eine Zeile. Der Schwellenwert von mehr als zwei Zeilen wird bei keinem Durchlauf überschritten. Es entstehen 0 Warnungen.\n2. Drei Benutzer, je eine VM (F): Die Abfrage liefert drei Zeilen. Die Regel fasst alle Treffer zu einer Warnung zusammen und pausiert anschließend fünf Stunden.\n\nDie Szenarien werden unabhängig voneinander betrachtet. Vorausgesetzt sind erfolgreiche, vom Filter erfasste Bereitstellungen mit einem eigenen Caller-Wert je Benutzer und keine weiteren Treffer. Die Vorfalleinstellungen ändern die Anzahl der Warnungen nicht."
+    },
+    "en": {
+      "question": "You use Azure Sentinel to monitor irregular Azure activity.\n\nYou create custom analytics rules to detect threats as shown in the following exhibit.\n\nDeployVM – Rule query:\nAzureActivity\n| where OperationName == \"Create or Update Virtual Machine\"\nor OperationName == \"Create Deployment\"\n| where ActivityStatus == \"Succeeded\"\n| make-series dcount(ResourceId) default=0\non EventSubmissionTimestamp in range(ago(7d), now(), 1d) by Caller\n\nRule settings:\n• Run query every 5 minutes. Lookup data from the last 5 hours.\n• Generate alert when number of query results is greater than 2.\n• Group all events into a single alert.\n• Stop running query after alert is generated: On. Stop running query for 5 hours.\n\nYou do NOT define any incident settings as part of the rule definition.\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\n\nNOTE: Each correct selection is worth one point.\n\n1. If a user deploys three Azure virtual machines simultaneously, how many times will you receive [answer choice] in the next five hours. (A–D)\n2. If three separate users deploy one Azure virtual machine each within five minutes of each other, you will receive [answer choice]. (E–H)",
+      "options": {
+        "A": "0 alerts",
+        "B": "1 alert",
+        "C": "2 alerts",
+        "D": "3 alerts",
+        "E": "0 alerts",
+        "F": "1 alert",
+        "G": "2 alerts",
+        "H": "3 alerts"
+      },
+      "answer": "A, F",
+      "explanation": "The threshold counts query result rows. The make-series operator with by Caller returns one row per distinct caller. The dcount(ResourceId) values count distinct resources within each caller's time series.\n\n1. One user, three VMs (A): The query returns only one row. No run exceeds the threshold of two rows, so there are 0 alerts.\n2. Three users, one VM each (F): The query returns three rows. The rule groups all results into one alert and then pauses for five hours.\n\nTreat the scenarios independently. Assume successful deployments that match the filters, a distinct Caller value for each user, and no other matches. Incident settings do not affect the alert count."
+    }
+  },
+  {
+    "id": 124,
+    "de": {
+      "frage": "Ein Unternehmen verwendet Azure Sentinel.\n\nSie müssen eine automatisierte Reaktion auf Bedrohungen einrichten.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Einen Datenconnector",
+        "B": "Ein Playbook",
+        "C": "Eine Arbeitsmappe (Workbook)",
+        "D": "Eine Microsoft-Regel zur Vorfallerstellung"
+      },
+      "antwort": "B",
+      "erklärung": "In einem Playbook (B) legen Sie fest, wie Microsoft Sentinel auf eine Bedrohung reagieren soll, etwa indem es ein kompromittiertes Konto sperrt. Playbooks basieren auf Azure Logic Apps. Eine Automatisierungsregel kann das Playbook bei passenden Warnungen oder Vorfällen automatisch starten.\n\nEin Datenconnector (A) erfasst Daten, eine Arbeitsmappe (C) visualisiert sie und eine Microsoft-Regel zur Vorfallerstellung (D) erstellt Vorfälle aus Warnungen."
+    },
+    "en": {
+      "question": "A company uses Azure Sentinel.\n\nYou need to create an automated threat response.\n\nWhat should you use?",
+      "options": {
+        "A": "a data connector",
+        "B": "a playbook",
+        "C": "a workbook",
+        "D": "a Microsoft incident creation rule"
+      },
+      "answer": "B",
+      "explanation": "A playbook (B) defines the actions Microsoft Sentinel takes in response to a threat, such as disabling a compromised account. Playbooks use Azure Logic Apps. An automation rule can run the playbook automatically when an alert or incident meets the specified conditions.\n\nA data connector (A) ingests data, a workbook (C) visualizes it, and a Microsoft incident creation rule (D) creates incidents from alerts."
+    }
+  },
+  {
+    "id": 125,
+    "label": "125-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/125-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Ihr Unternehmen stellt Azure Sentinel bereit.\n\nSie planen, die Verwaltung von Azure Sentinel an verschiedene Gruppen zu delegieren. Dabei müssen Sie das Prinzip der geringsten Rechte einhalten.\n\nWelche Rolle sollten Sie für die jeweilige Aufgabe zuweisen? Ordnen Sie jeder Aufgabe die passende Rolle zu. Jede Rolle kann einmal, mehrmals oder gar nicht verwendet werden. Jede richtige Auswahl zählt einen Punkt.\n\n1. Playbooks erstellen und ausführen (A–D)\n2. Arbeitsmappen und Analyseregeln erstellen (E–H)",
+      "optionen": {
+        "A": "Azure Sentinel Contributor",
+        "B": "Azure Sentinel Responder",
+        "C": "Azure Sentinel Reader",
+        "D": "Logic App Contributor",
+        "E": "Azure Sentinel Contributor",
+        "F": "Azure Sentinel Responder",
+        "G": "Azure Sentinel Reader",
+        "H": "Logic App Contributor"
+      },
+      "antwort": "D, E",
+      "erklärung": "1. Logic App Contributor (D) erlaubt das Erstellen und Ausführen von Playbooks, da diese auf Azure Logic Apps basieren. Die aufgeführten Sentinel-Rollen allein erlauben keine Erstellung von Playbooks.\n2. Azure Sentinel Contributor (E, heute Microsoft Sentinel Contributor) ist die einzige angebotene Rolle, mit der die Gruppe sowohl Arbeitsmappen als auch Analyseregeln erstellen kann. Reader und Responder fehlen die erforderlichen Schreibrechte."
+    },
+    "en": {
+      "question": "Your company deploys Azure Sentinel.\n\nYou plan to delegate the administration of Azure Sentinel to various groups.\n\nYou need to delegate the following tasks:\n\n• Create and run playbooks\n• Create workbooks and analytic rules.\n\nThe solution must use the principle of least privilege.\n\nWhich role should you assign for each task? Select the appropriate role for each task. Each role may be used once, more than once, or not at all.\n\nNOTE: Each correct selection is worth one point.\n\n1. Create and run playbooks (A–D)\n2. Create workbooks and analytic rules (E–H)",
+      "options": {
+        "A": "Azure Sentinel Contributor",
+        "B": "Azure Sentinel Responder",
+        "C": "Azure Sentinel Reader",
+        "D": "Logic App Contributor",
+        "E": "Azure Sentinel Contributor",
+        "F": "Azure Sentinel Responder",
+        "G": "Azure Sentinel Reader",
+        "H": "Logic App Contributor"
+      },
+      "answer": "D, E",
+      "explanation": "1. Logic App Contributor (D) allows the group to create and run playbooks because they are built on Azure Logic Apps. None of the listed Sentinel roles alone grants permission to create playbooks.\n2. Azure Sentinel Contributor (E, now Microsoft Sentinel Contributor) is the only listed role that allows the group to create both workbooks and analytics rules. Reader and Responder lack the required write permissions."
+    }
+  },
+  {
+    "id": 126,
+    "de": {
+      "frage": "Sie haben vor Kurzem Azure Sentinel bereitgestellt.\n\nSie stellen fest, dass die standardmäßige Fusion-Regel keine Warnungen generiert. Sie überprüfen, dass die Regel aktiviert ist.\n\nSie müssen sicherstellen, dass die Fusion-Regel Warnungen generieren kann.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Deaktivieren Sie die Regel und aktivieren Sie sie anschließend erneut.",
+        "B": "Fügen Sie Datenconnectors hinzu.",
+        "C": "Erstellen Sie eine neue Analyseregel für maschinelles Lernen.",
+        "D": "Fügen Sie ein Hunting-Lesezeichen hinzu."
+      },
+      "antwort": "B",
+      "erklärung": "B ist die beabsichtigte Antwort. Fusion erkennt mehrstufige Angriffe, indem es Signale aus mehreren Quellen miteinander verknüpft. Das Aktivieren der Regel allein liefert diese Signale noch nicht. Binden Sie deshalb die für das jeweilige Szenario erforderlichen Datenquellen über die passenden Datenconnectors in den Sentinel-Arbeitsbereich ein.\n\nDie Frage verwendet den Begriff „Warnungen“ ungenau. Fusion wertet unter anderem vorhandene Warnungen aus und zeigt erfolgreiche Erkennungen als Vorfälle an. Wörtlich genommen erzeugt keine der Optionen eigenständige Fusion-Warnungen."
+    },
+    "en": {
+      "question": "You recently deployed Azure Sentinel.\n\nYou discover that the default Fusion rule does not generate any alerts. You verify that the rule is enabled.\n\nYou need to ensure that the Fusion rule can generate alerts.\n\nWhat should you do?",
+      "options": {
+        "A": "Disable, and then enable the rule.",
+        "B": "Add data connectors.",
+        "C": "Create a new machine learning analytics rule.",
+        "D": "Add a hunting bookmark."
+      },
+      "answer": "B",
+      "explanation": "B is the intended answer. Fusion detects multistage attacks by correlating signals from multiple sources. Use the appropriate data connectors to bring the data required for each scenario into the Sentinel workspace. Enabling the rule alone does not supply these signals.\n\nThe question uses the term “alerts” imprecisely. Fusion uses existing alerts among its inputs and presents successful detections as incidents. Taken literally, none of the options produces standalone Fusion alerts."
+    }
+  },
+  {
+    "id": 127,
+    "de": {
+      "frage": "Sie verwenden Azure Defender.\n\nSie haben ein Azure-Speicherkonto, das vertrauliche Informationen enthält.\n\nSie müssen ein PowerShell-Skript ausführen, wenn jemand von einer verdächtigen IP-Adresse auf das Speicherkonto zugreift.\n\nWelche zwei Aktionen sollten Sie ausführen? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Aktivieren Sie in Azure Security Center die Workflowautomatisierung.",
+        "B": "Erstellen Sie eine Azure-Logik-App mit einem manuellen Trigger.",
+        "C": "Erstellen Sie eine Azure-Logik-App mit einem Trigger für Sicherheitswarnungen aus Azure Security Center.",
+        "D": "Erstellen Sie eine Azure-Logik-App mit einem HTTP-Trigger.",
+        "E": "Fügen Sie in Azure Active Directory (Azure AD) eine App-Registrierung hinzu."
+      },
+      "antwort": "A, C",
+      "erklärung": "C – Erstellen Sie eine Logik-App mit dem Trigger für Sicherheitswarnungen aus Azure Security Center (heute Microsoft Defender for Cloud).\n\nA – Richten Sie die Workflowautomatisierung so ein, dass die Warnung „Access from a suspicious IP address“ für das Speicherkonto diese Logik-App startet.\n\nDie beiden Schritte richten die automatische Auslösung ein. Für die Skriptausführung benötigt die Logik-App zusätzlich eine Aktion, die beispielsweise ein PowerShell-Runbook in Azure Automation startet. Die Aufgabe setzt voraus, dass Defender for Storage die Warnung liefert."
+    },
+    "en": {
+      "question": "You use Azure Defender.\n\nYou have an Azure Storage account that contains sensitive information.\n\nYou need to run a PowerShell script if someone accesses the storage account from a suspicious IP address.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "From Azure Security Center, enable workflow automation.",
+        "B": "Create an Azure logic app that has a manual trigger.",
+        "C": "Create an Azure logic app that has an Azure Security Center alert trigger.",
+        "D": "Create an Azure logic app that has an HTTP trigger.",
+        "E": "From Azure Active Directory (Azure AD), add an app registration."
+      },
+      "answer": "A, C",
+      "explanation": "C – Create a logic app with the security alert trigger for Azure Security Center (now Microsoft Defender for Cloud).\n\nA – Configure workflow automation to start this logic app when the storage account generates the Access from a suspicious IP address alert.\n\nThese two steps configure automatic triggering. To run the script, the logic app also needs an action, such as starting a PowerShell runbook in Azure Automation. The question assumes that Defender for Storage provides the alert."
+    }
+  },
+  {
+    "id": 128,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das einen Log Analytics-Arbeitsbereich enthält.\n\nSie müssen den Just-in-Time-Zugriff (JIT) auf virtuelle Computer und die Erkennung von Netzwerkbedrohungen für Azure-Ressourcen aktivieren.\n\nAuf welcher Ebene sollten Sie Azure Defender aktivieren?",
+      "optionen": {
+        "A": "Auf Abonnementebene",
+        "B": "Auf Arbeitsbereichsebene",
+        "C": "Auf Ressourcenebene"
+      },
+      "antwort": "A",
+      "erklärung": "Aktivieren Sie Azure Defender für Server auf Abonnementebene (A). Die Aktivierung allein im Log Analytics-Arbeitsbereich (B) stellt weder den JIT-Zugriff noch die Erkennung von Netzwerkbedrohungen für Azure-Ressourcen bereit.\n\nHeute setzt JIT Microsoft Defender for Servers Plan 2 im Abonnement voraus. Erst danach konfigurieren Sie den JIT-Zugriff für die einzelnen VMs. Die Ressourcenebene (C) ist daher für die Aktivierung des erforderlichen Plans ungeeignet."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a Log Analytics workspace.\n\nYou need to enable just-in-time (JIT) VM access and network detections for Azure resources.\n\nWhere should you enable Azure Defender?",
+      "options": {
+        "A": "at the subscription level",
+        "B": "at the workspace level",
+        "C": "at the resource level"
+      },
+      "answer": "A",
+      "explanation": "Enable Azure Defender for servers at the subscription level (A). Enabling it only on the Log Analytics workspace (B) does not provide JIT VM access or network detections for Azure resources.\n\nToday, JIT requires Microsoft Defender for Servers Plan 2 on the subscription. You then configure JIT access for individual VMs. You cannot enable the required plan at the resource level (C)."
+    }
+  },
+  {
+    "id": 129,
+    "label": "129-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF"],
+    "image": "sc-200/129-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie müssen mit einer Azure Resource Manager-Vorlage eine Workflowautomatisierung erstellen, die beim Eingang bestimmter Sicherheitswarnungen in Azure Security Center automatisch Abhilfemaßnahmen auslöst.\n\nWie sollten Sie den Vorlagenausschnitt zur Bereitstellung der erforderlichen Azure-Ressourcen vervollständigen? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n\"resources\": [\n  {\n    \"type\": \"[1]/automations\",\n    \"apiVersion\": \"2019-01-01-preview\",\n    \"name\": \"[parameters('name')]\",\n    \"location\": \"[parameters('location')]\",\n    \"properties\": {\n      \"description\": \"[format(variables('description'), '{0}', parameters('subscriptionId'))]\",\n      \"isEnabled\": true,\n      \"actions\": [\n        {\n          \"actionType\": \"LogicApp\",\n          \"logicAppResourceId\": \"[resourceId('ITEM2/workflows', parameters('appName'))]\",\n          \"uri\": \"[listCallbackURL(resourceId(parameters('subscriptionId'), parameters('resourceGroupName'), '[2]/workflows/triggers', parameters('appName'), 'manual'), '2019-05-01').value]\"\n        }\n      ],\n\n1. Ressourcenanbieter für [1]/automations (A–C)\n2. Ressourcenanbieter für [2]/workflows/triggers (D–F)",
+      "optionen": {
+        "A": "Microsoft.Automation",
+        "B": "Microsoft.Logic",
+        "C": "Microsoft.Security",
+        "D": "Microsoft.Automation",
+        "E": "Microsoft.Logic",
+        "F": "Microsoft.Security"
+      },
+      "antwort": "C, E",
+      "erklärung": "1. Microsoft.Security (C) stellt den Ressourcentyp Microsoft.Security/automations bereit. Damit legen Sie fest, welche Sicherheitswarnungen die Workflowautomatisierung auslösen.\n2. Microsoft.Logic (E) stellt die Logik-App und ihre Trigger bereit. Über Microsoft.Logic/workflows/triggers ruft listCallbackURL die URL ab, mit der die Automatisierung den Trigger der Logik-App aufruft.\n\nIm Bild steht bei logicAppResourceId zusätzlich der Platzhalter ITEM2. Er entspricht der zweiten Auswahl. Der vollständige Ressourcentyp an dieser Stelle lautet Microsoft.Logic/workflows."
+    },
+    "en": {
+      "question": "You need to use an Azure Resource Manager template to create a workflow automation that will trigger an automatic remediation when specific security alerts are received by Azure Security Center.\n\nHow should you complete the portion of the template that will provision the required Azure resources? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n\"resources\": [\n  {\n    \"type\": \"[1]/automations\",\n    \"apiVersion\": \"2019-01-01-preview\",\n    \"name\": \"[parameters('name')]\",\n    \"location\": \"[parameters('location')]\",\n    \"properties\": {\n      \"description\": \"[format(variables('description'), '{0}', parameters('subscriptionId'))]\",\n      \"isEnabled\": true,\n      \"actions\": [\n        {\n          \"actionType\": \"LogicApp\",\n          \"logicAppResourceId\": \"[resourceId('ITEM2/workflows', parameters('appName'))]\",\n          \"uri\": \"[listCallbackURL(resourceId(parameters('subscriptionId'), parameters('resourceGroupName'), '[2]/workflows/triggers', parameters('appName'), 'manual'), '2019-05-01').value]\"\n        }\n      ],\n\n1. Resource provider for [1]/automations (A–C)\n2. Resource provider for [2]/workflows/triggers (D–F)",
+      "options": {
+        "A": "Microsoft.Automation",
+        "B": "Microsoft.Logic",
+        "C": "Microsoft.Security",
+        "D": "Microsoft.Automation",
+        "E": "Microsoft.Logic",
+        "F": "Microsoft.Security"
+      },
+      "answer": "C, E",
+      "explanation": "1. Microsoft.Security (C) provides the Microsoft.Security/automations resource type. This resource defines which security alerts trigger the workflow automation.\n2. Microsoft.Logic (E) provides the logic app and its triggers. The listCallbackURL function uses Microsoft.Logic/workflows/triggers to retrieve the URL that the automation calls to invoke the logic app trigger.\n\nThe image also shows the placeholder ITEM2 in logicAppResourceId. It corresponds to the second selection. The full resource type there is Microsoft.Logic/workflows."
+    }
+  },
+  {
+    "id": 130,
+    "de": {
+      "frage": "Sie sind für die Reaktion auf Warnungen von Azure Defender für Key Vault zuständig.\n\nBei der Untersuchung einer Warnung stellen Sie fest, dass von einem Tor-Austrittsknoten aus versucht wurde, unbefugt auf einen Schlüsseltresor zuzugreifen.\n\nWas sollten Sie konfigurieren, um die Bedrohung einzudämmen?",
+      "optionen": {
+        "A": "Firewalls und virtuelle Netzwerke für Key Vault",
+        "B": "Berechtigungen in Azure Active Directory (Azure AD)",
+        "C": "Die rollenbasierte Zugriffssteuerung (RBAC) für den Schlüsseltresor",
+        "D": "Die Zugriffsrichtlinien des Schlüsseltresors"
+      },
+      "antwort": "A",
+      "erklärung": "Beschränken Sie den Zugriff auf die Daten des Schlüsseltresors über die Key Vault-Firewall auf zugelassene IP-Adressbereiche und Subnetze virtueller Netzwerke (A). Dadurch werden Anfragen von Tor-Austrittsknoten außerhalb dieser Bereiche blockiert. Die Berechtigungen und Zugriffsrichtlinien in B, C und D regeln, welche Aktionen eine Identität ausführen darf. Sie filtern den Datenverkehr nicht nach der Quell-IP-Adresse."
+    },
+    "en": {
+      "question": "You are responsible for responding to Azure Defender for Key Vault alerts.\n\nDuring an investigation of an alert, you discover unauthorized attempts to access a key vault from a Tor exit node.\n\nWhat should you configure to mitigate the threat?",
+      "options": {
+        "A": "Key Vault firewalls and virtual networks",
+        "B": "Azure Active Directory (Azure AD) permissions",
+        "C": "role-based access control (RBAC) for the key vault",
+        "D": "the access policy settings of the key vault"
+      },
+      "answer": "A",
+      "explanation": "Use the Key Vault firewall to restrict access to vault data to approved IP address ranges and virtual network subnets (A). This blocks requests from Tor exit nodes outside those ranges. The permissions and access policies in B, C, and D control which actions an identity can perform. They do not filter traffic by source IP address."
+    }
+  },
+  {
+    "id": 131,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, in dem Azure Defender für alle unterstützten Ressourcentypen aktiviert ist.\n\nSie müssen den kontinuierlichen Export von Warnungen mit hohem Schweregrad konfigurieren, damit eine SIEM-Lösung (Security Information and Event Management) eines Drittanbieters diese Warnungen abrufen kann.\n\nIn welchen Dienst sollten Sie die Warnungen exportieren?",
+      "optionen": {
+        "A": "Azure Cosmos DB",
+        "B": "Azure Event Grid",
+        "C": "Azure Event Hubs",
+        "D": "Azure Data Lake"
+      },
+      "antwort": "C",
+      "erklärung": "Wählen Sie in Microsoft Defender for Cloud (früher Azure Defender) beim kontinuierlichen Export Azure Event Hubs (C) als Ziel aus. Filtern Sie die Sicherheitswarnungen nach dem Schweregrad „Hoch“. Die SIEM-Lösung des Drittanbieters kann die Warnungen dann fortlaufend aus dem Event Hub lesen. Azure Event Grid ist für diesen Export kein unterstütztes Ziel."
+    },
+    "en": {
+      "question": "You have an Azure subscription that has Azure Defender enabled for all supported resource types.\n\nYou need to configure the continuous export of high-severity alerts to enable their retrieval from a third-party security information and event management (SIEM) solution.\n\nTo which service should you export the alerts?",
+      "options": {
+        "A": "Azure Cosmos DB",
+        "B": "Azure Event Grid",
+        "C": "Azure Event Hubs",
+        "D": "Azure Data Lake"
+      },
+      "answer": "C",
+      "explanation": "In Microsoft Defender for Cloud (formerly Azure Defender), select Azure Event Hubs (C) as the continuous export destination. Filter security alerts by High severity. The third-party SIEM can then read the stream of alerts from the event hub. Azure Event Grid is not a supported destination for this export."
+    }
+  },
+  {
+    "id": 132,
+    "label": "132-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/132-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement mit Microsoft Defender und ein Azure-Abonnement mit Azure Sentinel.\n\nSie müssen alle Geräte ermitteln, auf denen sich Dateien aus E-Mails eines bekannten bösartigen Absenders befinden. Die Abfrage soll die SHA256-Hashwerte der Dateien abgleichen.\n\nWie sollten Sie die Abfrage vervollständigen? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Argument für isnotempty (A–D)\n2. Spalte für den Join (E–H)\n\nVerwenden Sie diese korrigierte Fassung der Abfrage. Die Originalabbildung ist unvollständig.\n\nEmailAttachmentInfo\n| where SenderFromAddress =~ \"MaliciousSender@example.com\"\n| where isnotempty[1]\n| join (\n    DeviceFileEvents\n    | project FileName, SHA256, DeviceName, DeviceId\n) on [2]\n| project Timestamp, FileName, SHA256, DeviceName, DeviceId,\n    NetworkMessageId, SenderFromAddress, RecipientEmailAddress",
+      "optionen": {
+        "A": "(DeviceId)",
+        "B": "(RecipientEmailAddress)",
+        "C": "(SenderFromAddress)",
+        "D": "(SHA256)",
+        "E": "(DeviceId)",
+        "F": "(RecipientEmailAddress)",
+        "G": "(SenderFromAddress)",
+        "H": "(SHA256)"
+      },
+      "antwort": "D, H",
+      "erklärung": "1. isnotempty(SHA256) (D) schließt E-Mail-Anhänge ohne SHA256-Hashwert aus.\n2. join … on SHA256 (H) verknüpft die Anhänge aus EmailAttachmentInfo mit Dateiereignissen aus DeviceFileEvents, die denselben Hashwert haben. So lässt sich eine Datei auch dann zuordnen, wenn sie auf dem Gerät umbenannt wurde.\n\nIm Original fehlen das Pipe-Zeichen (|) vor dem zweiten where und die Spalten DeviceName und DeviceId im inneren project. Ohne diese Spalten kann das abschließende project die Geräteinformationen nicht ausgeben. Die Abfrage findet nur Geräte mit einem protokollierten Dateiereignis und einem passenden SHA256-Wert."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender and an Azure subscription that uses Azure Sentinel.\n\nYou need to identify all the devices that contain files in emails sent by a known malicious email sender. The query will be based on the match of the SHA256 hash.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Argument for isnotempty (A–D)\n2. Join column (E–H)\n\nUse this corrected version of the query. The original exhibit is incomplete.\n\nEmailAttachmentInfo\n| where SenderFromAddress =~ \"MaliciousSender@example.com\"\n| where isnotempty[1]\n| join (\n    DeviceFileEvents\n    | project FileName, SHA256, DeviceName, DeviceId\n) on [2]\n| project Timestamp, FileName, SHA256, DeviceName, DeviceId,\n    NetworkMessageId, SenderFromAddress, RecipientEmailAddress",
+      "options": {
+        "A": "(DeviceId)",
+        "B": "(RecipientEmailAddress)",
+        "C": "(SenderFromAddress)",
+        "D": "(SHA256)",
+        "E": "(DeviceId)",
+        "F": "(RecipientEmailAddress)",
+        "G": "(SenderFromAddress)",
+        "H": "(SHA256)"
+      },
+      "answer": "D, H",
+      "explanation": "1. isnotempty(SHA256) (D) excludes email attachments with no SHA256 hash.\n2. join … on SHA256 (H) matches attachments in EmailAttachmentInfo to file events in DeviceFileEvents with the same hash. This also identifies files that were renamed on a device.\n\nThe original exhibit omits the pipe (|) before the second where and the DeviceName and DeviceId columns in the inner project. Without these columns, the final project cannot return the device details. The query can only identify devices with a recorded file event and a matching SHA256 value."
+    }
+  },
+  {
+    "id": 133,
+    "de": {
+      "frage": "Ihr Unternehmen stellt die folgenden Dienste bereit:\n\n• Microsoft Defender for Identity\n• Microsoft Defender for Endpoint\n• Microsoft Defender for Office 365\n\nSie müssen einem Sicherheitsanalysten Zugriff auf das Microsoft 365 Security Center gewähren. Der Analyst muss ausstehende Aktionen, die Microsoft Defender for Endpoint generiert hat, genehmigen und ablehnen können. Die Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche zwei Rollen sollten Sie dem Analysten zuweisen? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Compliance Data Administrator in Azure Active Directory (Azure AD)",
+        "B": "Active remediation actions in Microsoft Defender for Endpoint",
+        "C": "Security Administrator in Azure Active Directory (Azure AD)",
+        "D": "Security Reader in Azure Active Directory (Azure AD)"
+      },
+      "antwort": "B, D",
+      "erklärung": "B – Mit „Active remediation actions“ in Microsoft Defender for Endpoint kann der Analyst ausstehende Abhilfemaßnahmen für Geräte im Aktionscenter genehmigen oder ablehnen.\n\nD – „Security Reader“ in Azure AD (heute Microsoft Entra ID) gewährt Lesezugriff auf die Sicherheitsinformationen im Portal. „Security Administrator“ (C) erlaubt ebenfalls die Freigabe von Geräteaktionen, gewährt aber weitergehende administrative Rechte.\n\nDie Frage bezieht sich auf das klassische Rollenmodell. Bei aktivierter einheitlicher rollenbasierter Zugriffssteuerung in Microsoft Defender XDR heißt die entsprechende Berechtigung für Geräteaktionen „Response (manage)“."
+    },
+    "en": {
+      "question": "Your company deploys the following services:\n\n• Microsoft Defender for Identity\n• Microsoft Defender for Endpoint\n• Microsoft Defender for Office 365\n\nYou need to provide a security analyst with the ability to use the Microsoft 365 security center. The analyst must be able to approve and reject pending actions generated by Microsoft Defender for Endpoint. The solution must use the principle of least privilege.\n\nWhich two roles should you assign to the analyst? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "the Compliance Data Administrator in Azure Active Directory (Azure AD)",
+        "B": "the Active remediation actions role in Microsoft Defender for Endpoint",
+        "C": "the Security Administrator role in Azure Active Directory (Azure AD)",
+        "D": "the Security Reader role in Azure Active Directory (Azure AD)"
+      },
+      "answer": "B, D",
+      "explanation": "B – Active remediation actions in Microsoft Defender for Endpoint lets the analyst approve or reject pending device remediation actions in the Action center.\n\nD – Security Reader in Azure AD (now Microsoft Entra ID) gives the analyst read access to security information in the portal. Security Administrator (C) also permits approval of device actions but grants broader administrative privileges.\n\nThe question uses the classic role model. When Microsoft Defender XDR unified RBAC is enabled, the corresponding permission for device remediation is Response (manage)."
+    }
+  },
+  {
+    "id": 134,
+    "de": {
+      "frage": "Sie erhalten eine Sicherheitsmitteilung über einen möglichen Angriff, bei dem eine Bilddatei verwendet wird.\n\nSie müssen in Microsoft Defender for Endpoint einen Kompromittierungsindikator (IoC) erstellen, um den Angriff zu verhindern.\n\nWelchen Indikatortyp sollten Sie verwenden?\n\nAnnahme für diese Aufgabe: Die Bilddatei ist eine gewöhnliche Grafikdatei (z. B. JPEG oder PNG). Die URL oder Domäne, über die sie bereitgestellt wird, ist bekannt.",
+      "optionen": {
+        "A": "Einen URL-/Domänenindikator mit der Aktion „Nur warnen“ (Alert only)",
+        "B": "Einen URL-/Domänenindikator mit der Aktion „Warnen und blockieren“ (Alert and block)",
+        "C": "Einen Dateihashindikator mit der Aktion „Warnen und blockieren“ (Alert and block)",
+        "D": "Einen Zertifikatindikator mit der Aktion „Warnen und blockieren“ (Alert and block)"
+      },
+      "antwort": "B",
+      "erklärung": "B blockiert den Zugriff auf die bekannte Bezugsquelle der Bilddatei. A löst lediglich eine Warnung aus. Unter Windows unterstützt Defender for Endpoint Dateihashindikatoren (C) für ausführbare PE-Dateien wie EXE und DLL. Gewöhnliche JPEG- und PNG-Dateien fallen nicht darunter. Ein Zertifikatindikator (D) setzt ein passendes Signaturzertifikat voraus.\n\nDie ursprüngliche Frage nennt weder das Dateiformat noch den Verbreitungsweg. Ohne bekannte URL oder Domäne lässt sich B nicht umsetzen. Für eine gewöhnliche Bilddatei allein ist dann keine der angebotenen Antworten eindeutig geeignet."
+    },
+    "en": {
+      "question": "You receive a security bulletin about a potential attack that uses an image file.\n\nYou need to create an indicator of compromise (IoC) in Microsoft Defender for Endpoint to prevent the attack.\n\nWhich indicator type should you use?\n\nAssumption for this exercise: The image is a standard graphics file such as a JPEG or PNG. The URL or domain serving the file is known.",
+      "options": {
+        "A": "a URL/domain indicator that has Action set to Alert only",
+        "B": "a URL/domain indicator that has Action set to Alert and block",
+        "C": "a file hash indicator that has Action set to Alert and block",
+        "D": "a certificate indicator that has Action set to Alert and block"
+      },
+      "answer": "B",
+      "explanation": "B blocks access to the known source of the image. A only raises an alert. On Windows, Defender for Endpoint supports file hash indicators (C) for portable executable (PE) files such as EXE and DLL files. Ordinary JPEG and PNG files are outside that scope. A certificate indicator (D) requires a relevant signing certificate.\n\nThe original question specifies neither the file format nor the delivery method. Without a known URL or domain, you cannot configure B. If all you have is an ordinary image file, none of the listed options is clearly applicable."
+    }
+  },
+  {
+    "id": 135,
+    "label": "135-new",
+    "type": "hotspot",
+    "optionGroups": ["ABC", "DEF", "GHI"],
+    "image": "sc-200/135-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie erfahren, dass Benutzer vermehrt schädliche E-Mails erhalten.\n\nSie müssen in Microsoft 365 Defender eine Abfrage für die erweiterte Suche erstellen, um zu untersuchen, ob die Konten der E-Mail-Empfänger kompromittiert wurden. Die Abfrage soll die 20 neuesten Anmeldungen zurückgeben, die die Empfänger innerhalb einer Stunde nach Erhalt der bekanntermaßen schädlichen E-Mail durchgeführt haben.\n\nWie sollten Sie die Abfrage vervollständigen? Wählen Sie für jedes Feld eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Tabelle für die E-Mails (A–C)\n2. Tabelle für die Anmeldungen (D–F)\n3. Operator und Anzahl der Ergebnisse (G–I)\n\nVerwenden Sie diese korrigierte Fassung der Abfrage. Die Originalabbildung ist unvollständig.\n\nlet MaliciousEmails = [1]\n| where ThreatTypes has \"Malware\"\n| project TimeEmail = Timestamp, Subject, SenderFromAddress, AccountName = tostring(split(RecipientEmailAddress, \"@\")[0]);\nMaliciousEmails\n| join (\n    [2]\n    | project LogonTime = Timestamp, AccountName, DeviceName\n) on AccountName\n| where (LogonTime - TimeEmail) between (0min.. 60min)\n| [3] by LogonTime desc",
+      "optionen": {
+        "A": "EmailAttachmentInfo",
+        "B": "EmailEvents",
+        "C": "IdentityLogonEvents",
+        "D": "EmailAttachmentInfo",
+        "E": "EmailEvents",
+        "F": "IdentityLogonEvents",
+        "G": "select 20",
+        "H": "take 20",
+        "I": "top 20"
+      },
+      "antwort": "B, F, I",
+      "erklärung": "1. EmailEvents (B) liefert den Zeitpunkt der E-Mail, die Empfängeradresse und die erkannte Bedrohung.\n2. IdentityLogonEvents (F) liefert die Anmeldungen. Der Join ordnet sie über AccountName den Empfängern zu. Der Zeitfilter berücksichtigt Anmeldungen von 0 bis einschließlich 60 Minuten nach dem E-Mail-Ereignis.\n3. top 20 by LogonTime desc (I) liefert die 20 neuesten Treffer über alle Empfänger hinweg. Ohne vorherige Sortierung kann take 20 beliebige Treffer liefern.\n\nIm Bild fehlt nach „top 20“ die Angabe „by LogonTime desc“. Das aktuelle Microsoft-Learn-Beispiel verwendet „ThreatTypes has \"Malware\"“ anstelle von „MalwareFilterVerdict == \"Malware\"“. Die Abfrage setzt voraus, dass der Teil vor @ dem Kontonamen entspricht. Ein zeitlicher Zusammenhang allein belegt keine Kompromittierung."
+    },
+    "en": {
+      "question": "You are informed of an increase in malicious email being received by users.\n\nYou need to create an advanced hunting query in Microsoft 365 Defender to identify whether the accounts of the email recipients were compromised. The query must return the most recent 20 sign-ins performed by the recipients within an hour of receiving the known malicious email.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Table for email events (A–C)\n2. Table for sign-ins (D–F)\n3. Operator and result count (G–I)\n\nUse this corrected version of the query. The original exhibit is incomplete.\n\nlet MaliciousEmails = [1]\n| where ThreatTypes has \"Malware\"\n| project TimeEmail = Timestamp, Subject, SenderFromAddress, AccountName = tostring(split(RecipientEmailAddress, \"@\")[0]);\nMaliciousEmails\n| join (\n    [2]\n    | project LogonTime = Timestamp, AccountName, DeviceName\n) on AccountName\n| where (LogonTime - TimeEmail) between (0min.. 60min)\n| [3] by LogonTime desc",
+      "options": {
+        "A": "EmailAttachmentInfo",
+        "B": "EmailEvents",
+        "C": "IdentityLogonEvents",
+        "D": "EmailAttachmentInfo",
+        "E": "EmailEvents",
+        "F": "IdentityLogonEvents",
+        "G": "select 20",
+        "H": "take 20",
+        "I": "top 20"
+      },
+      "answer": "B, F, I",
+      "explanation": "1. EmailEvents (B) provides the email timestamp, recipient address, and threat verdict.\n2. IdentityLogonEvents (F) provides sign-in events. The join matches them to recipients by AccountName. The time filter includes sign-ins from 0 through 60 minutes after the email event.\n3. top 20 by LogonTime desc (I) returns the 20 most recent matches across all recipients. Without prior sorting, take 20 can return any 20 matches.\n\nThe exhibit omits “by LogonTime desc” after “top 20”. The current Microsoft Learn example uses ThreatTypes has \"Malware\" in place of MalwareFilterVerdict == \"Malware\". The query assumes the part before @ matches the account name. Timing alone does not establish that an account was compromised."
+    }
+  },
+  {
+    "id": 136,
+    "de": {
+      "frage": "Sie implementieren Richtlinien für sichere Anlagen (Safe Attachments) in Microsoft Defender for Office 365.\n\nBenutzer berichten, dass E-Mails mit Anhängen später als erwartet eintreffen.\n\nSie müssen die Zustellung von E-Mails mit Anhängen beschleunigen, ohne die Sicherheit zu beeinträchtigen. Die Anhänge müssen auf Schadsoftware überprüft und alle Nachrichten mit Schadsoftware blockiert werden.\n\nWas sollten Sie in den Richtlinien für sichere Anlagen konfigurieren?",
+      "optionen": {
+        "A": "Dynamische Zustellung (Dynamic Delivery)",
+        "B": "Ersetzen (Replace)",
+        "C": "Blockieren und Umleitung aktivieren (Block and Enable redirect)",
+        "D": "Überwachen und Umleitung aktivieren (Monitor and Enable redirect)"
+      },
+      "antwort": "A",
+      "erklärung": "Bei der dynamischen Zustellung (A) erhalten die Empfänger den Nachrichtentext sofort. Während der Prüfung auf Schadsoftware sehen sie anstelle der Anhänge Platzhalter. Sind die Anhänge sicher, ersetzt Defender die Platzhalter durch die Dateien. Bei einem schädlichen Anhang stellt Defender die gesamte Nachricht unter Quarantäne.\n\nDie dynamische Zustellung setzt Exchange Online-Postfächer voraus."
+    },
+    "en": {
+      "question": "You implement Safe Attachments policies in Microsoft Defender for Office 365.\n\nUsers report that email messages containing attachments take longer than expected to be received.\n\nYou need to reduce the amount of time it takes to deliver messages that contain attachments without compromising security. The attachments must be scanned for malware, and any messages that contain malware must be blocked.\n\nWhat should you configure in the Safe Attachments policies?",
+      "options": {
+        "A": "Dynamic Delivery",
+        "B": "Replace",
+        "C": "Block and Enable redirect",
+        "D": "Monitor and Enable redirect"
+      },
+      "answer": "A",
+      "explanation": "Dynamic Delivery (A) delivers the message body immediately with placeholders for the attachments while Defender scans them for malware. If the attachments are safe, Defender replaces the placeholders with the files. If it detects a malicious attachment, Defender quarantines the entire message.\n\nDynamic Delivery requires Exchange Online mailboxes. It reduces the wait for the message body while preserving attachment scanning."
+    }
+  },
+  {
+    "id": 137,
+    "de": {
+      "frage": "Sie verwenden eine benutzerdefinierte Analyseregel, um Bedrohungen in Azure Sentinel zu erkennen.\n\nSie stellen fest, dass die Analyseregel nicht mehr ausgeführt wird. Die Regel wurde deaktiviert und ihrem Namen wurde das Präfix „AUTO DISABLED“ vorangestellt.\n\nWas ist eine mögliche Ursache für dieses Problem?",
+      "optionen": {
+        "A": "Zwischen den Datenquellen und Log Analytics bestehen Verbindungsprobleme.",
+        "B": "Innerhalb von zwei Minuten wurden mehr als 10.000 Warnungen generiert.",
+        "C": "Die Ausführung der Regelabfrage dauert zu lange und führt zu einer Zeitüberschreitung.",
+        "D": "Die Berechtigungen für eine der Datenquellen der Regelabfrage wurden geändert."
+      },
+      "antwort": "D",
+      "erklärung": "Verliert die Regel durch eine Berechtigungsänderung (D) den Zugriff auf eine benötigte Datenquelle, stuft Microsoft Sentinel dies als dauerhaften Fehler ein. Tritt derselbe Fehler mehrmals hintereinander auf, deaktiviert Sentinel die Regel, stellt ihrem Namen „AUTO DISABLED“ voran und vermerkt den Grund in der Regelbeschreibung.\n\nVerbindungsprobleme (A) und gewöhnliche Zeitüberschreitungen (C) gelten als vorübergehende Fehler. Der in B genannte Schwellenwert ist kein dokumentierter Auslöser für die automatische Deaktivierung."
+    },
+    "en": {
+      "question": "You have a custom analytics rule to detect threats in Azure Sentinel.\n\nYou discover that the analytics rule stopped running. The rule was disabled, and the rule name has a prefix of AUTO DISABLED.\n\nWhat is a possible cause of the issue?",
+      "options": {
+        "A": "There are connectivity issues between the data sources and Log Analytics.",
+        "B": "The number of alerts exceeded 10,000 within two minutes.",
+        "C": "The rule query takes too long to run and times out.",
+        "D": "Permissions to one of the data sources of the rule query were modified."
+      },
+      "answer": "D",
+      "explanation": "If a permission change (D) prevents the rule from accessing a required data source, Microsoft Sentinel classifies the failure as permanent. After consecutive failures of the same type, Sentinel disables the rule, prefixes its name with AUTO DISABLED, and records the reason in the rule description.\n\nConnectivity issues (A) and ordinary query timeouts (C) are transient failures. The alert threshold in B is not a documented trigger for automatic rule disabling."
+    }
+  },
+  {
+    "id": 138,
+    "de": {
+      "frage": "Sie haben einen Azure Sentinel-Arbeitsbereich.\n\nSie müssen ein Playbook im Azure-Portal manuell testen. In welchem Bereich von Azure Sentinel können Sie den Test starten?",
+      "optionen": {
+        "A": "Playbooks",
+        "B": "Analyse (Analytics)",
+        "C": "Threat Intelligence",
+        "D": "Vorfälle (Incidents)"
+      },
+      "antwort": "D",
+      "erklärung": "Wählen Sie unter „Vorfälle“ (D) einen geeigneten Testvorfall aus. Öffnen Sie in den Vorfalldetails „Aktionen“ → „Playbook ausführen“ und wählen Sie beim gewünschten Playbook „Ausführen“. Das Playbook erhält die Daten des ausgewählten Vorfalls.\n\nDie Frage nennt den Triggertyp nicht. Dieser direkte Weg gilt für Playbooks mit Vorfalltrigger. Bei einem Warnungstrigger wählen Sie in den Vorfalldetails zuerst die betreffende Warnung aus. Ein manueller Start führt die konfigurierten Aktionen tatsächlich aus."
+    },
+    "en": {
+      "question": "You have an Azure Sentinel workspace.\n\nYou need to test a playbook manually in the Azure portal. From where can you run the test in Azure Sentinel?",
+      "options": {
+        "A": "Playbooks",
+        "B": "Analytics",
+        "C": "Threat intelligence",
+        "D": "Incidents"
+      },
+      "answer": "D",
+      "explanation": "On the Incidents page (D), select a suitable test incident. In the incident details pane, select Actions → Run playbook, then select Run next to the desired playbook. The playbook receives the selected incident's data.\n\nThe question does not specify the trigger type. This direct path applies to playbooks with an incident trigger. For an alert trigger, first select the relevant alert in the incident details. A manual run executes the configured actions."
+    }
+  },
+  {
+    "id": 139,
+    "de": {
+      "frage": "Ihr Unternehmen speichert die Daten jedes Projekts in einem eigenen Azure-Abonnement. Alle Abonnements verwenden denselben Azure Active Directory-Mandanten (Azure AD).\n\nJedes Projekt umfasst mehrere virtuelle Azure-Computer mit Windows Server. Die Windows-Ereignisse der virtuellen Computer werden in einem Log Analytics-Arbeitsbereich im jeweiligen Abonnement gespeichert.\n\nSie stellen Azure Sentinel in einem neuen Azure-Abonnement bereit.\n\nSie müssen mit Hunting-Abfragen in Azure Sentinel alle Log Analytics-Arbeitsbereiche aller Abonnements durchsuchen.\n\nZusatzannahme für diese Übung: Sie möchten dieselbe Abfrage anschließend auch in einer geplanten Sentinel-Analyseregel verwenden. Diese Anforderung fehlt in der Originalfrage.\n\nWelche zwei Aktionen sollten Sie ausführen? Jede richtige Antwort ist Teil der Lösung.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Fügen Sie dem Azure Sentinel-Arbeitsbereich den Connector „Security Events“ hinzu.",
+        "B": "Erstellen Sie eine Abfrage mit dem Ausdruck workspace() und dem Operator union.",
+        "C": "Verwenden Sie die Anweisung alias.",
+        "D": "Erstellen Sie eine Abfrage mit dem Ausdruck resource() und dem Operator alias.",
+        "E": "Fügen Sie jedem Arbeitsbereich die Azure Sentinel-Lösung hinzu."
+      },
+      "antwort": "B, E",
+      "erklärung": "B – Mit workspace() verweisen Sie auf die Ereignistabelle im jeweiligen Projektarbeitsbereich. union führt die Zeilen dieser Tabellen zusammen. Sie benötigen Leserechte für die abgefragten Daten. Die Ereignisse sind bereits erfasst, daher ist kein zusätzlicher Connector im zentralen Arbeitsbereich erforderlich.\n\nE – Für eine geplante arbeitsbereichsübergreifende Analyseregel muss Microsoft Sentinel in jedem referenzierten Arbeitsbereich aktiviert sein.\n\nDie Originalfrage verlangt zwei Antworten, nennt aber nur Hunting. Dafür ist unter den angebotenen Optionen allein B eindeutig erforderlich. E gilt unter der ausdrücklich ergänzten Annahme zur geplanten Analyseregel."
+    },
+    "en": {
+      "question": "Your company stores the data for every project in a different Azure subscription. All the subscriptions use the same Azure Active Directory (Azure AD) tenant.\n\nEvery project consists of multiple Azure virtual machines that run Windows Server. The Windows events of the virtual machines are stored in a Log Analytics workspace in each machine's respective subscription.\n\nYou deploy Azure Sentinel to a new Azure subscription.\n\nYou need to perform hunting queries in Azure Sentinel to search across all the Log Analytics workspaces of all the subscriptions.\n\nAdditional assumption for this exercise: You also plan to use the same query in a scheduled Sentinel analytics rule. The original question omits this requirement.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Add the Security Events connector to the Azure Sentinel workspace.",
+        "B": "Create a query that uses the workspace expression and the union operator.",
+        "C": "Use the alias statement.",
+        "D": "Create a query that uses the resource expression and the alias operator.",
+        "E": "Add the Azure Sentinel solution to each workspace."
+      },
+      "answer": "B, E",
+      "explanation": "B – Use workspace() to reference the event table in each project workspace and union to combine the rows. You need read access to the data you query. The workspaces already collect the events, so the central workspace needs no additional connector for this query.\n\nE – A scheduled cross-workspace analytics rule requires Microsoft Sentinel to be enabled on every workspace referenced by the query.\n\nThe original question asks for two answers but only mentions hunting. For hunting alone, B is the only clearly required choice. E applies under the additional assumption about a scheduled analytics rule."
+    }
+  },
+  {
+    "id": 140,
+    "label": "140-new",
+    "image": "sc-200/140-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie stellen Azure Sentinel für ein neues Azure-Abonnement bereit und konfigurieren den Connector „Security Events“.\n\nBeim Erstellen einer Regel aus einer Vorlage des Connectors legen Sie fest, dass für jedes Ereignis eine eigene Warnung generiert werden soll. Sie erstellen die folgende Regelabfrage.\n\nlet timeframe = 1d;\nSecurityEvent\n| where TimeGenerated >= ago(timeframe)\n| where EventID == 1102 and EventSourceName == \"Microsoft-Windows-Eventlog\"\n| summarize StartTimeUtc = min(TimeGenerated), EndTimeUtc = max(TimeGenerated),\nEventCount = count() by\nComputer, Account, EventID, Activity\n| extend timestamp = StartTimeUtc, AccountCustomEntity = Account,\nHostCustomEntity = Computer\n\nNach welchen zwei Kriterien können Sie Warnungen zu Vorfällen gruppieren? Jede richtige Antwort stellt für sich eine vollständige Lösung dar.\n\nHinweis: Jede richtige Auswahl zählt einen Punkt.",
+      "optionen": {
+        "A": "Benutzer",
+        "B": "Ressourcengruppe",
+        "C": "IP-Adresse",
+        "D": "Computer"
+      },
+      "antwort": "A, D",
+      "erklärung": "A – Benutzer. Die Abfrage übernimmt das Benutzerkonto aus Account in AccountCustomEntity. Ordnen Sie dieses Feld der Entität „Konto“ (Account) zu, um Warnungen desselben Benutzers zu gruppieren.\n\nD – Computer. Die Abfrage übernimmt den Computernamen aus Computer in HostCustomEntity. Ordnen Sie dieses Feld der Entität „Host“ zu, um Warnungen desselben Computers zu gruppieren.\n\nIn den Vorfalleinstellungen können Sie jede dieser Entitäten einzeln als Gruppierungskriterium auswählen. Das Abfrageergebnis enthält weder eine Ressourcengruppe noch eine IP-Adresse. Die Einstellung „Eine Warnung pro Ereignis“ bezieht sich auf jede von summarize zurückgegebene Ergebniszeile."
+    },
+    "en": {
+      "question": "You provision Azure Sentinel for a new Azure subscription. You are configuring the Security Events connector.\n\nWhile creating a new rule from a template in the connector, you decide to generate a new alert for every event. You create the following rule query.\n\nlet timeframe = 1d;\nSecurityEvent\n| where TimeGenerated >= ago(timeframe)\n| where EventID == 1102 and EventSourceName == \"Microsoft-Windows-Eventlog\"\n| summarize StartTimeUtc = min(TimeGenerated), EndTimeUtc = max(TimeGenerated),\nEventCount = count() by\nComputer, Account, EventID, Activity\n| extend timestamp = StartTimeUtc, AccountCustomEntity = Account,\nHostCustomEntity = Computer\n\nBy which two components can you group alerts into incidents? Each correct answer presents a complete solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "user",
+        "B": "resource group",
+        "C": "IP address",
+        "D": "computer"
+      },
+      "answer": "A, D",
+      "explanation": "A – User. The query copies Account into AccountCustomEntity. Map this field to the Account entity to group alerts for the same user.\n\nD – Computer. The query copies Computer into HostCustomEntity. Map this field to the Host entity to group alerts for the same computer.\n\nIn the incident settings, you can select either mapped entity independently as the grouping criterion. The query results contain neither a resource group nor an IP address. The setting to trigger an alert for each event applies to each result row returned by summarize."
+    }
+  },
+  {
+    "id": 141,
+    "de": {
+      "frage": "Sie haben ein Playbook in Azure Sentinel.\n\nWenn Sie das Playbook auslösen, sendet es eine E-Mail an eine Verteilergruppe.\n\nSie müssen das Playbook so ändern, dass es die E-Mail an den Besitzer der Ressource statt an die Verteilergruppe sendet.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Fügen Sie einen Parameter hinzu und ändern Sie den Trigger.",
+        "B": "Fügen Sie einen benutzerdefinierten Datenconnector hinzu und ändern Sie den Trigger.",
+        "C": "Fügen Sie eine Bedingung hinzu und ändern Sie die Aktion.",
+        "D": "Fügen Sie einen Parameter hinzu und ändern Sie die Aktion."
+      },
+      "antwort": "D",
+      "erklärung": "Hinterlegen Sie die E-Mail-Adresse des Ressourcenbesitzers in einem Parameter. Ersetzen Sie in der Aktion „E-Mail senden“ die Verteileradresse im Feld „An“ durch diesen Parameter (D). Der Trigger bestimmt, wann das Playbook startet, und bleibt unverändert. Eine Bedingung wäre nur nötig, wenn das Playbook zwischen verschiedenen Abläufen wählen müsste.\n\nDie Aufgabe lässt offen, woher die Adresse stammt. D setzt voraus, dass sie bekannt ist. Ein Parameter allein ermittelt den Besitzer nicht automatisch. Ist je nach Ressource eine andere Person zuständig, muss das Playbook die passende Adresse aus den Ereignisdaten oder einer Abfrage beziehen."
+    },
+    "en": {
+      "question": "You have a playbook in Azure Sentinel.\n\nWhen you trigger the playbook, it sends an email to a distribution group.\n\nYou need to modify the playbook to send the email to the owner of the resource instead of the distribution group.\n\nWhat should you do?",
+      "options": {
+        "A": "Add a parameter and modify the trigger.",
+        "B": "Add a custom data connector and modify the trigger.",
+        "C": "Add a condition and modify the action.",
+        "D": "Add a parameter and modify the action."
+      },
+      "answer": "D",
+      "explanation": "Store the resource owner's email address in a parameter. In the Send an email action, replace the distribution group address in the To field with that parameter (D). The trigger controls when the playbook starts and can stay unchanged. A condition would only be needed to choose between different workflow branches.\n\nThe question does not specify how to obtain the address. D assumes it is known. A parameter alone cannot identify the owner automatically. If the owner varies by resource, the playbook must obtain the appropriate address from the event data or a lookup."
+    }
+  },
+  {
+    "id": 142,
+    "de": {
+      "frage": "Ihr Unternehmen verwaltet mit Azure Sentinel Warnungen von mehr als 10.000 IoT-Geräten.\n\nEin Sicherheitsmanager berichtet, dass es aufgrund der hohen Anzahl von Vorfällen immer schwieriger wird, Sicherheitsbedrohungen nachzuverfolgen.\n\nSie müssen eine Lösung empfehlen, die die Untersuchung von Bedrohungen durch eine benutzerdefinierte Visualisierung vereinfacht und mithilfe von maschinellem Lernen Hinweise auf Bedrohungen erkennt.\n\nWas sollten Sie empfehlen?",
+      "optionen": {
+        "A": "Integrierte Abfragen",
+        "B": "Livestream",
+        "C": "Notebooks",
+        "D": "Lesezeichen"
+      },
+      "antwort": "C",
+      "erklärung": "In einem Jupyter-Notebook (C) können Sie Sentinel-Daten mit Python auswerten, eigene Visualisierungen erstellen und Modelle für maschinelles Lernen anwenden. So können Sie beispielsweise für jede Gerätegruppe den zeitlichen Verlauf der Warnungen darstellen und ungewöhnliche Häufungen zur weiteren Untersuchung hervorheben."
+    },
+    "en": {
+      "question": "Your company uses Azure Sentinel to manage alerts from more than 10,000 IoT devices.\n\nA security manager at the company reports that tracking security threats is increasingly difficult due to the large number of incidents.\n\nYou need to recommend a solution to provide a custom visualization to simplify the investigation of threats and to infer threats by using machine learning.\n\nWhat should you include in the recommendation?",
+      "options": {
+        "A": "built-in queries",
+        "B": "livestream",
+        "C": "notebooks",
+        "D": "bookmarks"
+      },
+      "answer": "C",
+      "explanation": "A Jupyter notebook (C) lets you use Python to analyze Sentinel data, create custom visualizations, and apply machine learning models. For example, you can plot alert volumes over time for each device group and use a model to highlight unusual spikes for investigation."
+    }
+  },
+  {
+    "id": 143,
+    "de": {
+      "frage": "Sie haben eine vorhandene Azure-Logik-App, die Benutzerkonten in Azure Active Directory (Azure AD) sperrt. Die Logik-App wird manuell ausgelöst.\n\nSie stellen Azure Sentinel bereit.\n\nSie möchten die vorhandene Logik-App als Playbook in Azure Sentinel verwenden. Was sollten Sie zuerst tun?",
+      "optionen": {
+        "A": "Fügen Sie eine neue geplante Abfrageregel hinzu.",
+        "B": "Fügen Sie Azure Sentinel einen Datenconnector hinzu.",
+        "C": "Konfigurieren Sie in Azure Sentinel einen benutzerdefinierten Threat Intelligence-Connector.",
+        "D": "Ändern Sie den Trigger der Logik-App."
+      },
+      "antwort": "D",
+      "erklärung": "Ersetzen Sie den manuellen Trigger der Logik-App durch einen passenden Microsoft Sentinel-Trigger (D). Damit kann Sentinel das Playbook beispielsweise für einen Vorfall oder eine Warnung starten und die zugehörigen Daten übergeben. Die vorhandene Aktion zum Sperren des Kontos lässt sich weiterverwenden. Eine Abfrageregel oder ein Datenconnector ändert den Trigger der Logik-App nicht."
+    },
+    "en": {
+      "question": "You have an existing Azure logic app that is used to block Azure Active Directory (Azure AD) users. The logic app is triggered manually.\n\nYou deploy Azure Sentinel.\n\nYou need to use the existing logic app as a playbook in Azure Sentinel. What should you do first?",
+      "options": {
+        "A": "Add a new scheduled query rule.",
+        "B": "Add a data connector to Azure Sentinel.",
+        "C": "Configure a custom Threat Intelligence connector in Azure Sentinel.",
+        "D": "Modify the trigger in the logic app."
+      },
+      "answer": "D",
+      "explanation": "Replace the logic app's manual trigger with an appropriate Microsoft Sentinel trigger (D). This allows Sentinel to start the playbook for an incident or alert, for example, and pass the associated data to the workflow. You can reuse the existing action that blocks the account. Adding a query rule or data connector does not change the logic app's trigger."
+    }
+  },
+  {
+    "id": 144,
+    "label": "144-new",
+    "type": "order-list",
+    "image": "sc-200/144-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben eine Azure Sentinel-Bereitstellung.\n\nSie müssen nach allen verdächtigen Aktivitäten suchen, die auf einen Zugriff auf Anmeldeinformationen (Credential Access) hindeuten.\n\nWelche drei Aktionen sollten Sie in welcher Reihenfolge ausführen? Wählen Sie die passenden Aktionen aus und bringen Sie sie in die richtige Reihenfolge.",
+      "optionen": {
+        "A": "Wählen Sie in Azure Sentinel „Hunting“ aus.",
+        "B": "Wählen Sie „Alle Abfragen ausführen“ (Run All Queries) aus.",
+        "C": "Wählen Sie „Neue Abfrage“ (New Query) aus.",
+        "D": "Filtern Sie nach Taktiken.",
+        "E": "Wählen Sie in Azure Sentinel „Notebooks“ aus."
+      },
+      "antwort": "A, B, D",
+      "erklärung": "1. Öffnen Sie in Azure Sentinel „Hunting“ (A) und wechseln Sie zur Registerkarte „Abfragen“.\n2. Wählen Sie „Alle Abfragen ausführen“ (B) und warten Sie auf die Ergebnisse.\n3. Filtern Sie die Abfrageliste nach der MITRE ATT&CK-Taktik „Credential Access“ (D). Prüfen Sie die Treffer der zugehörigen Abfragen.\n\nDie Reihenfolge der letzten beiden Schritte ist technisch nicht eindeutig. Microsoft Learn zeigt einen Ablauf, bei dem zuerst alle Abfragen ausgeführt und anschließend die Ergebnisse gefiltert werden. Der Taktikfilter bezieht sich auf die Zuordnung der Abfragen und kann auch vor dem Start gesetzt werden. Das Quiz wertet A → B → D als Musterlösung."
+    },
+    "en": {
+      "question": "You have an Azure Sentinel deployment.\n\nYou need to query for all suspicious credential access activities.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.",
+      "options": {
+        "A": "From Azure Sentinel, select Hunting.",
+        "B": "Select Run All Queries.",
+        "C": "Select New Query.",
+        "D": "Filter by tactics.",
+        "E": "From Azure Sentinel, select Notebooks."
+      },
+      "answer": "A, B, D",
+      "explanation": "1. Open Hunting in Azure Sentinel (A) and go to the Queries tab.\n2. Select Run All Queries (B) and wait for the results.\n3. Filter the query list by the MITRE ATT&CK tactic Credential Access (D). Review the matches for the associated queries.\n\nThe order of the last two steps is ambiguous. Microsoft Learn shows a workflow that runs all queries before filtering the results. The tactic filter uses the queries' existing tactic mappings, so you can also set it before running the queries. The quiz uses A → B → D as the reference sequence."
+    }
+  },
+  {
+    "id": 145,
+    "label": "145-new",
+    "type": "hotspot",
+    "optionGroups": ["ABCD", "EFGH"],
+    "image": "sc-200/145-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie öffnen in Azure Sentinel den in der Abbildung gezeigten Untersuchungsbereich für einen Vorfall mit hohem Schweregrad.\n\nVervollständigen Sie anhand der Abbildung jede Aussage mit der passenden Option aus dem Dropdownmenü. Jede richtige Auswahl zählt einen Punkt.\n\n1. Wenn Sie den Mauszeiger über den virtuellen Computer vm1 bewegen, können Sie [Antwort auswählen] anzeigen. (A–D)\n2. Über [Antwort auswählen] können Sie zu den mit dem Vorfall verknüpften Lesezeichen navigieren. (E–H)",
+      "optionen": {
+        "A": "die Regeln der Netzwerksicherheitsgruppe (NSG) für eingehenden Datenverkehr",
+        "B": "die letzten fünf Ereignisse im Windows-Sicherheitsprotokoll",
+        "C": "die offenen Ports auf dem Host",
+        "D": "die laufenden Prozesse",
+        "E": "Entitäten (Entities)",
+        "F": "Informationen (Info)",
+        "G": "Erkenntnisse (Insights)",
+        "H": "Zeitleiste (Timeline)"
+      },
+      "antwort": "D, H",
+      "erklärung": "1. Laufende Prozesse (D). Wenn Sie den Mauszeiger im klassischen Untersuchungsdiagramm über vm1 bewegen, zeigt Sentinel Abfragen für die Hostentität an. Damit können Sie beispielsweise übergeordnete Prozesse untersuchen, die auf dem Host ausgeführt wurden. Die Formulierung ist verkürzt. Erst die ausgewählte Abfrage liefert Prozessdaten aus den erfassten Ereignissen. Das Diagramm zeigt beim Überfahren keine Live-Liste aller Prozesse.\n\n2. Zeitleiste (H). Die Zeitleiste zeigt die Warnungen und verknüpften Lesezeichen des Vorfalls in zeitlicher Reihenfolge. Dort können Sie das gewünschte Lesezeichen auswählen."
+    },
+    "en": {
+      "question": "From Azure Sentinel, you open the Investigation pane for a high-severity incident as shown in the following exhibit.\n\nUse the drop-down menus to select the answer choice that completes each statement based on the information presented in the graphic.\n\nNOTE: Each correct selection is worth one point.\n\n1. If you hover over the virtual machine named vm1, you can view [answer choice]. (A–D)\n2. If you select [answer choice], you can navigate to the bookmarks related to the incident. (E–H)",
+      "options": {
+        "A": "the inbound network security group (NSG) rules",
+        "B": "the last five Windows security log events",
+        "C": "the open ports on the host",
+        "D": "the running processes",
+        "E": "Entities",
+        "F": "Info",
+        "G": "Insights",
+        "H": "Timeline"
+      },
+      "answer": "D, H",
+      "explanation": "1. The running processes (D). Hovering over vm1 in the classic investigation graph reveals exploration queries for the host entity. For example, you can investigate parent processes that ran on the host. The wording is imprecise. You must select a query to retrieve process information from recorded events. Hovering alone does not display a live list of all processes.\n\n2. Timeline (H). The incident timeline displays the alerts and linked bookmarks in chronological order. You can select the relevant bookmark there."
+    }
+  },
+  {
+    "id": 146,
+    "label": "146-new",
+    "type": "order-list",
+    "image": "sc-200/146-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie planen, eine externe Lösung anzubinden, die Nachrichten im Common Event Format (CEF) an Azure Sentinel sendet.\n\nSie müssen den Logforwarder bereitstellen.\n\nWelche drei Aktionen sollten Sie in welcher Reihenfolge ausführen? Wählen Sie die passenden Aktionen aus und bringen Sie sie in die richtige Reihenfolge.\n\nHinweis: Die Antwortoptionen beziehen sich auf das frühere Verfahren mit dem Log Analytics-Agent.",
+      "optionen": {
+        "A": "Stellen Sie im Netzwerk ein OMS-Gateway bereit.",
+        "B": "Konfigurieren Sie den Syslog-Daemon so, dass er die Ereignisse direkt an Azure Sentinel weiterleitet.",
+        "C": "Konfigurieren Sie den Syslog-Daemon. Starten Sie den Syslog-Daemon und den Log Analytics-Agent neu.",
+        "D": "Laden Sie den Log Analytics-Agent herunter und installieren Sie ihn.",
+        "E": "Konfigurieren Sie den Log Analytics-Agent so, dass er auf Port 25226 lauscht und die CEF-Nachrichten an Azure Sentinel weiterleitet."
+      },
+      "antwort": "D, E, C",
+      "erklärung": "1. Installieren Sie den Log Analytics-Agent auf dem Linux-Logforwarder (D).\n2. Konfigurieren Sie den Agent so, dass er CEF-Nachrichten lokal auf TCP-Port 25226 empfängt und an Sentinel weiterleitet (E).\n3. Konfigurieren Sie den Syslog-Daemon so, dass er CEF-Nachrichten an den lokalen Agent sendet. Starten Sie anschließend beide Dienste neu (C).\n\nPort 25226 dient hier der internen Übergabe auf dem Logforwarder. Microsoft hat den Log Analytics-Agent am 31. August 2024 außer Betrieb genommen. Für neue Bereitstellungen verwenden Sie den Connector „Common Event Format (CEF) via AMA“ mit dem Azure Monitor-Agent und einer Datensammlungsregel (DCR)."
+    },
+    "en": {
+      "question": "You plan to connect an external solution that will send Common Event Format (CEF) messages to Azure Sentinel.\n\nYou need to deploy the log forwarder.\n\nWhich three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order.\n\nNote: The options refer to the legacy deployment procedure using the Log Analytics agent.",
+      "options": {
+        "A": "Deploy an OMS Gateway on the network.",
+        "B": "Set the syslog daemon to forward the events directly to Azure Sentinel.",
+        "C": "Configure the syslog daemon. Restart the syslog daemon and the Log Analytics agent.",
+        "D": "Download and install the Log Analytics agent.",
+        "E": "Set the Log Analytics agent to listen on port 25226 and forward the CEF messages to Azure Sentinel."
+      },
+      "answer": "D, E, C",
+      "explanation": "1. Install the Log Analytics agent on the Linux log forwarder (D).\n2. Configure the agent to receive CEF messages locally on TCP port 25226 and forward them to Sentinel (E).\n3. Configure the syslog daemon to send CEF messages to the local agent. Then restart both services (C).\n\nPort 25226 is used for communication between the two services on the forwarder. Microsoft retired the Log Analytics agent on August 31, 2024. For new deployments, use the Common Event Format (CEF) via AMA connector with the Azure Monitor Agent and a data collection rule (DCR)."
+    }
   }
 ]

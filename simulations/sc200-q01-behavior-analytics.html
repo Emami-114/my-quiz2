@@ -1,0 +1,3808 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SC-200 Simulation · Frage 1: BehaviorAnalytics &amp; Log Analytics Workspace (Microsoft Sentinel)</title>
+  <style>
+    :root {
+      --azure-blue: #0078d4;
+      --azure-blue-dark: #106ebe;
+      --azure-blue-darker: #005a9e;
+      --azure-blue-soft: #eff6fc;
+      --azure-blue-border: #c7e0f4;
+      --sentinel-teal: #008272;
+      --portal-bg: #f3f2f1;
+      --surface: #ffffff;
+      --surface-alt: #faf9f8;
+      --surface-subtle: #edebe9;
+      --border: #e1dfdd;
+      --border-strong: #c8c6c4;
+      --text: #201f1e;
+      --text-secondary: #323130;
+      --text-muted: #605e5c;
+      --success-bg: #dff6dd;
+      --success-border: #9fd89f;
+      --success-text: #107c10;
+      --error-bg: #fde7e9;
+      --error-border: #f1707b;
+      --error-text: #a4262c;
+      --warn-bg: #fff4ce;
+      --warn-border: #f2c811;
+      --warn-text: #7a4b00;
+      --code-bg: #1e1e1e;
+      --code-text: #d4d4d4;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'Cascadia Code', 'Consolas', 'SFMono-Regular', Menlo, Monaco, 'Courier New', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--portal-bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--azure-blue);
+      outline-offset: 2px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: #f3f2f1;
+      border: 1px solid #e1dfdd;
+      border-radius: 3px;
+      padding: 1px 5px;
+      color: #1b1a19;
+    }
+
+    /* Azure Top Bar */
+    .azure-topbar {
+      background: var(--azure-blue);
+      color: #ffffff;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .azure-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+      letter-spacing: 0.1px;
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      flex-shrink: 0;
+    }
+
+    .topbar-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-breadcrumb strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .demo-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .topbar-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .topbar-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Pipeline Stepper */
+    .pipeline-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      position: sticky;
+      top: 46px;
+      z-index: 90;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .pipeline-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      position: relative;
+      flex: 1 0 auto;
+      justify-content: flex-start;
+    }
+
+    .step-pill:hover {
+      border-color: var(--azure-blue);
+      background: var(--azure-blue-soft);
+    }
+
+    .step-pill.active {
+      border-color: var(--azure-blue);
+      background: var(--azure-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 120, 212, 0.24);
+    }
+
+    .step-pill.completed:not(.active) {
+      border-color: var(--success-border);
+      background: #f4fbf3;
+      color: var(--text);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .step-pill.active .step-num {
+      background: #ffffff;
+      color: var(--azure-blue);
+    }
+
+    .step-pill.completed:not(.active) .step-num {
+      background: var(--success-text);
+      color: #ffffff;
+    }
+
+    .step-label-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+
+    .step-title {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .step-sub {
+      font-size: 10.5px;
+      opacity: 0.85;
+    }
+
+    .step-exam-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      background: #fff4ce;
+      color: #7a4b00;
+      border: 1px solid #f2c811;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-left: auto;
+    }
+
+    .step-pill.active .step-exam-tag {
+      background: #ffffff;
+      color: var(--azure-blue-darker);
+      border-color: #ffffff;
+    }
+
+    .step-arrow {
+      color: var(--border-strong);
+      font-size: 14px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    /* Main Workspace Shell */
+    .workspace-shell {
+      max-width: 1420px;
+      margin: 14px auto 32px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    /* Left Sentinel Sidebar */
+    .sentinel-rail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: sticky;
+      top: 112px;
+    }
+
+    .rail-header {
+      background: linear-gradient(135deg, #f7fbff 0%, #edf5fc 100%);
+      border-bottom: 1px solid var(--azure-blue-border);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .rail-header-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .rail-header-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .rail-section {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rail-section:last-child {
+      border-bottom: none;
+    }
+
+    .rail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .case-snippet {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      margin: 0 0 6px;
+    }
+
+    .mini-kql {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 7px 8px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      line-height: 1.42;
+      margin: 0;
+    }
+
+    .mini-kql .kw { color: #569cd6; }
+    .mini-kql .str { color: #ce9178; }
+    .mini-kql .blank { color: #ffd700; font-weight: 700; }
+
+    .naming-note {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--text-secondary);
+    }
+
+    .naming-note ul {
+      margin: 3px 0 0;
+      padding-left: 15px;
+    }
+
+    .naming-note li {
+      margin-bottom: 2px;
+    }
+
+    .progress-bar-track {
+      height: 7px;
+      background: var(--surface-subtle);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 5px 0 4px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--azure-blue);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .rail-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rail-link-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--azure-blue-darker);
+      padding: 5px 8px;
+      border-radius: var(--radius);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rail-link-btn:hover {
+      background: var(--azure-blue-soft);
+      border-color: var(--azure-blue);
+    }
+
+    /* Main Blade Area */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .blade {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .blade-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #faf9f8 100%);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .blade-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .blade-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-lg);
+      background: var(--azure-blue-soft);
+      border: 1px solid var(--azure-blue-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .blade-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--azure-blue);
+      margin-bottom: 2px;
+    }
+
+    .blade-header h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .blade-subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+
+    .blade-body {
+      padding: 18px 20px 22px;
+    }
+
+    .blade-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #8a8886;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--azure-blue);
+      border-color: var(--azure-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--azure-blue-dark);
+      border-color: var(--azure-blue-dark);
+    }
+
+    .btn-success {
+      background: var(--success-text);
+      border-color: var(--success-text);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #0b630b;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* Feedback Banners */
+    .feedback-box {
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin: 12px 0;
+      border-left: 4px solid var(--azure-blue);
+      background: var(--azure-blue-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .feedback-box strong {
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    .feedback-box.success {
+      background: var(--success-bg);
+      border-left-color: var(--success-text);
+    }
+
+    .feedback-box.success .fb-title {
+      color: var(--success-text);
+    }
+
+    .feedback-box.error {
+      background: var(--error-bg);
+      border-left-color: var(--error-text);
+    }
+
+    .feedback-box.error .fb-title {
+      color: var(--error-text);
+    }
+
+    .feedback-box.warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+
+    .feedback-box.warn .fb-title {
+      color: var(--warn-text);
+    }
+
+    .fb-title {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    /* Step visibility */
+    .step-view {
+      display: none;
+    }
+
+    .step-view.active {
+      display: block;
+    }
+
+    /* Step 1: Data Connector */
+    .connector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .connector-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .connector-card.connected {
+      border-color: var(--success-border);
+      background: #f8fdf8;
+    }
+
+    .connector-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .connector-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .connector-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-chip.off {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+
+    .status-chip.on {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .status-chip.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+    }
+
+    .status-chip.high {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+    }
+
+    .status-chip.info {
+      background: var(--azure-blue-soft);
+      color: var(--azure-blue-darker);
+      border-color: var(--azure-blue-border);
+    }
+
+    .flow-diagram {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface-alt);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flow-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .flow-box.lit {
+      border-color: var(--azure-blue);
+      box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.12);
+    }
+
+    .flow-box.lit-green {
+      border-color: var(--success-text);
+      background: #f5fcf4;
+      box-shadow: 0 0 0 3px rgba(16, 124, 16, 0.12);
+    }
+
+    .flow-box-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .flow-box-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .flow-arrow-icon {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--border-strong);
+      text-align: center;
+    }
+
+    .flow-arrow-icon.lit {
+      color: var(--azure-blue);
+    }
+
+    /* Step 2: Core Exam Focus (Options A/B/C/D + Log Analytics Query Window) */
+    .exam-question-card {
+      background: var(--azure-blue-soft);
+      border: 1px solid var(--azure-blue-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .exam-q-badge {
+      display: inline-block;
+      background: var(--azure-blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+    }
+
+    .exam-q-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .portal-options-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .portal-option-btn {
+      text-align: left;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .portal-option-btn:hover {
+      border-color: var(--azure-blue);
+      background: var(--azure-blue-soft);
+    }
+
+    .portal-option-btn.selected-wrong {
+      border-color: var(--error-text);
+      background: var(--error-bg);
+    }
+
+    .portal-option-btn.selected-right {
+      border-color: var(--success-text);
+      background: var(--success-bg);
+    }
+
+    .opt-letter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .portal-option-btn.selected-wrong .opt-letter {
+      background: var(--error-text);
+      color: #ffffff;
+    }
+
+    .portal-option-btn.selected-right .opt-letter {
+      background: var(--success-text);
+      color: #ffffff;
+    }
+
+    .opt-title {
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .opt-en {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Simulated Azure Portal Sub-views (A/B/C/D) */
+    .azure-subview {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      margin-top: 10px;
+    }
+
+    .subview-chrome {
+      background: #f3f2f1;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .subview-chrome-title {
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subview-body {
+      padding: 14px;
+    }
+
+    /* Authentic Log Analytics Workspace Logs Window */
+    .la-workspace-ui {
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      min-height: 430px;
+    }
+
+    .la-tables-pane {
+      border-right: 1px solid var(--border);
+      background: #faf9f8;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .la-pane-header {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 12.5px;
+      background: #f3f2f1;
+    }
+
+    .la-search-wrap {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .la-search-input {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      font-size: 12px;
+      background: #ffffff;
+    }
+
+    .la-tree {
+      padding: 8px 6px;
+      overflow-y: auto;
+      max-height: 410px;
+      font-size: 12.5px;
+    }
+
+    .tree-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tree-table-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 6px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tree-table-btn:hover {
+      background: #e9eff6;
+    }
+
+    .tree-table-btn.highlight-table {
+      background: #e5f1fb;
+      color: var(--azure-blue-darker);
+    }
+
+    .tree-cols {
+      list-style: none;
+      margin: 2px 0 6px 14px;
+      padding: 0 0 0 8px;
+      border-left: 1px solid var(--border-strong);
+    }
+
+    .tree-col-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 4px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .tree-col-btn:hover {
+      background: #eff6fc;
+      border-color: var(--azure-blue-border);
+    }
+
+    .tree-col-btn.col-selected {
+      background: var(--success-bg);
+      border-color: var(--success-text);
+      color: #0b5a0b;
+      font-weight: 700;
+    }
+
+    .tree-col-btn.col-info {
+      background: var(--azure-blue-soft);
+      border-color: var(--azure-blue);
+      color: var(--azure-blue-darker);
+      font-weight: 600;
+    }
+
+    .tree-col-btn.col-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .tree-subkeys .tree-col-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 5px 6px;
+    }
+
+    .subkey-label {
+      font-size: 11px;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+      word-break: normal;
+      max-width: 100%;
+    }
+
+    .col-type {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: #edebe9;
+      padding: 0 4px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .tree-subkeys {
+      list-style: none;
+      margin: 3px 0 5px 10px;
+      padding: 4px 0 4px 8px;
+      border-left: 2px dashed var(--azure-blue);
+      background: #f5f9fd;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .tree-subkey-hint {
+      font-size: 10.5px;
+      color: var(--azure-blue-darker);
+      font-weight: 600;
+      padding: 0 6px 4px;
+    }
+
+    .la-query-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .la-toolbar {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kql-editor-box {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 11px 12px;
+      line-height: 1.7;
+      border-bottom: 1px solid #333;
+      overflow-x: auto;
+    }
+
+    .kql-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .kql-ln {
+      color: #6e7681;
+      width: 16px;
+      text-align: right;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .kql-slot-select {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #2d2d30;
+      color: #ffd700;
+      border: 1.5px solid #ffd700;
+      border-radius: 3px;
+      padding: 2px 5px;
+      cursor: pointer;
+      max-width: 445px;
+    }
+
+    .kql-slot-select.solved {
+      color: #89d185;
+      border-color: #89d185;
+    }
+
+    .la-results-wrap {
+      padding: 12px;
+      flex: 1;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+
+    .la-results-wrap table.portal-table {
+      font-size: 11.5px;
+    }
+
+    .la-results-wrap table.portal-table th,
+    .la-results-wrap table.portal-table td {
+      padding: 6px 6px;
+    }
+
+    .la-results-wrap table.portal-table th {
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    .la-results-wrap table.portal-table code {
+      font-size: 10.5px;
+      padding: 1px 3px;
+    }
+
+    .la-results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    /* Data Tables */
+    table.portal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.portal-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: #f3f2f1;
+      border-bottom: 2px solid var(--border-strong);
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    table.portal-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.portal-table tr:hover td {
+      background: #f8fbff;
+    }
+
+    .json-preview {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: #f7f6f5;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 6px 8px;
+      margin-top: 6px;
+      white-space: pre-wrap;
+      color: #201f1e;
+    }
+
+    .exam-vs-real-note {
+      background: #f5f9fd;
+      border: 1px solid var(--azure-blue-border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+
+    /* Step 3: Analytics Rule Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      background: var(--surface-alt);
+    }
+
+    .form-card h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-row {
+      margin-bottom: 11px;
+    }
+
+    .field-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-row label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .portal-select, .portal-input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* Step 4 & 5: Alert & Incident */
+    .detail-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .detail-tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .detail-tab-btn.active {
+      color: var(--azure-blue);
+      border-bottom-color: var(--azure-blue);
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kv-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 11px;
+    }
+
+    .kv-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .kv-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .choice-card {
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: var(--azure-blue);
+      background: var(--azure-blue-soft);
+    }
+
+    .choice-card.correct {
+      border-color: var(--success-text);
+      background: var(--success-bg);
+    }
+
+    .choice-card.wrong {
+      border-color: var(--error-text);
+      background: var(--error-bg);
+    }
+
+    /* Step 6: Investigation Graph */
+    .investigation-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .graph-canvas-wrap {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #f4f7fb 100%);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .graph-edge-label {
+      paint-order: stroke;
+      stroke: #f6f8fc;
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    .graph-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .graph-node {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .graph-node:hover .node-ring {
+      stroke: var(--azure-blue);
+      stroke-width: 3;
+    }
+
+    .graph-node.selected .node-ring {
+      stroke: var(--azure-blue);
+      stroke-width: 3.5;
+      filter: drop-shadow(0 0 6px rgba(0, 120, 212, 0.35));
+    }
+
+    .entity-inspector {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface-alt);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ueba-meter {
+      height: 10px;
+      background: #e1dfdd;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .ueba-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f2c811 0%, #d83b01 65%, #a4262c 100%);
+    }
+
+    /* Step 7: Response + Playbook Log + Comprehension Check */
+    .playbook-log {
+      background: var(--code-bg);
+      color: #d4d4d4;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      margin-top: 10px;
+      line-height: 1.65;
+    }
+
+    .playbook-log .ok { color: #89d185; }
+    .playbook-log .ts { color: #9cdcfe; }
+    .playbook-log code {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .comprehension-card {
+      margin-top: 18px;
+      border: 2px solid var(--azure-blue);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+      padding: 16px 18px;
+    }
+
+    .comprehension-card h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--azure-blue-darker);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Sources Footer Blade */
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .source-card {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .source-card:hover {
+      border-color: var(--azure-blue);
+      background: var(--azure-blue-soft);
+    }
+
+    .source-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--azure-blue-darker);
+    }
+
+    .source-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .source-url {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    /* Modal for Full Case Study */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-strong);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      font-size: 13.5px;
+    }
+
+    /* Utility */
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .muted { color: var(--text-muted); font-size: 12.5px; }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .workspace-shell {
+        grid-template-columns: 1fr;
+      }
+      .sentinel-rail {
+        position: static;
+      }
+      .portal-options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .connector-grid {
+        grid-template-columns: 1fr;
+      }
+      .investigation-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .la-workspace-ui {
+        grid-template-columns: 1fr;
+      }
+      .la-tables-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .form-grid, .kv-grid, .sources-grid {
+        grid-template-columns: 1fr;
+      }
+      .flow-row {
+        grid-template-columns: 1fr;
+      }
+      .flow-arrow-icon {
+        transform: rotate(90deg);
+      }
+      .demo-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Authentic Simplified Azure Portal Top Bar -->
+  <header class="azure-topbar">
+    <div class="topbar-left">
+      <div class="azure-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-4z" fill="#50e6ff" fill-opacity="0.28" stroke="#ffffff" stroke-width="1.8"/>
+          <path d="M9 12l2 2 4.5-4.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Microsoft Azure</span>
+      </div>
+      <div class="topbar-divider" aria-hidden="true"></div>
+      <div class="topbar-breadcrumb">
+        <span>Microsoft Sentinel</span>
+        <span>&rsaquo;</span>
+        <strong>law-contoso-sec-demo</strong>
+        <span>&rsaquo;</span>
+        <span id="topbar-view-name">Data Connector</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="demo-pill">Offline-Simulation &middot; Fiktive Daten</span>
+      <button type="button" class="topbar-btn" id="btn-open-case">Fallstudie 1</button>
+      <button type="button" class="topbar-btn" id="btn-reset-sim" title="Simulation zurücksetzen">Zurücksetzen</button>
+    </div>
+  </header>
+
+  <!-- 7-Stage Sentinel Pipeline Stepper -->
+  <nav class="pipeline-bar" aria-label="7-Schritte Microsoft Sentinel Pipeline">
+    <div class="pipeline-inner" id="pipeline-stepper">
+      <button type="button" class="step-pill active" data-step="1">
+        <span class="step-num">1</span>
+        <span class="step-label-wrap">
+          <span class="step-title">Data Connector</span>
+          <span class="step-sub">Quellen &amp; UEBA</span>
+        </span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      <button type="button" class="step-pill" data-step="2">
+        <span class="step-num">2</span>
+        <span class="step-label-wrap">
+          <span class="step-title">Logs</span>
+          <span class="step-sub">Tables &amp; KQL</span>
+        </span>
+        <span class="step-exam-tag">Frage 1</span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      <button type="button" class="step-pill" data-step="3">
+        <span class="step-num">3</span>
+        <span class="step-label-wrap">
+          <span class="step-title">Analytics Rule</span>
+          <span class="step-sub">Scheduled Query</span>
+        </span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      <button type="button" class="step-pill" data-step="4">
+        <span class="step-num">4</span>
+        <span class="step-label-wrap">
+          <span class="step-title">Alert</span>
+          <span class="step-sub">SecurityAlert</span>
+        </span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      <button type="button" class="step-pill" data-step="5">
+        <span class="step-num">5</span>
+        <span class="step-label-wrap">
+          <span class="step-title">Incident</span>
+          <span class="step-sub">Triage &amp; Owner</span>
+        </span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      <button type="button" class="step-pill" data-step="6">
+        <span class="step-num">6</span>
+        <span class="step-label-wrap">
+          <span class="step-title">Investigation</span>
+          <span class="step-sub">Graph &amp; UEBA</span>
+        </span>
+      </button>
+      <span class="step-arrow" aria-hidden="true">&rarr;</span>
+      <button type="button" class="step-pill" data-step="7">
+        <span class="step-num">7</span>
+        <span class="step-label-wrap">
+          <span class="step-title">Response</span>
+          <span class="step-sub">Playbook &amp; Quiz</span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Layout: Left Context Rail + Active Sentinel Blade -->
+  <div class="workspace-shell">
+    <aside class="sentinel-rail" aria-label="SC-200 Szenario-Kontext">
+      <div class="rail-header">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="13" fill="#0078d4"/>
+          <path d="M14 5L7 8.5v5.3c0 4.4 3 8.4 7 9.4 4-1 7-5 7-9.4V8.5L14 5z" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="1.6"/>
+          <circle cx="14" cy="13.5" r="2.6" fill="#50e6ff"/>
+        </svg>
+        <div>
+          <div class="rail-header-title">SC-200 &middot; Frage 1</div>
+          <div class="rail-header-sub">Fallstudie 1: Contoso &amp; Sentinel</div>
+        </div>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-label">
+          <span>Lernfortschritt</span>
+          <span id="progress-label">0 / 7 Schritte</span>
+        </div>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <div class="muted" id="progress-hint">Starte bei Schritt 1 oder springe direkt zu Schritt 2 (Logs).</div>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-label">Technische Anforderung</div>
+        <p class="case-snippet">
+          Fehlgeschlagene Anmeldungen an Azure-Ressourcen erkennen, wenn sich der Benutzer <strong>erstmals aus dem jeweiligen Land</strong> anzumelden versucht.
+        </p>
+        <div class="rail-label mt-8">Unvollständige Abfrage (Prüfung)</div>
+        <pre class="mini-kql">BehaviorAnalytics
+<span class="kw">| where</span> ActivityType == <span class="str">"FailedLogOn"</span>
+<span class="kw">| where</span> <span class="blank">________</span> == True</pre>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-label">Aktuelle Microsoft-Begriffe</div>
+        <div class="naming-note">
+          Die SC-200-Frage nutzt teils frühere Produktnamen:
+          <ul>
+            <li>Azure Sentinel &rarr; <strong>Microsoft Sentinel</strong></li>
+            <li>Azure Security Center &rarr; <strong>Microsoft Defender for Cloud</strong></li>
+            <li>Azure AD &rarr; <strong>Microsoft Entra ID</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rail-section">
+        <div class="rail-label">Schnellzugriff</div>
+        <div class="rail-links">
+          <button type="button" class="rail-link-btn" data-jump-step="2">
+            <span>Direkt zu Frage 1 (Logs &amp; Tables)</span>
+            <span>&rarr;</span>
+          </button>
+          <button type="button" class="rail-link-btn" data-jump-step="7">
+            <span>Direkt zu Abschluss-Verständnisfrage</span>
+            <span>&rarr;</span>
+          </button>
+          <button type="button" class="rail-link-btn" id="btn-scroll-sources">
+            <span>Offizielle Microsoft Learn Quellen</span>
+            <span>&darr;</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-column">
+      <!-- ==================== STEP 1: DATA CONNECTOR ==================== -->
+      <section class="blade step-view active" id="step-1" aria-labelledby="h-step-1">
+        <div class="blade-header">
+          <div class="blade-title-group">
+            <div class="blade-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="6" cy="12" r="3" stroke="#0078d4" stroke-width="2"/>
+                <circle cx="18" cy="6" r="3" stroke="#0078d4" stroke-width="2"/>
+                <circle cx="18" cy="18" r="3" stroke="#0078d4" stroke-width="2"/>
+                <path d="M8.7 10.7L15.3 7.3M8.7 13.3l6.6 3.4" stroke="#0078d4" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blade-kicker">Schritt 1 von 7 &middot; Data Connectors &amp; Entity Behavior Analytics</div>
+              <h1 id="h-step-1">Datenquellen anbinden &amp; Sentinel UEBA aktivieren</h1>
+              <p class="blade-subtitle">
+                Bevor wir in <code>BehaviorAnalytics</code> nach fehlgeschlagenen Anmeldungen aus einem neuen Land suchen können, müssen Rohprotokolle in den <code>Log Analytics Workspace</code> (<code>law-contoso-sec-demo</code>) fließen und <strong>UEBA</strong> (<em>User and Entity Behavior Analytics</em>) aktiviert sein.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-enable-all-connectors">Alle erforderlichen Quellen aktivieren</button>
+        </div>
+
+        <div class="blade-body">
+          <div class="connector-grid">
+            <div class="connector-card connected" id="card-conn-entra">
+              <div>
+                <div class="connector-head">
+                  <div>
+                    <div class="connector-title">Microsoft Entra ID</div>
+                    <div class="connector-sub">ehemals Azure AD &middot; Data Connector</div>
+                  </div>
+                  <span class="status-chip on" id="chip-entra">Verbunden</span>
+                </div>
+                <p class="muted mt-8">
+                  Liefert Anmelde- und Audit-Protokolle (<code>SigninLogs</code>, <code>AuditLogs</code>) für Benutzerkonten im Mandanten <code>contoso.example</code>.
+                </p>
+              </div>
+              <button type="button" class="btn btn-sm" id="btn-toggle-entra">Verbindung trennen</button>
+            </div>
+
+            <div class="connector-card" id="card-conn-activity">
+              <div>
+                <div class="connector-head">
+                  <div>
+                    <div class="connector-title">Azure Activity</div>
+                    <div class="connector-sub">Subscription-Ebene &middot; Data Connector</div>
+                  </div>
+                  <span class="status-chip off" id="chip-activity">Nicht verbunden</span>
+                </div>
+                <p class="muted mt-8">
+                  Exportiert Vorgänge der Azure-Steuerungsebene in die Tabelle <code>AzureActivity</code> für Zugriffe auf Azure-Ressourcen.
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-activity">Connector aktivieren</button>
+            </div>
+
+            <div class="connector-card" id="card-conn-ueba">
+              <div>
+                <div class="connector-head">
+                  <div>
+                    <div class="connector-title">Sentinel UEBA</div>
+                    <div class="connector-sub">Entity behavior analytics</div>
+                  </div>
+                  <span class="status-chip off" id="chip-ueba">Deaktiviert</span>
+                </div>
+                <p class="muted mt-8">
+                  Synchronisiert Microsoft Entra ID in <code>IdentityInfo</code>, lernt Verhaltens-Baselines (10&ndash;180 Tage, u. a. 90-Tage-Länder-Baseline) und befüllt <code>BehaviorAnalytics</code>.
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-toggle-ueba">UEBA aktivieren</button>
+            </div>
+          </div>
+
+          <div id="step1-feedback" class="feedback-box">
+            <div class="fb-title">Aufgabe in Schritt 1</div>
+            Aktiviere den <strong>Azure Activity</strong>-Connector und schalte anschließend <strong>Sentinel UEBA</strong> ein, um zu sehen, wie Rohdaten mit Verhaltens-Insights (<code>ActivityInsights</code>) angereichert werden und in <code>BehaviorAnalytics</code> landen.
+          </div>
+
+          <div class="flow-diagram" aria-label="Datenfluss in BehaviorAnalytics">
+            <div class="rail-label mb-8">Live-Datenfluss im Workspace <code>law-contoso-sec-demo</code></div>
+            <div class="flow-row">
+              <div class="flow-box lit" id="flow-sources">
+                <div class="flow-box-title">1. Rohdaten-Tabellen</div>
+                <div class="flow-box-meta" id="flow-sources-meta">
+                  <code>SigninLogs</code> (aktiv), <code>AzureActivity</code> (inaktiv)
+                </div>
+              </div>
+              <div class="flow-arrow-icon" id="flow-arrow-1">&rarr;</div>
+              <div class="flow-box" id="flow-ueba">
+                <div class="flow-box-title">2. UEBA-Analyse-Engine</div>
+                <div class="flow-box-meta" id="flow-ueba-meta">
+                  Wartet auf Aktivierung von Entity Behavior Analytics (<code>IdentityInfo</code> + 90-Tage-Baseline).
+                </div>
+              </div>
+              <div class="flow-arrow-icon" id="flow-arrow-2">&rarr;</div>
+              <div class="flow-box" id="flow-target">
+                <div class="flow-box-title">3. Zieltabelle <code>BehaviorAnalytics</code></div>
+                <div class="flow-box-meta" id="flow-target-meta">
+                  Noch keine UEBA-Anreicherung aktiv.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blade-footer">
+          <span class="muted">Tipp: Auch ohne Schritt 1 zu beenden kannst du oben jederzeit zu Schritt 2 wechseln.</span>
+          <button type="button" class="btn btn-primary" data-jump-step="2">Weiter zu Schritt 2: Logs &amp; Prüfungsfrage 1 &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 2: LOGS (CORE EXAM FOCUS) ==================== -->
+      <section class="blade step-view" id="step-2" aria-labelledby="h-step-2">
+        <div class="blade-header">
+          <div class="blade-title-group">
+            <div class="blade-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="2" stroke="#0078d4" stroke-width="2"/>
+                <path d="M7 9l3 3-3 3M12 15h5" stroke="#0078d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blade-kicker">Schritt 2 von 7 &middot; Kernfokus SC-200 Frage 1 &middot; Logs &amp; Schema Explorer</div>
+              <h1 id="h-step-2">Wo findest du den Spaltennamen für die <code>where</code>-Klausel?</h1>
+              <p class="blade-subtitle">
+                Teste alle 4 Prüfungsoptionen (A&ndash;D) direkt als Portal-Ansichten. Erlebe selbst, warum A, B und C kein <code>BehaviorAnalytics</code>-Schema zeigen &ndash; und vervollständige dann im richtigen Bereich die KQL-Abfrage!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="blade-body">
+          <div class="exam-question-card">
+            <span class="exam-q-badge">SC-200 Prüfungsfrage 1</span>
+            <p class="exam-q-text">
+              Sie müssen die Abfrage für fehlgeschlagene Anmeldungen vervollständigen, um die technischen Anforderungen zu erfüllen. Wo finden Sie den Spaltennamen für die <code>where</code>-Klausel?
+            </p>
+            <div class="muted">
+              Klicke eine Option an, um die jeweilige Azure-Portal-Ansicht zu öffnen und sofortiges Feedback zu erhalten:
+            </div>
+          </div>
+
+          <div class="portal-options-grid" role="group" aria-label="Antwortoptionen A bis D">
+            <button type="button" class="portal-option-btn" data-exam-opt="A" id="opt-btn-A">
+              <div class="opt-letter-row">
+                <span class="opt-letter">A</span>
+                <span class="status-chip off" id="opt-chip-A">Testen</span>
+              </div>
+              <div class="opt-title">Sicherheitswarnungen in Azure Security Center</div>
+              <div class="opt-en">Heute: Microsoft Defender for Cloud &middot; Security alerts</div>
+            </button>
+
+            <button type="button" class="portal-option-btn" data-exam-opt="B" id="opt-btn-B">
+              <div class="opt-letter-row">
+                <span class="opt-letter">B</span>
+                <span class="status-chip off" id="opt-chip-B">Testen</span>
+              </div>
+              <div class="opt-title">Aktivitätsprotokoll in Azure</div>
+              <div class="opt-en">Azure Activity Log (Control Plane)</div>
+            </button>
+
+            <button type="button" class="portal-option-btn" data-exam-opt="C" id="opt-btn-C">
+              <div class="opt-letter-row">
+                <span class="opt-letter">C</span>
+                <span class="status-chip off" id="opt-chip-C">Testen</span>
+              </div>
+              <div class="opt-title">Azure Advisor</div>
+              <div class="opt-en">Optimierungsempfehlungen &amp; Advisor Score</div>
+            </button>
+
+            <button type="button" class="portal-option-btn" data-exam-opt="D" id="opt-btn-D">
+              <div class="opt-letter-row">
+                <span class="opt-letter">D</span>
+                <span class="status-chip off" id="opt-chip-D">Testen</span>
+              </div>
+              <div class="opt-title">Abfragefenster des Log Analytics-Arbeitsbereichs</div>
+              <div class="opt-en">Log Analytics Workspace &rarr; Logs &rarr; Tables</div>
+            </button>
+          </div>
+
+          <!-- Instant feedback for A/B/C/D -->
+          <div id="exam-opt-feedback" class="feedback-box">
+            <div class="fb-title">Wähle eine der 4 Optionen oben (A, B, C oder D)</div>
+            Du kannst absichtlich zuerst falsche Optionen testen, um in der simulierten Portal-Ansicht direkt zu sehen, welche Daten dort stattdessen angezeigt werden.
+          </div>
+
+          <!-- Portal Subview A: Defender for Cloud Security Alerts -->
+          <div class="azure-subview" id="subview-A" style="display:none;">
+            <div class="subview-chrome">
+              <div class="subview-chrome-title">
+                <span>Microsoft Defender for Cloud (ehem. Azure Security Center) &rsaquo; Security alerts</span>
+              </div>
+              <span class="status-chip high">Kein KQL-Schema-Explorer</span>
+            </div>
+            <div class="subview-body">
+              <p class="muted mb-8">Diese Ansicht listet erkannte Workload-Sicherheitswarnungen (die bei Sentinel-Anbindung in der Tabelle <code>SecurityAlert</code> landen) &ndash; hier gibt es keinen <code>Tables</code>-Bereich für <code>BehaviorAnalytics</code>.</p>
+              <table class="portal-table">
+                <thead>
+                  <tr>
+                    <th>Severity</th>
+                    <th>Security alert</th>
+                    <th>Affected resource</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="status-chip high">High</span></td>
+                    <td>RDP brute-force attack detected</td>
+                    <td><code>vm-contoso-app-01</code></td>
+                    <td>Active</td>
+                  </tr>
+                  <tr>
+                    <td><span class="status-chip warn">Medium</span></td>
+                    <td>Unusual operation pattern in Key Vault</td>
+                    <td><code>rg-contoso-prod-kv</code></td>
+                    <td>Active</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Portal Subview B: Azure Activity Log -->
+          <div class="azure-subview" id="subview-B" style="display:none;">
+            <div class="subview-chrome">
+              <div class="subview-chrome-title">
+                <span>Azure Monitor &rsaquo; Activity log (sub-contoso-demo-001)</span>
+              </div>
+              <span class="status-chip warn">Nur ARM Control-Plane-Protokolle (90 Tage)</span>
+            </div>
+            <div class="subview-body">
+              <p class="muted mb-8">Das <code>Azure Activity Log</code> protokolliert Verwaltungsvorgänge auf Abonnement-Ebene (Control Plane / Azure Resource Manager, exportierbar nach <code>AzureActivity</code>). Das Schema der UEBA-Tabelle <code>BehaviorAnalytics</code> lässt sich hier nicht nachschlagen.</p>
+              <table class="portal-table">
+                <thead>
+                  <tr>
+                    <th>Operation name</th>
+                    <th>Status</th>
+                    <th>Event initiated by</th>
+                    <th>Time (UTC)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Create or Update Virtual Machine</td>
+                    <td><span class="status-chip on">Succeeded</span></td>
+                    <td><code>max.weber@contoso.example</code></td>
+                    <td>2026-04-12 08:14:22Z</td>
+                  </tr>
+                  <tr>
+                    <td>Write Diagnostic Settings</td>
+                    <td><span class="status-chip on">Succeeded</span></td>
+                    <td><code>lena.hoffmann@contoso.example</code></td>
+                    <td>2026-04-12 07:49:05Z</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Portal Subview C: Azure Advisor -->
+          <div class="azure-subview" id="subview-C" style="display:none;">
+            <div class="subview-chrome">
+              <div class="subview-chrome-title">
+                <span>Azure Advisor &rsaquo; Overview (Best-Practice-Empfehlungen)</span>
+              </div>
+              <span class="status-chip info">Optimierungsberater &middot; Keine Log-Abfragen</span>
+            </div>
+            <div class="subview-body">
+              <p class="muted mb-8"><code>Azure Advisor</code> bewertet Ihre Azure-Ressourcen nach Best Practices (Cost, Security, Reliability, Operational Excellence, Performance). Es gibt hier weder einen KQL-Editor noch ein Tabellenschema.</p>
+              <div class="kv-grid">
+                <div class="kv-item">
+                  <div class="kv-label">Advisor Score</div>
+                  <div class="kv-value">84 % &middot; 6 offene Empfehlungen</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">Kategorie: Cost</div>
+                  <div class="kv-value">2 nicht ausgelastete VMs verkleinern</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">Kategorie: Reliability</div>
+                  <div class="kv-value">Availability Zones für App-Tier aktivieren</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">Kategorie: Security</div>
+                  <div class="kv-value">MFA für privilegierte Konten erzwingen</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portal Subview D: Authentic Log Analytics Workspace -> Logs -->
+          <div class="azure-subview" id="subview-D" style="display:none;">
+            <div class="subview-chrome">
+              <div class="subview-chrome-title">
+                <span>Log Analytics workspace: <code>law-contoso-sec-demo</code> &rsaquo; Logs</span>
+              </div>
+              <span class="status-chip on">Korrekter Ort &middot; Schema-Browser &amp; KQL-Editor</span>
+            </div>
+
+            <div class="la-workspace-ui">
+              <!-- Left Collapsible Tables Pane -->
+              <div class="la-tables-pane">
+                <div class="la-pane-header">
+                  <span>Tables (Schema)</span>
+                  <span class="muted">Security</span>
+                </div>
+                <div class="la-search-wrap">
+                  <input type="text" class="la-search-input" id="schema-search" placeholder="Tabellen oder Spalten filtern..." aria-label="Tabellen oder Spalten filtern">
+                </div>
+                <div class="la-tree" id="schema-tree">
+                  <div class="tree-group-label">BehaviorAnalyticsInsights (UEBA)</div>
+                  <button type="button" class="tree-table-btn highlight-table" id="btn-expand-ba" aria-expanded="true">
+                    <span id="ba-caret">&#9662;</span>
+                    <span>BehaviorAnalytics</span>
+                  </button>
+                  <ul class="tree-cols" id="ba-columns-list">
+                    <!-- Populated via JS for crisp search & interactivity -->
+                  </ul>
+
+                  <div class="tree-group-label mt-8">Weitere Workspace-Tabellen</div>
+                  <button type="button" class="tree-table-btn" data-other-table="SigninLogs">&#9656; SigninLogs</button>
+                  <button type="button" class="tree-table-btn" data-other-table="AzureActivity">&#9656; AzureActivity</button>
+                  <button type="button" class="tree-table-btn" data-other-table="SecurityAlert">&#9656; SecurityAlert</button>
+                  <button type="button" class="tree-table-btn" data-other-table="IdentityInfo">&#9656; IdentityInfo</button>
+                </div>
+              </div>
+
+              <!-- Right KQL Editor + Results Table -->
+              <div class="la-query-area">
+                <div class="la-toolbar">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-run-kql">
+                    <span>&#9654; Run (Ausführen)</span>
+                  </button>
+                  <button type="button" class="btn btn-sm" id="btn-run-getschema" title="KQL-Tipp: Schema direkt per Abfrage ausgeben">
+                    <span>Tipp: <code>| getschema</code> ausführen</span>
+                  </button>
+                  <button type="button" class="btn btn-sm" id="btn-run-sample" title="Alle 5 fiktiven Beispielzeilen anzeigen">
+                    <span><code>| take 10</code> Vorschau</span>
+                  </button>
+                  <span class="muted" style="margin-left:auto;">Time range: Last 24 hours</span>
+                </div>
+
+                <div class="kql-editor-box" aria-label="KQL Abfrage-Editor">
+                  <div class="kql-line">
+                    <span class="kql-ln">1</span>
+                    <span><strong style="color:#4ec9b0;">BehaviorAnalytics</strong></span>
+                  </div>
+                  <div class="kql-line">
+                    <span class="kql-ln">2</span>
+                    <span><span style="color:#569cd6;">| where</span> ActivityType == <span style="color:#ce9178;">"FailedLogOn"</span></span>
+                  </div>
+                  <div class="kql-line">
+                    <span class="kql-ln">3</span>
+                    <span>
+                      <span style="color:#569cd6;">| where</span>
+                      <select id="kql-column-select" class="kql-slot-select" aria-label="Spalte oder Eigenschaft für die where-Klausel wählen">
+                        <option value="">-- Spalte links anklicken oder hier wählen --</option>
+                        <option value="ActivityInsights.FirstTimeUserConnectedFromCountry">tobool(ActivityInsights.FirstTimeUserConnectedFromCountry)</option>
+                        <option value="SourceIPLocation">SourceIPLocation</option>
+                        <option value="ActivityInsights.CountryUncommonlyConnectedFromByUser">tobool(ActivityInsights.CountryUncommonlyConnectedFromByUser)</option>
+                        <option value="ActivityInsights.FirstTimeConnectionFromCountryObservedInTenant">tobool(ActivityInsights.FirstTimeConnectionFromCountryObservedInTenant)</option>
+                        <option value="ActivityInsights.CountryUncommonlyConnectedFromAmongPeers">tobool(ActivityInsights.CountryUncommonlyConnectedFromAmongPeers)</option>
+                        <option value="UsersInsights.BlastRadius">UsersInsights.BlastRadius</option>
+                      </select>
+                      == <span style="color:#569cd6;">true</span>
+                    </span>
+                  </div>
+                  <div class="kql-line">
+                    <span class="kql-ln">4</span>
+                    <span><span style="color:#569cd6;">| project</span> TimeGenerated, UserPrincipalName, ActivityType, SourceIPAddress,</span>
+                  </div>
+                  <div class="kql-line">
+                    <span class="kql-ln">5</span>
+                    <span style="padding-left:56px;">SourceIPLocation, InvestigationPriority, ActivityInsights</span>
+                  </div>
+                </div>
+
+                <div class="la-results-wrap">
+                  <div id="schema-col-feedback" class="feedback-box" style="margin-top:0;">
+                    <div class="fb-title">Nächster Schritt im Abfragefenster</div>
+                    Klappe links in <code>Tables</code> unter <code>BehaviorAnalytics</code> das Feld <code>ActivityInsights (dynamic)</code> auf, klicke auf die passende Eigenschaft für <em>&bdquo;erstmals aus dem jeweiligen Land&ldquo;</em> und klicke dann auf <strong>Run (Ausführen)</strong>.
+                  </div>
+
+                  <div class="la-results-meta">
+                    <strong id="results-heading">Results (Abfrage noch nicht ausgeführt)</strong>
+                    <span id="results-count">0 Zeilen</span>
+                  </div>
+                  <div id="kql-results-container">
+                    <p class="muted">Klicke auf <strong>Run</strong>, <strong><code>| take 10</code></strong> oder <strong><code>| getschema</code></strong>, um die fiktiven Contoso-Testdaten auszuwerten.</p>
+                  </div>
+
+                  <div class="exam-vs-real-note">
+                    <strong>Wichtig für SC-200 Prüfung vs. Praxis in Microsoft Sentinel:</strong><br>
+                    In der <strong>Prüfung</strong> steht vereinfacht <code>| where ________ == True</code> &ndash; geprüft wird, <strong>wo</strong> du das Schema nachschlägst (Option <strong>D</strong>: <code>Log Analytics Workspace &rarr; Logs &rarr; Tables</code>).<br>
+                    In <strong>echtem KQL</strong> steckt <code>FirstTimeUserConnectedFromCountry</code> im <code>dynamic</code>-JSON-Feld <code>ActivityInsights</code> (90-Tage-Baseline) und KQL-Booleans sind kleingeschrieben (<code>true</code>). Produktiv schreibst du daher <code>tobool(ActivityInsights.FirstTimeUserConnectedFromCountry) == true</code>.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blade-footer">
+          <button type="button" class="btn" data-jump-step="1">&larr; Zurück zu Schritt 1</button>
+          <button type="button" class="btn btn-primary" data-jump-step="3">Weiter zu Schritt 3: Analytics Rule &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 3: ANALYTICS RULE ==================== -->
+      <section class="blade step-view" id="step-3" aria-labelledby="h-step-3">
+        <div class="blade-header">
+          <div class="blade-title-group">
+            <div class="blade-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16M4 12h10M4 18h7" stroke="#0078d4" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="18" cy="15" r="3.5" stroke="#0078d4" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blade-kicker">Schritt 3 von 7 &middot; Microsoft Sentinel &rsaquo; Analytics</div>
+              <h1 id="h-step-3">Scheduled Query Rule erstellen (Analyseregel)</h1>
+              <p class="blade-subtitle">
+                Eine fertige KQL-Abfrage in <code>Logs</code> erkennt noch nichts automatisch. Überführe sie in eine <strong>Scheduled Query Rule</strong>, stelle <strong>Query Scheduling</strong> ein und konfiguriere das <strong>Entity Mapping</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="blade-body">
+          <div class="rail-label">Übernommene KQL-Abfrage (Rule Query)</div>
+          <pre class="mini-kql mb-8" style="font-size:12.5px; padding:12px;">BehaviorAnalytics
+<span class="kw">| where</span> ActivityType == <span class="str">"FailedLogOn"</span>
+<span class="kw">| where</span> tobool(ActivityInsights.FirstTimeUserConnectedFromCountry) == true
+<span class="kw">| project</span> TimeGenerated, UserPrincipalName, ActivityType, SourceIPAddress, SourceIPLocation, InvestigationPriority, ActivityInsights</pre>
+
+          <div class="form-grid mt-12">
+            <div class="form-card">
+              <h3>1. Allgemeine Daten &amp; Query Scheduling</h3>
+              <div class="field-row">
+                <label for="rule-name">Rule name</label>
+                <input type="text" id="rule-name" class="portal-input" value="UEBA - Failed Sign-In from First-Time Country" readonly>
+              </div>
+              <div class="field-row">
+                <label for="rule-severity">Severity (Schweregrad)</label>
+                <select id="rule-severity" class="portal-select">
+                  <option value="Medium">Medium (Standard für erste Anomalie)</option>
+                  <option value="High" selected>High (empfohlen bei privilegierten Azure-Konten)</option>
+                  <option value="Low">Low (niedrige Priorität)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="rule-freq">Run query every (Ausführungsintervall)</label>
+                <select id="rule-freq" class="portal-select">
+                  <option value="5">5 minutes</option>
+                  <option value="60" selected>1 hour</option>
+                  <option value="1440">1 day</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="rule-lookback">Lookup data from the last (Lookback-Zeitraum)</label>
+                <select id="rule-lookback" class="portal-select">
+                  <option value="5">5 minutes</option>
+                  <option value="60" selected>1 hour</option>
+                  <option value="1440">1 day</option>
+                </select>
+              </div>
+              <div class="muted">Alert threshold: <code>Is greater than 0</code> &middot; MITRE ATT&amp;CK: <code>Initial Access</code>, <code>Credential Access</code></div>
+            </div>
+
+            <div class="form-card">
+              <h3>2. Entity Mapping &amp; Incident Settings</h3>
+              <p class="muted mb-8">Ordne die KQL-Spalten den Sentinel-Entitätstypen zu, damit spätere Alerts &amp; der <code>Investigation Graph</code> Benutzer und IP verknüpfen können:</p>
+              <div class="field-row">
+                <label for="map-account">Entity Type: <strong>Account</strong> (Identifier: <code>FullName / UPN</code>)</label>
+                <select id="map-account" class="portal-select">
+                  <option value="">-- KQL-Spalte auswählen --</option>
+                  <option value="UserPrincipalName">UserPrincipalName</option>
+                  <option value="SourceIPAddress">SourceIPAddress</option>
+                  <option value="ActivityType">ActivityType</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="map-ip">Entity Type: <strong>IP</strong> (Identifier: <code>Address</code>)</label>
+                <select id="map-ip" class="portal-select">
+                  <option value="">-- KQL-Spalte auswählen --</option>
+                  <option value="SourceIPAddress">SourceIPAddress</option>
+                  <option value="SourceIPLocation">SourceIPLocation</option>
+                  <option value="UserPrincipalName">UserPrincipalName</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label>
+                  <input type="checkbox" id="rule-create-incident" checked>
+                  <strong>Incident settings:</strong> Aus ausgelösten Alerts automatisch Microsoft Sentinel <code>Incidents</code> erstellen
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12">
+            <button type="button" class="btn btn-primary" id="btn-validate-rule">Analyseregel prüfen &amp; aktivieren</button>
+          </div>
+
+          <div id="step3-feedback" class="feedback-box mt-12">
+            <div class="fb-title">Konfigurationsaufgabe</div>
+            Wähle im <strong>Entity Mapping</strong> die passenden KQL-Spalten für <code>Account</code> und <code>IP</code>, achte auf ein sinnvolles Verhältnis von <code>Run query every</code> zu <code>Lookup data</code> und klicke auf <strong>Analyseregel prüfen &amp; aktivieren</strong>.
+          </div>
+        </div>
+
+        <div class="blade-footer">
+          <button type="button" class="btn" data-jump-step="2">&larr; Zurück zu Schritt 2 (Logs)</button>
+          <button type="button" class="btn btn-primary" data-jump-step="4">Weiter zu Schritt 4: Alert &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 4: ALERT ==================== -->
+      <section class="blade step-view" id="step-4" aria-labelledby="h-step-4">
+        <div class="blade-header">
+          <div class="blade-title-group">
+            <div class="blade-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L2 20h20L12 3z" stroke="#a4262c" stroke-width="2" stroke-linejoin="round" fill="#fde7e9"/>
+                <path d="M12 9v5M12 17h.01" stroke="#a4262c" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blade-kicker">Schritt 4 von 7 &middot; SecurityAlert ausgelöst</div>
+              <h1 id="h-step-4">Treffer erkannt &rarr; Security Alert in Microsoft Sentinel</h1>
+              <p class="blade-subtitle">
+                Die geplante <code>Analytics Rule</code> hat die fiktiven Contoso-Logs ausgewertet und einen Treffer in <code>BehaviorAnalytics</code> gemeldet. Prüfe die Alert-Details und den UEBA-Score.
+              </p>
+            </div>
+          </div>
+          <span class="status-chip high" id="alert-sev-badge">Severity: High &middot; Triggered</span>
+        </div>
+
+        <div class="blade-body">
+          <div class="detail-tabs" role="tablist" aria-label="Alert Details Tabs">
+            <button type="button" class="detail-tab-btn active" data-alert-tab="overview">Übersicht (Alert Details)</button>
+            <button type="button" class="detail-tab-btn" data-alert-tab="entities">Zugeordnete Entitäten</button>
+            <button type="button" class="detail-tab-btn" data-alert-tab="raw">Rohdaten (<code>BehaviorAnalytics</code>)</button>
+          </div>
+
+          <div id="alert-tab-overview">
+            <div class="kv-grid">
+              <div class="kv-item">
+                <div class="kv-label">Alert Name</div>
+                <div class="kv-value">UEBA - Failed Sign-In from First-Time Country</div>
+              </div>
+              <div class="kv-item">
+                <div class="kv-label">Zieltabelle &amp; Quelle</div>
+                <div class="kv-value"><code>SecurityAlert</code> (aus <code>BehaviorAnalytics</code>)</div>
+              </div>
+              <div class="kv-item">
+                <div class="kv-label">Betroffener Benutzer</div>
+                <div class="kv-value"><code>lena.hoffmann@contoso.example</code> (Cloud Architect)</div>
+              </div>
+              <div class="kv-item">
+                <div class="kv-label">Quell-IP &amp; Land (fiktiv)</div>
+                <div class="kv-value"><code>198.51.100.42</code> &middot; Brazil (TEST-NET-2)</div>
+              </div>
+              <div class="kv-item">
+                <div class="kv-label">UEBA InvestigationPriority</div>
+                <div class="kv-value"><strong>8 / 10</strong> (Hohe Verhaltensabweichung)</div>
+              </div>
+              <div class="kv-item">
+                <div class="kv-label">MITRE ATT&amp;CK Taktiken</div>
+                <div class="kv-value">Initial Access, Credential Access</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="alert-tab-entities" style="display:none;">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Entity Type</th>
+                  <th>Wert (aus Entity Mapping)</th>
+                  <th>UEBA-Zusatzkontext</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Account</strong></td>
+                  <td><code>lena.hoffmann@contoso.example</code></td>
+                  <td><code>BlastRadius: High</code>, Standardland: Germany</td>
+                </tr>
+                <tr>
+                  <td><strong>IP</strong></td>
+                  <td><code>198.51.100.42</code></td>
+                  <td><code>SourceIPLocation: Brazil</code>, <code>FirstTimeUserConnectedFromCountry: True</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="alert-tab-raw" style="display:none;">
+            <pre class="json-preview">{
+  "TimeGenerated": "2026-04-12T09:12:41Z",
+  "UserPrincipalName": "lena.hoffmann@contoso.example",
+  "ActivityType": "FailedLogOn",
+  "ActionType": "Sign-in to Azure Resource Manager / rg-contoso-prod-kv",
+  "SourceIPAddress": "198.51.100.42",
+  "SourceIPLocation": "Brazil",
+  "NativeTableName": "SigninLogs",
+  "InvestigationPriority": 8,
+  "ActivityInsights": {
+    "FirstTimeUserConnectedFromCountry": true,
+    "CountryUncommonlyConnectedFromByUser": true,
+    "CountryUncommonlyConnectedFromAmongPeers": true,
+    "FirstTimeConnectionFromCountryObservedInTenant": false
+  },
+  "UsersInsights": {
+    "BlastRadius": "High",
+    "Country": "Germany",
+    "IsDormantAccount": false
+  }
+}</pre>
+          </div>
+
+          <div class="mt-12">
+            <div class="rail-label">Schnellprüfung zum Alert</div>
+            <p class="mb-8"><strong>Warum stuft UEBA dieses Ereignis mit <code>InvestigationPriority: 8</code> (von 10) hoch ein?</strong></p>
+            <div class="choice-list" id="alert-check-choices">
+              <button type="button" class="choice-card" data-alert-choice="a">
+                <span class="opt-letter">1</span>
+                <span>Weil jede fehlgeschlagene Anmeldung in Azure automatisch den Score 8 erhält.</span>
+              </button>
+              <button type="button" class="choice-card" data-alert-choice="b">
+                <span class="opt-letter">2</span>
+                <span>Weil UEBA die fehlgeschlagene Anmeldung mit einer 90-Tage-Verhaltens-Baseline (erstmals aus Brasilien) und dem hohen <code>BlastRadius</code> des Kontos kombiniert.</span>
+              </button>
+              <button type="button" class="choice-card" data-alert-choice="c">
+                <span class="opt-letter">3</span>
+                <span>Weil Azure Advisor eine Kostensenkung für das betroffene Abonnement gemeldet hat.</span>
+              </button>
+            </div>
+            <div id="step4-feedback" class="feedback-box" style="display:none;"></div>
+          </div>
+        </div>
+
+        <div class="blade-footer">
+          <button type="button" class="btn" data-jump-step="3">&larr; Zurück zu Schritt 3</button>
+          <button type="button" class="btn btn-primary" data-jump-step="5">Weiter zu Schritt 5: Incident &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 5: INCIDENT ==================== -->
+      <section class="blade step-view" id="step-5" aria-labelledby="h-step-5">
+        <div class="blade-header">
+          <div class="blade-title-group">
+            <div class="blade-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="2" stroke="#0078d4" stroke-width="2"/>
+                <path d="M7 9h10M7 13h6M7 17h4" stroke="#0078d4" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blade-kicker">Schritt 5 von 7 &middot; Microsoft Sentinel &rsaquo; Incidents</div>
+              <h1 id="h-step-5">Alert zum Microsoft Sentinel Incident gruppieren &amp; triagieren</h1>
+              <p class="blade-subtitle">
+                Dank aktiver <strong>Incident settings</strong> in der Analyseregel fasst Microsoft Sentinel die passenden Alerts automatisch in einem bearbeitbaren <strong>Incident</strong> zusammen. Weise jetzt Status, Owner und Schweregrad zu.
+              </p>
+            </div>
+          </div>
+          <span class="status-chip info" id="inc-header-status">INC-4021 &middot; Status: New</span>
+        </div>
+
+        <div class="blade-body">
+          <table class="portal-table mb-8">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Incident Title</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Owner</th>
+                <th>Alerts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f5f9fd;">
+                <td><strong>INC-4021</strong></td>
+                <td>UEBA - Failed Sign-In from First-Time Country</td>
+                <td><span class="status-chip high" id="inc-table-sev">High</span></td>
+                <td><span class="status-chip warn" id="inc-table-status">New</span></td>
+                <td id="inc-table-owner">Unassigned</td>
+                <td>2 Alerts (Lena &amp; Max)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="form-grid mt-12">
+            <div class="form-card">
+              <h3>Incident-Triage durchführen</h3>
+              <div class="field-row">
+                <label for="inc-status">Status</label>
+                <select id="inc-status" class="portal-select">
+                  <option value="New" selected>New (Neu &ndash; noch nicht übernommen)</option>
+                  <option value="Active">Active (In Untersuchung durch SOC)</option>
+                  <option value="Closed">Closed (Geschlossen)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="inc-owner">Owner (Zuständiger Analyst)</label>
+                <select id="inc-owner" class="portal-select">
+                  <option value="Unassigned" selected>Unassigned (Nicht zugewiesen)</option>
+                  <option value="tomas.lind@contoso.example">tomas.lind@contoso.example (SOC Tier-2)</option>
+                  <option value="soc-queue@contoso.example">soc-queue@contoso.example (SOC-Verteiler)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <label for="inc-severity">Severity (Schweregrad)</label>
+                <select id="inc-severity" class="portal-select">
+                  <option value="High" selected>High (Hoher BlastRadius)</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm mt-8" id="btn-apply-triage">Triage-Änderungen speichern</button>
+            </div>
+
+            <div class="form-card">
+              <h3>Incident-Aktivitätsprotokoll</h3>
+              <ul id="inc-activity-log" style="margin:0; padding-left:18px; font-size:12.5px; color:var(--text-secondary);">
+                <li><code>09:13 UTC</code> &ndash; Incident <strong>INC-4021</strong> automatisch aus Analyseregel erstellt (2 korrelierte Alerts).</li>
+                <li><code>09:13 UTC</code> &ndash; Entitäten verknüpft: <code>lena.hoffmann@contoso.example</code>, <code>198.51.100.42</code>, <code>max.weber@contoso.example</code>, <code>192.0.2.77</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="step5-feedback" class="feedback-box mt-12">
+            <div class="fb-title">Triage-Aufgabe</div>
+            Übernimm den Vorfall für die laufende Analyse: Setze den <strong>Status</strong> auf <code>Active</code>, weise einen <strong>Owner</strong> zu und speichere die Änderungen. (Teste ruhig, was passiert, wenn man ihn zu früh auf <code>Closed</code> setzt!)
+          </div>
+        </div>
+
+        <div class="blade-footer">
+          <button type="button" class="btn" data-jump-step="4">&larr; Zurück zu Schritt 4</button>
+          <button type="button" class="btn btn-primary" data-jump-step="6">Untersuchung starten: Investigation Graph &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 6: INVESTIGATION ==================== -->
+      <section class="blade step-view" id="step-6" aria-labelledby="h-step-6">
+        <div class="blade-header">
+          <div class="blade-title-group">
+            <div class="blade-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="6" stroke="#0078d4" stroke-width="2"/>
+                <path d="M20 20l-4.2-4.2" stroke="#0078d4" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blade-kicker">Schritt 6 von 7 &middot; Microsoft Sentinel &rsaquo; Investigation Graph</div>
+              <h1 id="h-step-6">Zusammenhänge &amp; UEBA-Kontext visuell untersuchen</h1>
+              <p class="blade-subtitle">
+                Klicke die Knoten im vereinfachten <strong>Investigation Graph</strong> an, um Benutzer, Quell-IP, geografische Abweichung (Land) und betroffene Azure-Ressource mit UEBA-Kontext zu prüfen.
+              </p>
+            </div>
+          </div>
+          <span class="status-chip info" id="graph-progress-chip">0 / 4 Entitäten geprüft</span>
+        </div>
+
+        <div class="blade-body">
+          <div class="investigation-layout">
+            <div class="graph-canvas-wrap">
+              <svg class="graph-svg" viewBox="0 0 620 356" role="img" aria-label="Vereinfachter Microsoft Sentinel Investigation Graph">
+                <!-- Connecting Edges -->
+                <line x1="310" y1="174" x2="115" y2="82" stroke="#8a8886" stroke-width="2" stroke-dasharray="5,4"/>
+                <line x1="310" y1="174" x2="505" y2="82" stroke="#8a8886" stroke-width="2" stroke-dasharray="5,4"/>
+                <line x1="505" y1="82" x2="505" y2="266" stroke="#0078d4" stroke-width="2"/>
+                <line x1="310" y1="174" x2="115" y2="266" stroke="#8a8886" stroke-width="2" stroke-dasharray="5,4"/>
+
+                <!-- Edge Labels (offset with light halo for clean readability) -->
+                <text class="graph-edge-label" x="212" y="110" text-anchor="middle" fill="#605e5c" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Account</text>
+                <text class="graph-edge-label" x="408" y="110" text-anchor="middle" fill="#605e5c" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Source IP</text>
+                <text class="graph-edge-label" x="518" y="178" fill="#005a9e" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Geo-Location</text>
+                <text class="graph-edge-label" x="218" y="246" text-anchor="middle" fill="#605e5c" font-size="11" font-weight="600" font-family="Segoe UI, sans-serif">Target Resource</text>
+
+                <!-- Center Incident Node -->
+                <g class="graph-node" data-node="incident" tabindex="0" role="button" aria-label="Incident INC-4021 anzeigen">
+                  <circle class="node-ring" cx="310" cy="174" r="44" fill="#fde7e9" stroke="#a4262c" stroke-width="2.5"/>
+                  <text x="310" y="168" text-anchor="middle" fill="#a4262c" font-size="12" font-weight="700">INC-4021</text>
+                  <text x="310" y="185" text-anchor="middle" fill="#605e5c" font-size="10.5">FailedLogOn</text>
+                </g>
+
+                <!-- Node 1: User -->
+                <g class="graph-node selected" data-node="user" tabindex="0" role="button" aria-label="Benutzer lena.hoffmann@contoso.example prüfen">
+                  <circle class="node-ring" cx="115" cy="82" r="40" fill="#eff6fc" stroke="#0078d4" stroke-width="2.5"/>
+                  <text x="115" y="77" text-anchor="middle" fill="#005a9e" font-size="11.5" font-weight="700">User</text>
+                  <text x="115" y="93" text-anchor="middle" fill="#323130" font-size="10">lena.hoffmann</text>
+                  <text x="115" y="139" text-anchor="middle" fill="#a4262c" font-size="10.5" font-weight="700">UEBA Score: 8/10</text>
+                </g>
+
+                <!-- Node 2: Source IP -->
+                <g class="graph-node" data-node="ip" tabindex="0" role="button" aria-label="Quell-IP 198.51.100.42 prüfen">
+                  <circle class="node-ring" cx="505" cy="82" r="40" fill="#fff4ce" stroke="#b57600" stroke-width="2.5"/>
+                  <text x="505" y="77" text-anchor="middle" fill="#7a4b00" font-size="11.5" font-weight="700">Source IP</text>
+                  <text x="505" y="93" text-anchor="middle" fill="#323130" font-size="9.8">198.51.100.42</text>
+                  <text x="505" y="139" text-anchor="middle" fill="#7a4b00" font-size="10.5" font-weight="600">14 Fehlversuche</text>
+                </g>
+
+                <!-- Node 3: Country -->
+                <g class="graph-node" data-node="country" tabindex="0" role="button" aria-label="Land Brazil prüfen">
+                  <circle class="node-ring" cx="505" cy="266" r="40" fill="#fde7e9" stroke="#d83b01" stroke-width="2.5"/>
+                  <text x="505" y="261" text-anchor="middle" fill="#a4262c" font-size="11.5" font-weight="700">Country</text>
+                  <text x="505" y="277" text-anchor="middle" fill="#323130" font-size="10.5">Brazil</text>
+                  <text x="505" y="323" text-anchor="middle" fill="#a4262c" font-size="10.5" font-weight="700">Erstmals (90d)</text>
+                </g>
+
+                <!-- Node 4: Azure Resource -->
+                <g class="graph-node" data-node="resource" tabindex="0" role="button" aria-label="Azure Ressource rg-contoso-prod-kv prüfen">
+                  <circle class="node-ring" cx="115" cy="266" r="40" fill="#edf7ed" stroke="#107c10" stroke-width="2.5"/>
+                  <text x="115" y="261" text-anchor="middle" fill="#107c10" font-size="11.5" font-weight="700">Resource</text>
+                  <text x="115" y="277" text-anchor="middle" fill="#323130" font-size="9.8">prod-keyvault</text>
+                  <text x="115" y="323" text-anchor="middle" fill="#323130" font-size="10.5">Azure Key Vault</text>
+                </g>
+              </svg>
+              <div class="flex-row mt-8" style="justify-content:center;">
+                <button type="button" class="btn btn-sm" data-node-btn="user">User prüfen</button>
+                <button type="button" class="btn btn-sm" data-node-btn="ip">IP prüfen</button>
+                <button type="button" class="btn btn-sm" data-node-btn="country">Land prüfen</button>
+                <button type="button" class="btn btn-sm" data-node-btn="resource">Ressource prüfen</button>
+              </div>
+            </div>
+
+            <div class="entity-inspector" id="entity-inspector-panel" aria-live="polite">
+              <!-- Dynamically filled by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="blade-footer">
+          <button type="button" class="btn" data-jump-step="5">&larr; Zurück zu Schritt 5</button>
+          <button type="button" class="btn btn-primary" data-jump-step="7">Weiter zu Schritt 7: Response &amp; Verständnisfrage &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== STEP 7: RESPONSE & COMPREHENSION CHECK ==================== -->
+      <section class="blade step-view" id="step-7" aria-labelledby="h-step-7">
+        <div class="blade-header">
+          <div class="blade-title-group">
+            <div class="blade-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="#0078d4" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blade-kicker">Schritt 7 von 7 &middot; Automation Rule, Playbook &amp; Abschluss-Check</div>
+              <h1 id="h-step-7">Aktiven Angriff eindämmen &amp; Verständnis prüfen</h1>
+              <p class="blade-subtitle">
+                Die Untersuchung zeigt einen verdächtigen Anmeldeversuch auf ein privilegiertes Konto aus einem neuen Land. Triff die richtige <strong>Response</strong>-Entscheidung und löse zum Abschluss die kurze Verständnisfrage.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="blade-body">
+          <div class="rail-label">1. SOC-Reaktionsentscheidung (Response)</div>
+          <p class="mb-8"><strong>Wie reagiert Contoso in Microsoft Sentinel schnell und automatisiert auf diesen Vorfall?</strong></p>
+
+          <div class="choice-list" id="response-choices">
+            <button type="button" class="choice-card" data-resp-choice="playbook">
+              <span class="opt-letter">A</span>
+              <div>
+                <strong><code>Automation Rule</code> + <code>Playbook</code> (<code>Azure Logic Apps</code>) ausführen</strong>
+                <div class="muted">Bei Incident-Erstellung startet die Automation Rule ein Playbook: aktive Entra-ID-Sitzungen widerrufen, Kennwort-Reset/MFA erzwingen, Quell-IP blockieren und SOC benachrichtigen.</div>
+              </div>
+            </button>
+
+            <button type="button" class="choice-card" data-resp-choice="close">
+              <span class="opt-letter">B</span>
+              <div>
+                <strong>Incident direkt auf <code>Closed</code> setzen und im <code>Azure Activity Log</code> abwarten</strong>
+                <div class="muted">Da die Anmeldung fehlgeschlagen ist, besteht kein Handlungsbedarf &ndash; das Activity Log meldet automatisch alle künftigen Kontoübernahmen.</div>
+              </div>
+            </button>
+
+            <button type="button" class="choice-card" data-resp-choice="advisor">
+              <span class="opt-letter">C</span>
+              <div>
+                <strong>Auf eine Empfehlung in <code>Azure Advisor</code> warten</strong>
+                <div class="muted">Azure Advisor sperrt kompromittierte Benutzerkonten in Echtzeit, sobald ein UEBA-Alert ausgelöst wird.</div>
+              </div>
+            </button>
+          </div>
+
+          <div id="response-feedback" class="feedback-box" style="display:none;"></div>
+          <div id="playbook-exec-log" class="playbook-log" style="display:none;"></div>
+
+          <!-- Closing Short Comprehension Question -->
+          <div class="comprehension-card" id="comprehension-section">
+            <h2>
+              <span>Kurze Verständnisfrage (Abschluss-Check)</span>
+            </h2>
+            <p style="margin:0 0 10px;">
+              Angenommen, du sollst nächste Woche eine neue KQL-Abfrage für <code>BehaviorAnalytics</code> schreiben &ndash; diesmal für Anmeldungen aus einem Land, das <em>im gesamten Mandanten erstmals</em> auftritt &ndash; und kennst den genauen Spalten- bzw. Eigenschaftsnamen noch nicht. <strong>Wo schlägst du das Schema zuverlässig nach?</strong>
+            </p>
+
+            <div class="choice-list" id="quiz-choices">
+              <button type="button" class="choice-card" data-quiz-choice="A">
+                <span class="opt-letter">A</span>
+                <span>In <strong>Microsoft Defender for Cloud</strong> unter <code>Security alerts</code> die Feldliste der Tabelle <code>BehaviorAnalytics</code> öffnen.</span>
+              </button>
+              <button type="button" class="choice-card" data-quiz-choice="B">
+                <span class="opt-letter">B</span>
+                <span>Im <strong>Log Analytics Workspace</strong> unter <code>Logs</code> links im Bereich <code>Tables</code> die Tabelle <code>BehaviorAnalytics</code> aufklappen und per Beispielabfrage (<code>| take 10</code>) oder <code>| getschema</code> Spalten und <code>ActivityInsights</code> prüfen.</span>
+              </button>
+              <button type="button" class="choice-card" data-quiz-choice="C">
+                <span class="opt-letter">C</span>
+                <span>Im <strong>Azure Activity Log</strong> nach <code>FirstTimeConnection</code> filtern, um alle UEBA-Spaltennamen anzeigen zu lassen.</span>
+              </button>
+              <button type="button" class="choice-card" data-quiz-choice="D">
+                <span class="opt-letter">D</span>
+                <span>In <strong>Azure Advisor</strong> unter <em>Security</em> die KQL-Spaltendefinitionen von Microsoft Sentinel herunterladen.</span>
+              </button>
+            </div>
+
+            <div id="quiz-feedback" class="feedback-box" style="display:none;"></div>
+          </div>
+        </div>
+
+        <div class="blade-footer">
+          <button type="button" class="btn" data-jump-step="6">&larr; Zurück zu Schritt 6 (Investigation)</button>
+          <button type="button" class="btn btn-primary" data-jump-step="2">Frage 1 in Logs erneut üben</button>
+        </div>
+      </section>
+
+      <!-- ==================== OFFICIAL MICROSOFT LEARN SOURCES ==================== -->
+      <section class="blade" id="sources-section" aria-labelledby="h-sources">
+        <div class="blade-header" style="padding:13px 20px;">
+          <div>
+            <div class="blade-kicker">Verifizierte Dokumentation</div>
+            <h1 id="h-sources" style="font-size:16px;">Offizielle Microsoft Learn Quellen (SC-200 &middot; Frage 1)</h1>
+          </div>
+          <span class="muted">Externe Links öffnen in einem neuen Tab</span>
+        </div>
+        <div class="blade-body" style="padding:14px 20px 18px;">
+          <div class="sources-grid">
+            <a class="source-card" href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/behavioranalytics" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">Azure Monitor Logs Reference: BehaviorAnalytics</span>
+              <span class="source-desc">Offizielles Tabellenschema mit allen Spalten und Datentypen (u. a. <code>ActivityType</code>, <code>ActivityInsights</code>, <code>InvestigationPriority</code>).</span>
+              <span class="source-url">learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/behavioranalytics</span>
+            </a>
+
+            <a class="source-card" href="https://learn.microsoft.com/en-us/azure/sentinel/ueba-reference" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">Microsoft Sentinel UEBA Reference</span>
+              <span class="source-desc">Erklärt UEBA-Insights wie <code>FirstTimeUserConnectedFromCountry</code> (90-Tage-Baseline) und <code>UsersInsights</code>.</span>
+              <span class="source-url">learn.microsoft.com/en-us/azure/sentinel/ueba-reference</span>
+            </a>
+
+            <a class="source-card" href="https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">Log Analytics Tutorial: Query and Analyze Log Data</span>
+              <span class="source-desc">Nutzung des Log Analytics Workspace Abfragefensters (<code>Logs</code>) und des <code>Tables</code>-Bereichs.</span>
+              <span class="source-url">learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-tutorial</span>
+            </a>
+
+            <a class="source-card" href="https://learn.microsoft.com/en-us/azure/sentinel/create-analytics-rules" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">Create Scheduled Analytics Rules in Microsoft Sentinel</span>
+              <span class="source-desc">Erstellung geplanter Abfrageregeln, Query Scheduling, Entity Mapping und Incident Settings.</span>
+              <span class="source-url">learn.microsoft.com/en-us/azure/sentinel/create-analytics-rules</span>
+            </a>
+
+            <a class="source-card" href="https://learn.microsoft.com/en-us/azure/sentinel/investigate-incidents" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">Investigate Incidents with Microsoft Sentinel</span>
+              <span class="source-desc">Arbeiten mit dem Investigation Graph, Entitäten und UEBA-Kontext.</span>
+              <span class="source-url">learn.microsoft.com/en-us/azure/sentinel/investigate-incidents</span>
+            </a>
+
+            <a class="source-card" href="https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">Automate Threat Response with Automation Rules</span>
+              <span class="source-desc">Automatische Incident-Triage und Auslösen von Playbooks (Azure Logic Apps).</span>
+              <span class="source-url">learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules</span>
+            </a>
+
+            <a class="source-card" href="https://learn.microsoft.com/en-us/azure/sentinel/automation/automate-responses-with-playbooks" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">Automate Threat Response with Playbooks</span>
+              <span class="source-desc">Aufbau und Einsatz von Microsoft Sentinel Playbooks auf Basis von Azure Logic Apps.</span>
+              <span class="source-url">learn.microsoft.com/en-us/azure/sentinel/automation/automate-responses-with-playbooks</span>
+            </a>
+
+            <a class="source-card" href="https://learn.microsoft.com/en-us/kusto/query/getschema-operator" target="_blank" rel="noopener noreferrer">
+              <span class="source-title">KQL getschema Operator</span>
+              <span class="source-desc">Bonus-Befehl <code>BehaviorAnalytics | getschema</code> zur direkten Spalteninspektion im KQL-Editor.</span>
+              <span class="source-url">learn.microsoft.com/en-us/kusto/query/getschema-operator</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Case Study 1 Modal -->
+  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="case-modal-title">SC-200 Fallstudie 1 &middot; Contoso &amp; Fabrikam (Auszug für Frage 1)</strong>
+        <button type="button" class="btn btn-sm" id="btn-close-case">Schließen</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Ausgangslage:</strong> Contoso und Fabrikam nutzen getrennte Microsoft-Entra-ID-Mandanten (in der Prüfung noch als Azure AD bezeichnet). Contoso möchte Sicherheitsvorfälle zentral in Microsoft Sentinel bearbeiten.</p>
+        <p><strong>Relevante technische Anforderungen:</strong></p>
+        <ul>
+          <li>Fehlgeschlagene Anmeldungen an Azure-Ressourcen erkennen, wenn sich der Benutzer <strong>erstmals aus dem jeweiligen Land</strong> anzumelden versucht.</li>
+          <li>Aktive Angriffe mit Microsoft Sentinel schnell eindämmen.</li>
+        </ul>
+        <p><strong>Unvollständige Abfrage aus Fallstudie 1:</strong></p>
+        <pre class="mini-kql">BehaviorAnalytics
+<span class="kw">| where</span> ActivityType == <span class="str">"FailedLogOn"</span>
+<span class="kw">| where</span> <span class="blank">________</span> == True</pre>
+        <p class="mt-12"><strong>Prüfungsfrage 1:</strong> <em>Sie müssen die Abfrage für fehlgeschlagene Anmeldungen vervollständigen, um die technischen Anforderungen zu erfüllen. Wo finden Sie den Spaltennamen für die <code>where</code>-Klausel?</em></p>
+        <p class="muted">Hinweis: Alle Benutzer, IPs (RFC 5737 TEST-NET) und Ressourcen in dieser Simulation sind rein fiktive Demo-Daten.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= FICTIONAL TEST DATASET (RFC 5737 TEST-NET ONLY) ================= */
+      const FICTIONAL_LOGS = [
+        {
+          TimeGenerated: '2026-04-12T09:12:41Z',
+          UserPrincipalName: 'lena.hoffmann@contoso.example',
+          ActivityType: 'FailedLogOn',
+          ActionType: 'Sign-in to rg-contoso-prod-kv',
+          SourceIPAddress: '198.51.100.42',
+          SourceIPLocation: 'Brazil',
+          NativeTableName: 'SigninLogs',
+          InvestigationPriority: 8,
+          ActivityInsights: {
+            FirstTimeUserConnectedFromCountry: true,
+            CountryUncommonlyConnectedFromByUser: true,
+            CountryUncommonlyConnectedFromAmongPeers: true,
+            FirstTimeConnectionFromCountryObservedInTenant: false
+          },
+          UsersInsights: { BlastRadius: 'High', Country: 'Germany' }
+        },
+        {
+          TimeGenerated: '2026-04-12T08:54:10Z',
+          UserPrincipalName: 'max.weber@contoso.example',
+          ActivityType: 'FailedLogOn',
+          ActionType: 'Sign-in to Azure Resource Manager',
+          SourceIPAddress: '192.0.2.77',
+          SourceIPLocation: 'Singapore',
+          NativeTableName: 'SigninLogs',
+          InvestigationPriority: 7,
+          ActivityInsights: {
+            FirstTimeUserConnectedFromCountry: true,
+            CountryUncommonlyConnectedFromByUser: true,
+            CountryUncommonlyConnectedFromAmongPeers: false,
+            FirstTimeConnectionFromCountryObservedInTenant: true
+          },
+          UsersInsights: { BlastRadius: 'Medium', Country: 'Germany' }
+        },
+        {
+          TimeGenerated: '2026-04-12T08:31:04Z',
+          UserPrincipalName: 'max.weber@contoso.example',
+          ActivityType: 'FailedLogOn',
+          ActionType: 'Sign-in to Azure Portal (Typo)',
+          SourceIPAddress: '203.0.113.18',
+          SourceIPLocation: 'Germany',
+          NativeTableName: 'SigninLogs',
+          InvestigationPriority: 1,
+          ActivityInsights: {
+            FirstTimeUserConnectedFromCountry: false,
+            CountryUncommonlyConnectedFromByUser: false,
+            CountryUncommonlyConnectedFromAmongPeers: false,
+            FirstTimeConnectionFromCountryObservedInTenant: false
+          },
+          UsersInsights: { BlastRadius: 'Medium', Country: 'Germany' }
+        },
+        {
+          TimeGenerated: '2026-04-12T07:45:19Z',
+          UserPrincipalName: 'lena.hoffmann@contoso.example',
+          ActivityType: 'LogOn',
+          ActionType: 'Sign-in to Azure Portal',
+          SourceIPAddress: '198.51.100.91',
+          SourceIPLocation: 'Germany',
+          NativeTableName: 'SigninLogs',
+          InvestigationPriority: 0,
+          ActivityInsights: {
+            FirstTimeUserConnectedFromCountry: false,
+            CountryUncommonlyConnectedFromByUser: false,
+            CountryUncommonlyConnectedFromAmongPeers: false,
+            FirstTimeConnectionFromCountryObservedInTenant: false
+          },
+          UsersInsights: { BlastRadius: 'High', Country: 'Germany' }
+        },
+        {
+          TimeGenerated: '2026-04-12T07:10:02Z',
+          UserPrincipalName: 'sara.klein@contoso.example',
+          ActivityType: 'LogOn',
+          ActionType: 'Sign-in to Azure Portal',
+          SourceIPAddress: '203.0.113.55',
+          SourceIPLocation: 'Austria',
+          NativeTableName: 'SigninLogs',
+          InvestigationPriority: 0,
+          ActivityInsights: {
+            FirstTimeUserConnectedFromCountry: false,
+            CountryUncommonlyConnectedFromByUser: false,
+            CountryUncommonlyConnectedFromAmongPeers: false,
+            FirstTimeConnectionFromCountryObservedInTenant: false
+          },
+          UsersInsights: { BlastRadius: 'Low', Country: 'Austria' }
+        }
+      ];
+
+      /* Official verified BehaviorAnalytics schema columns */
+      const BA_SCHEMA = [
+        { name: 'TimeGenerated', type: 'datetime', ordinal: 0, clr: 'System.DateTime', info: 'UTC-Zeitstempel des ursprünglichen Ereignisses. Nicht geeignet für die Prüfung auf erstmalige Anmeldung aus einem Land.' },
+        { name: 'TimeProcessed', type: 'datetime', ordinal: 1, clr: 'System.DateTime', info: 'UTC-Zeitstempel der UEBA-Anreicherung durch Microsoft Sentinel.' },
+        { name: 'ActivityType', type: 'string', ordinal: 2, clr: 'System.String', info: 'Übergeordnete Aktivitätskategorie (z. B. "FailedLogOn" oder "LogOn"). Wird bereits in der ersten where-Klausel gefiltert.' },
+        { name: 'ActionType', type: 'string', ordinal: 3, clr: 'System.String', info: 'Normalisierter Name der konkreten Aktion (z. B. Anmeldung am Key Vault).' },
+        {
+          name: 'ActivityInsights',
+          type: 'dynamic',
+          ordinal: 4,
+          clr: 'System.Object',
+          info: 'JSON-Property-Bag mit dynamischen UEBA-Verhaltens-Insights! Klappe dieses Feld auf, um die länderspezifischen Wahrheitswerte (True/False) zu sehen.',
+          subkeys: [
+            {
+              key: 'ActivityInsights.FirstTimeUserConnectedFromCountry',
+              label: 'FirstTimeUserConnectedFromCountry',
+              type: 'bool · 90d',
+              correct: true,
+              info: 'Exakter Treffer! 90-Tage-Baseline: Gibt True zurück, wenn sich dieser Benutzer erstmals aus dem ermittelten Land der Quell-IP verbindet.'
+            },
+            {
+              key: 'ActivityInsights.CountryUncommonlyConnectedFromByUser',
+              label: 'CountryUncommonlyConnectedFromByUser',
+              type: 'bool · 10d',
+              correct: false,
+              info: 'Knapp daneben: Prüft nur, ob das Land in den letzten 10 Tagen für den Benutzer „ungewöhnlich“ war – nicht, ob er sich erstmals (90 Tage) von dort anmeldet.'
+            },
+            {
+              key: 'ActivityInsights.FirstTimeConnectionFromCountryObservedInTenant',
+              label: 'FirstTimeConnectionFromCountryObservedInTenant',
+              type: 'bool · 90d',
+              correct: false,
+              info: 'Nicht ganz passend: Prüft, ob das Land erstmals im gesamten Mandanten (Tenant) gesehen wurde – die Anforderung bezieht sich aber auf den jeweiligen Benutzer.'
+            },
+            {
+              key: 'ActivityInsights.CountryUncommonlyConnectedFromAmongPeers',
+              label: 'CountryUncommonlyConnectedFromAmongPeers',
+              type: 'bool · 90d',
+              correct: false,
+              info: 'Vergleicht das Land mit der Peer-Gruppe (Kollegen), prüft aber nicht, ob dieser einzelne Benutzer sich erstmals aus dem Land anmeldet.'
+            }
+          ]
+        },
+        { name: 'UsersInsights', type: 'dynamic', ordinal: 5, clr: 'System.Object', info: 'Identitäts- und Risikokontext aus Microsoft Entra ID (z. B. BlastRadius: High/Medium/Low, Standard-Country). Enthält aber nicht die Anomalie-Prüfung für die aktuelle Anmeldung.' },
+        { name: 'DevicesInsights', type: 'dynamic', ordinal: 6, clr: 'System.Object', info: 'Gerätemetadaten und Geräte-Insights.' },
+        { name: 'UserPrincipalName', type: 'string', ordinal: 7, clr: 'System.String', info: 'UPN des Benutzers (z. B. lena.hoffmann@contoso.example). Wichtig später für das Entity Mapping in der Analyseregel.' },
+        { name: 'SourceIPAddress', type: 'string', ordinal: 8, clr: 'System.String', info: 'Quell-IP-Adresse des Anmeldeversuchs. Wichtig später für das IP Entity Mapping.' },
+        { name: 'SourceIPLocation', type: 'string', ordinal: 9, clr: 'System.String', info: 'Enthält nur den Ländernamen als Text (z. B. "Brazil"), aber keinen Wahrheitswert (true/false), ob das Land für den Benutzer neu ist!' },
+        { name: 'NativeTableName', type: 'string', ordinal: 10, clr: 'System.String', info: 'Ursprungstabelle des Rohereignisses (z. B. SigninLogs oder AzureActivity).' },
+        { name: 'InvestigationPriority', type: 'int', ordinal: 11, clr: 'System.Int32', info: 'UEBA-Anomalie-Score von 0 (unauffällig) bis 10 (hochgradig auffällig).' }
+      ];
+
+      /* Investigation Graph Node Details */
+      const GRAPH_NODES = {
+        incident: {
+          title: 'Incident INC-4021',
+          badge: 'Primary Incident',
+          badgeClass: 'high',
+          summary: 'Gruppierter Vorfall aus der Scheduled Query Rule „UEBA - Failed Sign-In from First-Time Country“.',
+          fields: [
+            ['MITRE ATT&CK', 'Initial Access / Credential Access'],
+            ['Ausgelöste Alerts', '2 Alerts (Lena Hoffmann, Max Weber)'],
+            ['Zieltabelle', 'BehaviorAnalytics → SecurityAlert'],
+            ['Nächster Schritt', 'Alle 4 verbundenen Entitäten prüfen']
+          ],
+          score: null
+        },
+        user: {
+          title: 'lena.hoffmann@contoso.example',
+          badge: 'Account Entity · BlastRadius: High',
+          badgeClass: 'high',
+          summary: 'Cloud Architect mit administrativen Rechten auf Produktiv-Ressourcen. Normales Anmeldeland der letzten 90 Tage: Germany.',
+          fields: [
+            ['Rolle (Entra ID)', 'Cloud Architect / Key Vault Contributor'],
+            ['BlastRadius (UsersInsights)', 'High (hohe Auswirkung bei Kompromittierung)'],
+            ['Standard-Land (90 Tage)', 'Germany'],
+            ['UEBA InvestigationPriority', '8 / 10 (kritische Abweichung)']
+          ],
+          score: 80
+        },
+        ip: {
+          title: '198.51.100.42',
+          badge: 'IP Entity (RFC 5737 TEST-NET-2)',
+          badgeClass: 'warn',
+          summary: 'Fiktive externe IP-Adresse mit 14 fehlgeschlagenen Anmeldeversuchen innerhalb von 6 Minuten gegen das Konto von Lena Hoffmann.',
+          fields: [
+            ['Geo-Location', 'Brazil (nicht in Contoso-Standorten)'],
+            ['Aktivität', '14× FailedLogOn in 6 Minuten'],
+            ['Vertrauenswürdiger Standort?', 'Nein (kein Unternehmens-VPN)'],
+            ['Ursprungsprotokoll', 'SigninLogs → BehaviorAnalytics']
+          ],
+          score: 75
+        },
+        country: {
+          title: 'Brazil (Geo-Anomalie)',
+          badge: 'FirstTimeUserConnectedFromCountry: True',
+          badgeClass: 'high',
+          summary: 'In den letzten 90 Tagen wurde keine Verbindung dieses Benutzers aus Brasilien beobachtet. Kein genehmigter Reiseantrag vorhanden.',
+          fields: [
+            ['ActivityInsights-Flag', 'FirstTimeUserConnectedFromCountry == true'],
+            ['UEBA-Baseline', '90 Tage (dynamische Benutzer-Baseline)'],
+            ['Peer-Vergleich', 'CountryUncommonlyConnectedFromAmongPeers: true'],
+            ['Bewertung', 'Starker Hinweis auf Credential-Stuffing / Password Spray']
+          ],
+          score: 85
+        },
+        resource: {
+          title: 'rg-contoso-prod-kv (Azure Key Vault)',
+          badge: 'Target Azure Resource',
+          badgeClass: 'info',
+          summary: 'Ziel der fehlgeschlagenen Azure-Anmeldung war der Zugriff über Azure Resource Manager auf den Produktiv-Key-Vault von Contoso.',
+          fields: [
+            ['Ressourcentyp', 'Azure Key Vault (fiktiv)'],
+            ['Abonnement', 'sub-contoso-demo-001'],
+            ['Schutzbedarf', 'Hoch (enthält Geheimnisse & Zertifikate)'],
+            ['Ergebnis bisher', 'Zugriff abgelehnt (FailedLogOn) – sofortige Eindämmung nötig']
+          ],
+          score: null
+        }
+      };
+
+      const STEP_NAMES = {
+        1: 'Data Connector',
+        2: 'Logs (Frage 1)',
+        3: 'Analytics Rule',
+        4: 'Alert',
+        5: 'Incident',
+        6: 'Investigation',
+        7: 'Response'
+      };
+
+      /* ================= APPLICATION STATE ================= */
+      const state = {
+        currentStep: 1,
+        completedSteps: new Set(),
+        connectors: {
+          entra: true,
+          activity: false,
+          ueba: false
+        },
+        examOptionSelected: null,
+        baExpanded: true,
+        insightsExpanded: true,
+        selectedColumn: '',
+        kqlSolved: false,
+        ruleSeverity: 'High',
+        alertChecked: false,
+        incidentTriaged: false,
+        inspectedNodes: new Set(['user']),
+        responseSolved: false,
+        quizSolved: false
+      };
+
+      /* ================= HELPERS ================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function markStepCompleted(stepNum) {
+        state.completedSteps.add(stepNum);
+        updateProgressUI();
+      }
+
+      function updateProgressUI() {
+        const count = state.completedSteps.size;
+        document.getElementById('progress-label').textContent = count + ' / 7 Schritte';
+        document.getElementById('progress-fill').style.width = Math.round((count / 7) * 100) + '%';
+
+        const hint = document.getElementById('progress-hint');
+        if (count === 7) {
+          hint.textContent = 'Alle 7 Schritte abgeschlossen! SC-200 Frage 1 vollständig gemeistert.';
+        } else if (state.completedSteps.has(2)) {
+          hint.textContent = 'Frage 1 (Logs & Schema) gelöst – durchlaufe jetzt die restliche Pipeline!';
+        } else {
+          hint.textContent = 'Klicke oben jeden Schritt an oder arbeite dich von 1 bis 7 durch.';
+        }
+
+        document.querySelectorAll('#pipeline-stepper .step-pill').forEach(function (btn) {
+          const s = Number(btn.dataset.step);
+          btn.classList.toggle('active', s === state.currentStep);
+          btn.classList.toggle('completed', state.completedSteps.has(s));
+          const numEl = btn.querySelector('.step-num');
+          numEl.textContent = state.completedSteps.has(s) && s !== state.currentStep ? '✓' : String(s);
+        });
+      }
+
+      function goToStep(stepNum) {
+        state.currentStep = stepNum;
+        document.querySelectorAll('.step-view').forEach(function (sec) {
+          sec.classList.toggle('active', sec.id === 'step-' + stepNum);
+        });
+        document.getElementById('topbar-view-name').textContent = STEP_NAMES[stepNum] || '';
+        updateProgressUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ================= STEP 1: DATA CONNECTORS & UEBA ================= */
+      function renderConnectors() {
+        const c = state.connectors;
+
+        const setCard = function (cardId, chipId, btnId, active, onLabel, offLabel, btnOnText, btnOffText) {
+          const card = document.getElementById(cardId);
+          const chip = document.getElementById(chipId);
+          const btn = document.getElementById(btnId);
+          card.classList.toggle('connected', active);
+          chip.className = 'status-chip ' + (active ? 'on' : 'off');
+          chip.textContent = active ? onLabel : offLabel;
+          btn.textContent = active ? btnOnText : btnOffText;
+          btn.className = active ? 'btn btn-sm' : 'btn btn-primary btn-sm';
+        };
+
+        setCard('card-conn-entra', 'chip-entra', 'btn-toggle-entra', c.entra, 'Verbunden', 'Nicht verbunden', 'Verbindung trennen', 'Connector aktivieren');
+        setCard('card-conn-activity', 'chip-activity', 'btn-toggle-activity', c.activity, 'Verbunden', 'Nicht verbunden', 'Verbindung trennen', 'Connector aktivieren');
+        setCard('card-conn-ueba', 'chip-ueba', 'btn-toggle-ueba', c.ueba, 'Aktiv', 'Deaktiviert', 'UEBA deaktivieren', 'UEBA aktivieren');
+
+        // Update flow diagram
+        const hasAnySource = c.entra || c.activity;
+        const flowSources = document.getElementById('flow-sources');
+        const flowUeba = document.getElementById('flow-ueba');
+        const flowTarget = document.getElementById('flow-target');
+        const a1 = document.getElementById('flow-arrow-1');
+        const a2 = document.getElementById('flow-arrow-2');
+
+        flowSources.classList.toggle('lit', hasAnySource);
+        document.getElementById('flow-sources-meta').innerHTML =
+          '<code>SigninLogs</code> (' + (c.entra ? 'aktiv' : 'inaktiv') + '), ' +
+          '<code>AzureActivity</code> (' + (c.activity ? 'aktiv' : 'inaktiv') + ')';
+
+        const uebaReady = c.ueba && c.entra && c.activity;
+        flowUeba.classList.toggle('lit', c.ueba && hasAnySource);
+        a1.classList.toggle('lit', c.ueba && hasAnySource);
+        a2.classList.toggle('lit', uebaReady);
+        flowTarget.classList.toggle('lit-green', uebaReady);
+
+        document.getElementById('flow-ueba-meta').innerHTML = c.ueba
+          ? 'Aktiv: Synchronisiert <code>IdentityInfo</code> und berechnet 10&ndash;180-Tage-Baselines (u. a. 90-Tage-Länder-Baseline).'
+          : 'Wartet auf Aktivierung von Entity Behavior Analytics (<code>IdentityInfo</code> + 90-Tage-Baseline).';
+
+        document.getElementById('flow-target-meta').innerHTML = uebaReady
+          ? '<strong>Bereit!</strong> Angereicherte Ereignisse mit <code>ActivityInsights</code> und <code>InvestigationPriority</code> fließen jetzt in <code>BehaviorAnalytics</code>.'
+          : 'Erfordert aktive Datenquellen (<code>Microsoft Entra ID</code> + <code>Azure Activity</code>) sowie aktiviertes <strong>UEBA</strong>.';
+
+        const fb = document.getElementById('step1-feedback');
+        if (uebaReady) {
+          fb.className = 'feedback-box success';
+          fb.innerHTML = '<div class="fb-title">Perfekt! Datenfluss in <code>BehaviorAnalytics</code> ist aktiv</div>' +
+            '<strong>Microsoft Entra ID</strong> (<code>SigninLogs</code>) und <strong>Azure Activity</strong> (<code>AzureActivity</code>) liefern jetzt Rohdaten, die <strong>Sentinel UEBA</strong> gegen dynamische Baselines auswertet und in <code>BehaviorAnalytics</code> schreibt. Weiter geht es mit Schritt 2 (<strong>Logs</strong>) für die eigentliche SC-200 Frage 1!';
+          markStepCompleted(1);
+        } else if (c.ueba && (!c.entra || !c.activity)) {
+          fb.className = 'feedback-box warn';
+          fb.innerHTML = '<div class="fb-title">Hinweis: Noch nicht alle Rohdatenquellen verbunden</div>' +
+            'UEBA ist zwar eingeschaltet, benötigt für unser Szenario aber sowohl <code>Microsoft Entra ID</code> (<code>SigninLogs</code>) als auch <code>Azure Activity</code> (<code>AzureActivity</code>), damit fehlgeschlagene Anmeldungen an Azure-Ressourcen vollständig analysiert werden.';
+        } else {
+          fb.className = 'feedback-box';
+          fb.innerHTML = '<div class="fb-title">Aufgabe in Schritt 1</div>' +
+            'Aktiviere alle drei Bausteine (<strong>Microsoft Entra ID</strong>, <strong>Azure Activity</strong> und <strong>Sentinel UEBA</strong>), um die Tabelle <code>BehaviorAnalytics</code> im Workspace <code>law-contoso-sec-demo</code> zu befüllen.';
+        }
+      }
+
+      document.getElementById('btn-toggle-entra').addEventListener('click', function () {
+        state.connectors.entra = !state.connectors.entra;
+        renderConnectors();
+      });
+
+      document.getElementById('btn-toggle-activity').addEventListener('click', function () {
+        state.connectors.activity = !state.connectors.activity;
+        renderConnectors();
+      });
+
+      document.getElementById('btn-toggle-ueba').addEventListener('click', function () {
+        if (!state.connectors.ueba && !state.connectors.entra && !state.connectors.activity) {
+          const fb = document.getElementById('step1-feedback');
+          fb.className = 'feedback-box error';
+          fb.innerHTML = '<div class="fb-title">Zuerst mindestens eine Datenquelle verbinden</div>' +
+            'Ohne angebundene Log-Connectoren (<code>Microsoft Entra ID</code> / <code>Azure Activity</code>) hat die UEBA-Engine keine Ereignisse zum Analysieren. Verbinde zuerst die Datenquellen.';
+          return;
+        }
+        state.connectors.ueba = !state.connectors.ueba;
+        renderConnectors();
+      });
+
+      document.getElementById('btn-enable-all-connectors').addEventListener('click', function () {
+        state.connectors.entra = true;
+        state.connectors.activity = true;
+        state.connectors.ueba = true;
+        renderConnectors();
+      });
+
+      /* ================= STEP 2: CORE EXAM QUESTION (A/B/C/D + LOGS) ================= */
+      const OPTION_FEEDBACK = {
+        A: {
+          cls: 'error',
+          title: 'Falsch (Option A) – Sicherheitswarnungen in Azure Security Center (heute: Microsoft Defender for Cloud)',
+          body: 'In den <code>Security alerts</code> von Azure Security Center (heute <strong>Microsoft Defender for Cloud</strong>) siehst du bereits erzeugte Sicherheitswarnungen für Cloud-Workloads (diese landen bei Anbindung an Sentinel in der Tabelle <code>SecurityAlert</code>). Du findest dort <strong>keinen</strong> Schema-Browser und keine Spaltennamen der UEBA-Tabelle <code>BehaviorAnalytics</code>.'
+        },
+        B: {
+          cls: 'error',
+          title: 'Falsch (Option B) – Aktivitätsprotokoll in Azure (Azure Activity Log)',
+          body: 'Das <code>Azure Activity Log</code> protokolliert Verwaltungsvorgänge auf der Steuerungsebene (ARM Control Plane) eines Abonnements (90 Tage Aufbewahrung, exportierbar in <code>AzureActivity</code>). Es bietet kein KQL-Abfragefenster und zeigt nicht das Tabellenschema von <code>BehaviorAnalytics</code>.'
+        },
+        C: {
+          cls: 'error',
+          title: 'Falsch (Option C) – Azure Advisor',
+          body: '<code>Azure Advisor</code> ist ein Cloud-Optimierungsberater für Best-Practice-Empfehlungen (Kosten, Sicherheit, Zuverlässigkeit, Leistung, Betriebsqualität). Er ist keine Log-Analyse-Engine und zeigt keinerlei KQL-Tabellenschemata.'
+        },
+        D: {
+          cls: 'success',
+          title: 'Richtig (Option D) – Abfragefenster des Log Analytics-Arbeitsbereichs!',
+          body: 'Genau richtig! Im Abfragefenster (<code>Logs</code>) des <code>Log Analytics Workspace</code> (<code>law-contoso-sec-demo</code>) klappst du links im Bereich <code>Tables</code> die Tabelle <code>BehaviorAnalytics</code> auf, prüfst Spaltennamen, Datentypen und Beispielwerte (oder nutzt <code>| getschema</code>) und vervollständigst direkt deine KQL-Abfrage. Probiere es unten live aus!'
+        }
+      };
+
+      function selectExamOption(opt) {
+        state.examOptionSelected = opt;
+
+        ['A', 'B', 'C', 'D'].forEach(function (letter) {
+          const btn = document.getElementById('opt-btn-' + letter);
+          const chip = document.getElementById('opt-chip-' + letter);
+          const subview = document.getElementById('subview-' + letter);
+          btn.classList.remove('selected-wrong', 'selected-right');
+          subview.style.display = letter === opt ? 'block' : 'none';
+
+          if (letter === opt) {
+            if (letter === 'D') {
+              btn.classList.add('selected-right');
+              chip.className = 'status-chip on';
+              chip.textContent = 'Richtig';
+            } else {
+              btn.classList.add('selected-wrong');
+              chip.className = 'status-chip high';
+              chip.textContent = 'Falsch';
+            }
+          } else {
+            chip.className = 'status-chip off';
+            chip.textContent = 'Testen';
+          }
+        });
+
+        const info = OPTION_FEEDBACK[opt];
+        const fb = document.getElementById('exam-opt-feedback');
+        fb.className = 'feedback-box ' + info.cls;
+        fb.innerHTML = '<div class="fb-title">' + info.title + '</div>' + info.body;
+      }
+
+      document.querySelectorAll('[data-exam-opt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectExamOption(btn.dataset.examOpt);
+        });
+      });
+
+      /* Schema Explorer Rendering in Log Analytics Logs Window */
+      function renderSchemaTree(filterText) {
+        const list = document.getElementById('ba-columns-list');
+        const q = (filterText || '').trim().toLowerCase();
+
+        if (!state.baExpanded) {
+          list.style.display = 'none';
+          document.getElementById('ba-caret').innerHTML = '&#9656;';
+          return;
+        }
+        list.style.display = 'block';
+        document.getElementById('ba-caret').innerHTML = '&#9662;';
+
+        let html = '';
+        BA_SCHEMA.forEach(function (col) {
+          const matchMain = !q || col.name.toLowerCase().includes(q) || col.type.toLowerCase().includes(q);
+          const matchingSub = col.subkeys
+            ? col.subkeys.filter(function (sk) { return !q || sk.label.toLowerCase().includes(q); })
+            : [];
+
+          if (!matchMain && matchingSub.length === 0) return;
+
+          const isSelected = state.selectedColumn === col.name;
+          const colStateCls = isSelected
+            ? (col.name === 'SourceIPLocation' ? ' col-wrong' : ' col-info')
+            : '';
+          html += '<li>';
+          html += '<button type="button" class="tree-col-btn' + colStateCls + '" data-col-name="' + escapeHtml(col.name) + '">';
+          html += '<span>' + (col.subkeys ? (state.insightsExpanded ? '&#9662; ' : '&#9656; ') : '') + escapeHtml(col.name) + '</span>';
+          html += '<span class="col-type">' + escapeHtml(col.type) + '</span>';
+          html += '</button>';
+
+          if (col.subkeys && (state.insightsExpanded || q.length > 0)) {
+            html += '<ul class="tree-subkeys">';
+            html += '<li class="tree-subkey-hint">JSON-Eigenschaften in ActivityInsights:</li>';
+            (q ? matchingSub : col.subkeys).forEach(function (sk) {
+              let cls = 'tree-col-btn';
+              if (state.selectedColumn === sk.key) {
+                cls += sk.correct ? ' col-selected' : ' col-wrong';
+              }
+              const readableLabel = escapeHtml(sk.label).replace(/([a-z])([A-Z])/g, '$1<wbr>$2');
+              html += '<li><button type="button" class="' + cls + '" data-subkey="' + escapeHtml(sk.key) + '">';
+              html += '<span class="subkey-label">' + readableLabel + '</span>';
+              html += '<span class="col-type">' + escapeHtml(sk.type) + '</span>';
+              html += '</button></li>';
+            });
+            html += '</ul>';
+          }
+          html += '</li>';
+        });
+
+        list.innerHTML = html || '<li class="muted" style="padding:6px;">Keine passenden Spalten gefunden.</li>';
+      }
+
+      document.getElementById('btn-expand-ba').addEventListener('click', function () {
+        state.baExpanded = !state.baExpanded;
+        this.setAttribute('aria-expanded', String(state.baExpanded));
+        renderSchemaTree(document.getElementById('schema-search').value);
+      });
+
+      document.getElementById('schema-search').addEventListener('input', function () {
+        state.baExpanded = true;
+        renderSchemaTree(this.value);
+      });
+
+      document.querySelectorAll('[data-other-table]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tbl = btn.dataset.otherTable;
+          const fb = document.getElementById('schema-col-feedback');
+          fb.className = 'feedback-box warn';
+          fb.innerHTML = '<div class="fb-title">Andere Tabelle gewählt: <code>' + escapeHtml(tbl) + '</code></div>' +
+            'Die Fallstudien-Abfrage beginnt mit <code>BehaviorAnalytics</code>. Klappe oben die Tabelle <code>BehaviorAnalytics</code> auf, um die dort vorhandenen Spalten und das Feld <code>ActivityInsights</code> zu untersuchen.';
+        });
+      });
+
+      function handleColumnSelection(keyOrCol) {
+        state.selectedColumn = keyOrCol;
+        const selectEl = document.getElementById('kql-column-select');
+        const fb = document.getElementById('schema-col-feedback');
+
+        // Check subkeys first
+        const aiCol = BA_SCHEMA.find(function (c) { return c.name === 'ActivityInsights'; });
+        const subMatch = aiCol.subkeys.find(function (sk) { return sk.key === keyOrCol; });
+
+        if (subMatch) {
+          // Sync dropdown if option exists
+          const optionExists = Array.from(selectEl.options).some(function (o) { return o.value === keyOrCol; });
+          if (optionExists) selectEl.value = keyOrCol;
+          selectEl.classList.toggle('solved', subMatch.correct);
+
+          fb.className = 'feedback-box ' + (subMatch.correct ? 'success' : 'error');
+          fb.innerHTML = '<div class="fb-title">' +
+            (subMatch.correct ? 'Richtige Eigenschaft eingefügt: ' : 'Nicht ganz passend: ') +
+            '<code>' + escapeHtml(subMatch.key) + '</code></div>' +
+            subMatch.info +
+            (subMatch.correct ? ' Klicke jetzt auf <strong>&#9654; Run (Ausführen)</strong>, um die KQL-Abfrage auf die Contoso-Testdaten anzuwenden!' : '');
+        } else {
+          const colMatch = BA_SCHEMA.find(function (c) { return c.name === keyOrCol; });
+          if (colMatch && colMatch.name === 'ActivityInsights') {
+            state.insightsExpanded = !state.insightsExpanded;
+            fb.className = 'feedback-box';
+            fb.innerHTML = '<div class="fb-title"><code>ActivityInsights</code> (<code>dynamic</code>)</div>' + colMatch.info;
+          } else if (colMatch) {
+            const optionExists = Array.from(selectEl.options).some(function (o) { return o.value === keyOrCol; });
+            if (optionExists) selectEl.value = keyOrCol;
+            selectEl.classList.toggle('solved', selectEl.value === 'ActivityInsights.FirstTimeUserConnectedFromCountry');
+            fb.className = 'feedback-box warn';
+            fb.innerHTML = '<div class="fb-title">Spalte geprüft: <code>' + escapeHtml(colMatch.name) + '</code> (<code>' + escapeHtml(colMatch.type) + '</code>)</div>' + colMatch.info;
+          } else if (keyOrCol === 'UsersInsights.BlastRadius') {
+            selectEl.classList.toggle('solved', selectEl.value === 'ActivityInsights.FirstTimeUserConnectedFromCountry');
+            fb.className = 'feedback-box error';
+            fb.innerHTML = '<div class="fb-title">Falsch: <code>UsersInsights.BlastRadius</code></div>' +
+              '<code>BlastRadius</code> bewertet die potenzielle Auswirkung einer Kontokompromittierung (<code>Low</code>/<code>Medium</code>/<code>High</code>), nicht ob eine Anmeldung erstmals aus einem bestimmten Land kommt.';
+          }
+        }
+        renderSchemaTree(document.getElementById('schema-search').value);
+      }
+
+      document.getElementById('ba-columns-list').addEventListener('click', function (e) {
+        const subBtn = e.target.closest('[data-subkey]');
+        if (subBtn) {
+          handleColumnSelection(subBtn.dataset.subkey);
+          return;
+        }
+        const colBtn = e.target.closest('[data-col-name]');
+        if (colBtn) {
+          handleColumnSelection(colBtn.dataset.colName);
+        }
+      });
+
+      document.getElementById('kql-column-select').addEventListener('change', function () {
+        if (this.value) {
+          handleColumnSelection(this.value);
+        }
+      });
+
+      function renderLogResultsTable(rows, titleText) {
+        document.getElementById('results-heading').textContent = titleText;
+        document.getElementById('results-count').textContent = rows.length + (rows.length === 1 ? ' Zeile' : ' Zeilen');
+
+        if (rows.length === 0) {
+          document.getElementById('kql-results-container').innerHTML =
+            '<p class="muted">Keine passenden Datensätze für diesen Filter gefunden.</p>';
+          return;
+        }
+
+        let html = '<table class="portal-table"><thead><tr>' +
+          '<th>TimeGenerated</th><th>UserPrincipalName</th><th>ActivityType</th>' +
+          '<th>SourceIPAddress</th><th>SourceIPLocation</th><th>Priority</th><th>ActivityInsights</th>' +
+          '</tr></thead><tbody>';
+
+        rows.forEach(function (r) {
+          const prioCls = r.InvestigationPriority >= 7 ? 'high' : (r.InvestigationPriority >= 3 ? 'warn' : 'off');
+          const tsParts = r.TimeGenerated.split('T');
+          const tsFormatted = tsParts.length === 2
+            ? escapeHtml(tsParts[0]) + '<br>' + escapeHtml(tsParts[1])
+            : escapeHtml(r.TimeGenerated);
+          const upnFormatted = escapeHtml(r.UserPrincipalName).replace('@', '<wbr>@');
+          html += '<tr>' +
+            '<td title="' + escapeHtml(r.TimeGenerated) + '"><code>' + tsFormatted + '</code></td>' +
+            '<td><code>' + upnFormatted + '</code></td>' +
+            '<td><code>' + escapeHtml(r.ActivityType) + '</code></td>' +
+            '<td><code>' + escapeHtml(r.SourceIPAddress) + '</code></td>' +
+            '<td><strong>' + escapeHtml(r.SourceIPLocation) + '</strong></td>' +
+            '<td><span class="status-chip ' + prioCls + '">' + r.InvestigationPriority + '/10</span></td>' +
+            '<td><details><summary style="cursor:pointer;" title="Klicken für komplettes ActivityInsights-JSON"><code>FirstTime: ' +
+            String(r.ActivityInsights.FirstTimeUserConnectedFromCountry) +
+            '</code></summary><pre class="json-preview">' +
+            escapeHtml(JSON.stringify(r.ActivityInsights, null, 2)) +
+            '</pre></details></td>' +
+            '</tr>';
+        });
+
+        html += '</tbody></table>';
+        document.getElementById('kql-results-container').innerHTML = html;
+      }
+
+      document.getElementById('btn-run-kql').addEventListener('click', function () {
+        const chosen = document.getElementById('kql-column-select').value;
+        const fb = document.getElementById('schema-col-feedback');
+
+        if (!chosen) {
+          fb.className = 'feedback-box error';
+          fb.innerHTML = '<div class="fb-title">KQL-Syntaxfehler: Platzhalter noch leer</div>' +
+            'Bitte wähle zuerst links im <code>Tables</code>-Bereich (unter <code>BehaviorAnalytics &rarr; ActivityInsights</code>) oder im KQL-Dropdown die passende Eigenschaft für die zweite <code>where</code>-Klausel.';
+          return;
+        }
+
+        if (chosen === 'ActivityInsights.FirstTimeUserConnectedFromCountry') {
+          const matches = FICTIONAL_LOGS.filter(function (r) {
+            return r.ActivityType === 'FailedLogOn' && r.ActivityInsights.FirstTimeUserConnectedFromCountry === true;
+          });
+          renderLogResultsTable(matches, 'Results: BehaviorAnalytics (vervollständigte KQL-Abfrage)');
+          fb.className = 'feedback-box success';
+          fb.innerHTML = '<div class="fb-title">Abfrage erfolgreich ausgeführt! 2 verdächtige Anmeldungen erkannt</div>' +
+            'Die Abfrage filtert präzise auf fehlgeschlagene Anmeldungen (<code>FailedLogOn</code>), bei denen sich der Benutzer laut 90-Tage-UEBA-Baseline erstmals aus dem jeweiligen Land anmeldet (<code>lena.hoffmann@contoso.example</code> aus <strong>Brazil</strong> und <code>max.weber@contoso.example</code> aus <strong>Singapore</strong>). Normale Fehlversuche aus dem Heimatland (<code>Germany</code>) werden sauber ausgefiltert!';
+          state.kqlSolved = true;
+          markStepCompleted(2);
+        } else if (chosen === 'ActivityInsights.FirstTimeConnectionFromCountryObservedInTenant') {
+          const matches = FICTIONAL_LOGS.filter(function (r) {
+            return r.ActivityType === 'FailedLogOn' && r.ActivityInsights.FirstTimeConnectionFromCountryObservedInTenant === true;
+          });
+          renderLogResultsTable(matches, 'Results: Nur Mandanten-erstmaliges Land (unvollständig)');
+          fb.className = 'feedback-box warn';
+          fb.innerHTML = '<div class="fb-title">Achtung: Wichtigen Treffer verpasst!</div>' +
+            'Diese Abfrage findet nur 1 Zeile (Max Weber aus Singapore), übersieht aber <strong>Lena Hoffmann aus Brazil</strong>, weil ein anderer Mitarbeiter früher schon einmal aus Brasilien verbunden war. Gesucht ist aber <em>erstmals für den jeweiligen Benutzer</em> (<code>FirstTimeUserConnectedFromCountry</code>)!';
+        } else if (chosen === 'ActivityInsights.CountryUncommonlyConnectedFromByUser') {
+          const matches = FICTIONAL_LOGS.filter(function (r) {
+            return r.ActivityType === 'FailedLogOn' && r.ActivityInsights.CountryUncommonlyConnectedFromByUser === true;
+          });
+          renderLogResultsTable(matches, 'Results: 10-Tage-Baseline (CountryUncommonlyConnectedFromByUser)');
+          fb.className = 'feedback-box warn';
+          fb.innerHTML = '<div class="fb-title">Fast – aber falsche Baseline!</div>' +
+            '<code>CountryUncommonlyConnectedFromByUser</code> prüft nur eine 10-Tage-Historie („ungewöhnlich“), nicht „erstmals“ (90 Tage). Verwende für die technische Anforderung <code>ActivityInsights.FirstTimeUserConnectedFromCountry</code>.';
+        } else if (chosen === 'ActivityInsights.CountryUncommonlyConnectedFromAmongPeers') {
+          const matches = FICTIONAL_LOGS.filter(function (r) {
+            return r.ActivityType === 'FailedLogOn' && r.ActivityInsights.CountryUncommonlyConnectedFromAmongPeers === true;
+          });
+          renderLogResultsTable(matches, 'Results: Peer-Vergleich (CountryUncommonlyConnectedFromAmongPeers)');
+          fb.className = 'feedback-box warn';
+          fb.innerHTML = '<div class="fb-title">Achtung: Treffer verpasst (Peer-Vergleich statt Benutzer-Erstmaligkeit)!</div>' +
+            'Diese Abfrage findet nur 1 Zeile (<strong>Lena Hoffmann</strong> aus Brazil), übersieht aber <strong>Max Weber aus Singapore</strong>, weil Kollegen (Peers) zuvor bereits aus Singapur verbunden waren. Gesucht ist aber, ob sich der <em>einzelne Benutzer erstmals</em> aus dem Land anmeldet (<code>ActivityInsights.FirstTimeUserConnectedFromCountry</code>)!';
+        } else {
+          renderLogResultsTable([], 'Results: Typ-Konflikt oder falscher Filter');
+          fb.className = 'feedback-box error';
+          fb.innerHTML = '<div class="fb-title">Kein gültiger Wahrheitswert-Vergleich (<code>== true</code>)</div>' +
+            '<code>' + escapeHtml(chosen) + '</code> liefert keinen passenden booleschen Wert für „erstmals aus dem jeweiligen Land“. Schaue links im <code>Tables</code>-Bereich in <code>ActivityInsights (dynamic)</code> nach <code>FirstTimeUserConnectedFromCountry</code>.';
+        }
+      });
+
+      document.getElementById('btn-run-getschema').addEventListener('click', function () {
+        document.getElementById('results-heading').textContent = 'Results: BehaviorAnalytics | getschema (KQL-Bonus-Tipp)';
+        document.getElementById('results-count').textContent = BA_SCHEMA.length + ' Spalten';
+
+        let html = '<table class="portal-table"><thead><tr>' +
+          '<th>ColumnName</th><th>ColumnOrdinal</th><th>DataType</th><th>ColumnType</th>' +
+          '</tr></thead><tbody>';
+        BA_SCHEMA.forEach(function (col) {
+          html += '<tr>' +
+            '<td><strong><code>' + escapeHtml(col.name) + '</code></strong></td>' +
+            '<td>' + col.ordinal + '</td>' +
+            '<td><code>' + escapeHtml(col.clr) + '</code></td>' +
+            '<td><span class="col-type">' + escapeHtml(col.type) + '</span></td>' +
+            '</tr>';
+        });
+        html += '</tbody></table>';
+        document.getElementById('kql-results-container').innerHTML = html;
+
+        const fb = document.getElementById('schema-col-feedback');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '<div class="fb-title">KQL-Praxistipp: <code>BehaviorAnalytics | getschema</code></div>' +
+          'Neben dem grafischen <code>Tables</code>-Bereich links liefert auch der KQL-Operator <code>| getschema</code> alle Spaltennamen und Datentypen direkt im Ergebnisfenster. Für die Schlüssel innerhalb von <code>ActivityInsights (dynamic)</code> nutzt man danach <code>| take 10</code>.';
+      });
+
+      document.getElementById('btn-run-sample').addEventListener('click', function () {
+        renderLogResultsTable(FICTIONAL_LOGS, 'Results: BehaviorAnalytics | take 10 (Ungefilterte Testdaten)');
+        const fb = document.getElementById('schema-col-feedback');
+        fb.className = 'feedback-box';
+        fb.innerHTML = '<div class="fb-title">Beispielzeilen geladen (<code>| take 10</code>)</div>' +
+          'Hier siehst du alle 5 fiktiven Contoso-Ereignisse inkl. <code>LogOn</code> und normaler <code>FailedLogOn</code> aus Deutschland. In der Spalte <code>ActivityInsights</code> erkennst du den gesuchten Schlüssel <code>FirstTimeUserConnectedFromCountry</code>!';
+      });
+
+      /* ================= STEP 3: ANALYTICS RULE ================= */
+      document.getElementById('btn-validate-rule').addEventListener('click', function () {
+        const freq = Number(document.getElementById('rule-freq').value);
+        const lookback = Number(document.getElementById('rule-lookback').value);
+        const mapAccount = document.getElementById('map-account').value;
+        const mapIp = document.getElementById('map-ip').value;
+        const createInc = document.getElementById('rule-create-incident').checked;
+        const sev = document.getElementById('rule-severity').value;
+        const fb = document.getElementById('step3-feedback');
+
+        const errors = [];
+        if (lookback < freq) {
+          errors.push('<strong>Query Scheduling:</strong> Der Lookback-Zeitraum (<code>Lookup data</code>) ist kürzer als das Ausführungsintervall (<code>Run query every</code>). Dadurch entstehen Erkennungslücken zwischen zwei Ausführungen!');
+        }
+        if (mapAccount !== 'UserPrincipalName') {
+          errors.push('<strong>Entity Mapping (Account):</strong> Ordne <code>Account</code> der Spalte <code>UserPrincipalName</code> zu (nicht <code>' + escapeHtml(mapAccount || 'leer') + '</code>), damit Sentinel den betroffenen Benutzer im Alert &amp; Investigation Graph erkennt.');
+        }
+        if (mapIp !== 'SourceIPAddress') {
+          errors.push('<strong>Entity Mapping (IP):</strong> Ordne <code>IP</code> der Spalte <code>SourceIPAddress</code> zu (nicht <code>' + escapeHtml(mapIp || 'leer') + '</code> &ndash; <code>SourceIPLocation</code> enthält einen Ländernamen, keine IP-Adresse).');
+        }
+        if (!createInc) {
+          errors.push('<strong>Incident Settings:</strong> Aktiviere die automatische Incident-Erstellung, damit Alerts im nächsten Schritt zu einem bearbeitbaren Microsoft Sentinel Incident gruppiert werden.');
+        }
+
+        if (errors.length > 0) {
+          fb.className = 'feedback-box error';
+          fb.innerHTML = '<div class="fb-title">Konfiguration bitte anpassen</div><ul style="margin:4px 0 0; padding-left:18px;">' +
+            errors.map(function (e) { return '<li>' + e + '</li>'; }).join('') + '</ul>';
+          return;
+        }
+
+        state.ruleSeverity = sev;
+        const alertBadge = document.getElementById('alert-sev-badge');
+        alertBadge.textContent = 'Severity: ' + sev + ' · Triggered';
+        alertBadge.className = 'status-chip ' + (sev === 'High' ? 'high' : (sev === 'Medium' ? 'warn' : 'off'));
+        fb.className = 'feedback-box success';
+        fb.innerHTML = '<div class="fb-title">Scheduled Query Rule erfolgreich aktiviert!</div>' +
+          'Die Analyseregel läuft jetzt geplant (<code>Lookback &ge; Intervall</code>), ordnet <code>Account &rarr; UserPrincipalName</code> sowie <code>IP &rarr; SourceIPAddress</code> korrekt zu und erzeugt automatisch Incidents. Weiter zu Schritt 4 (<strong>Alert</strong>)!';
+        markStepCompleted(3);
+      });
+
+      /* ================= STEP 4: ALERT ================= */
+      document.querySelectorAll('[data-alert-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const tab = btn.dataset.alertTab;
+          document.querySelectorAll('[data-alert-tab]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          ['overview', 'entities', 'raw'].forEach(function (t) {
+            document.getElementById('alert-tab-' + t).style.display = t === tab ? 'block' : 'none';
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-alert-choice]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const choice = btn.dataset.alertChoice;
+          document.querySelectorAll('[data-alert-choice]').forEach(function (b) {
+            b.classList.remove('correct', 'wrong');
+          });
+          const fb = document.getElementById('step4-feedback');
+          fb.style.display = 'block';
+
+          if (choice === 'b') {
+            btn.classList.add('correct');
+            fb.className = 'feedback-box success';
+            fb.innerHTML = '<div class="fb-title">Richtig! Kontextbasierte UEBA-Bewertung</div>' +
+              'Microsoft Sentinel UEBA bewertet nicht isoliert ein einzelnes Ereignis, sondern kombiniert Verhaltensabweichungen (<code>FirstTimeUserConnectedFromCountry: true</code> über 90 Tage) mit dem Identitätsrisiko (<code>BlastRadius: High</code>). Deshalb erhält Lena Hoffmanns fehlgeschlagener Zugriff den hohen Score <strong>8 / 10</strong>.';
+            state.alertChecked = true;
+            markStepCompleted(4);
+          } else if (choice === 'a') {
+            btn.classList.add('wrong');
+            fb.className = 'feedback-box error';
+            fb.innerHTML = '<div class="fb-title">Falsch – kein fester Pauschalwert</div>' +
+              'Eine normale fehlgeschlagene Anmeldung aus dem gewohnten Land (wie Max Webers Tippfehler aus Deutschland in Schritt 2) bekommt nur <code>InvestigationPriority: 1</code>. Erst die UEBA-Abweichung und der hohe <code>BlastRadius</code> treiben den Score auf 8.';
+          } else {
+            btn.classList.add('wrong');
+            fb.className = 'feedback-box error';
+            fb.innerHTML = '<div class="fb-title">Falsch – Azure Advisor berechnet keinen UEBA-Score</div>' +
+              '<code>Azure Advisor</code> liefert Best-Practice-Empfehlungen (z. B. Kosten/Zuverlässigkeit), hat aber nichts mit dem UEBA-Wert <code>InvestigationPriority</code> in <code>BehaviorAnalytics</code> zu tun.';
+          }
+        });
+      });
+
+      /* ================= STEP 5: INCIDENT TRIAGE ================= */
+      document.getElementById('btn-apply-triage').addEventListener('click', function () {
+        const status = document.getElementById('inc-status').value;
+        const owner = document.getElementById('inc-owner').value;
+        const sev = document.getElementById('inc-severity').value;
+        const fb = document.getElementById('step5-feedback');
+
+        if (status === 'Closed') {
+          fb.className = 'feedback-box warn';
+          fb.innerHTML = '<div class="fb-title">Noch nicht schließen!</div>' +
+            'Ein Vorfall mit hohem Risiko darf erst nach abgeschlossener <strong>Investigation</strong> (Schritt 6) und <strong>Response</strong> (Schritt 7) auf <code>Closed</code> gesetzt werden. Setze den Status jetzt auf <code>Active</code> und weise einen Owner zu.';
+          return;
+        }
+
+        if (status !== 'Active' || owner === 'Unassigned') {
+          fb.className = 'feedback-box error';
+          fb.innerHTML = '<div class="fb-title">Triage unvollständig</div>' +
+            'Für eine saubere SOC-Bearbeitung sollte der Incident auf Status <code>Active</code> gesetzt und einem zuständigen <strong>Owner</strong> (z. B. <code>tomas.lind@contoso.example</code>) zugewiesen werden.';
+          return;
+        }
+
+        document.getElementById('inc-header-status').textContent = 'INC-4021 · Status: ' + status;
+        document.getElementById('inc-table-status').textContent = status;
+        document.getElementById('inc-table-status').className = 'status-chip info';
+        document.getElementById('inc-table-owner').textContent = owner;
+        document.getElementById('inc-table-sev').textContent = sev;
+        document.getElementById('inc-table-sev').className = 'status-chip ' + (sev === 'High' ? 'high' : (sev === 'Medium' ? 'warn' : 'off'));
+
+        const log = document.getElementById('inc-activity-log');
+        const li = document.createElement('li');
+        li.innerHTML = '<code>09:16 UTC</code> &ndash; Triage gespeichert: Status <strong>' + escapeHtml(status) +
+          '</strong>, Owner <code>' + escapeHtml(owner) + '</code>, Severity <strong>' + escapeHtml(sev) + '</strong>.';
+        log.appendChild(li);
+
+        fb.className = 'feedback-box success';
+        fb.innerHTML = '<div class="fb-title">Incident erfolgreich übernommen!</div>' +
+          '<code>INC-4021</code> ist nun <code>Active</code> und <code>' + escapeHtml(owner) + '</code> zugewiesen. Öffne jetzt Schritt 6, um die verknüpften Entitäten im <strong>Investigation Graph</strong> zu untersuchen.';
+        state.incidentTriaged = true;
+        markStepCompleted(5);
+      });
+
+      /* ================= STEP 6: INVESTIGATION GRAPH ================= */
+      function selectGraphNode(nodeKey) {
+        const data = GRAPH_NODES[nodeKey];
+        if (!data) return;
+
+        if (nodeKey !== 'incident') {
+          state.inspectedNodes.add(nodeKey);
+        }
+
+        document.querySelectorAll('.graph-node').forEach(function (g) {
+          g.classList.toggle('selected', g.dataset.node === nodeKey);
+        });
+
+        const inspectedCount = state.inspectedNodes.size;
+        const chip = document.getElementById('graph-progress-chip');
+        chip.textContent = inspectedCount + ' / 4 Entitäten geprüft';
+        if (inspectedCount >= 4) {
+          chip.className = 'status-chip on';
+          markStepCompleted(6);
+        }
+
+        let html = '<div class="flex-between"><strong>' + escapeHtml(data.title) + '</strong>' +
+          '<span class="status-chip ' + data.badgeClass + '">' + escapeHtml(data.badge) + '</span></div>' +
+          '<p style="margin:0; font-size:13px; color:var(--text-secondary);">' + escapeHtml(data.summary) + '</p>';
+
+        if (data.score !== null) {
+          html += '<div><div class="flex-between" style="font-size:12px;"><strong>UEBA-Risikoindikator</strong><span>' + data.score + ' %</span></div>' +
+            '<div class="ueba-meter"><div class="ueba-meter-fill" style="width:' + data.score + '%;"></div></div></div>';
+        }
+
+        html += '<div style="display:flex; flex-direction:column; gap:6px;">';
+        data.fields.forEach(function (pair) {
+          html += '<div class="kv-item" style="padding:7px 9px;">' +
+            '<div class="kv-label">' + escapeHtml(pair[0]) + '</div>' +
+            '<div class="kv-value" style="font-size:12.5px;">' + escapeHtml(pair[1]) + '</div>' +
+            '</div>';
+        });
+        html += '</div>';
+
+        if (inspectedCount >= 4) {
+          html += '<div class="feedback-box success" style="margin:4px 0 0;">' +
+            '<div class="fb-title">Untersuchung vollständig!</div>' +
+            'Du hast Benutzer, Quell-IP, Land und Zielressource im UEBA-Kontext geprüft. Weiter zu Schritt 7 (<strong>Response</strong>), um den Angriff einzudämmen!</div>';
+        } else {
+          html += '<div class="muted">Klicke alle 4 äußeren Knoten (User, Source IP, Country, Resource) an, um das Gesamtbild zu vervollständigen.</div>';
+        }
+
+        document.getElementById('entity-inspector-panel').innerHTML = html;
+      }
+
+      document.querySelectorAll('.graph-node').forEach(function (g) {
+        g.addEventListener('click', function () { selectGraphNode(g.dataset.node); });
+        g.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectGraphNode(g.dataset.node);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-node-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectGraphNode(btn.dataset.nodeBtn); });
+      });
+
+      /* ================= STEP 7: RESPONSE + COMPREHENSION QUIZ ================= */
+      function checkStep7Completion() {
+        if (state.responseSolved && state.quizSolved) {
+          markStepCompleted(7);
+        }
+      }
+
+      document.querySelectorAll('[data-resp-choice]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const choice = btn.dataset.respChoice;
+          document.querySelectorAll('[data-resp-choice]').forEach(function (b) {
+            b.classList.remove('correct', 'wrong');
+          });
+          const fb = document.getElementById('response-feedback');
+          const logBox = document.getElementById('playbook-exec-log');
+          fb.style.display = 'block';
+
+          if (choice === 'playbook') {
+            btn.classList.add('correct');
+            fb.className = 'feedback-box success';
+            fb.innerHTML = '<div class="fb-title">Optimal! Automatisierte Eindämmung via Automation Rule &amp; Playbook</div>' +
+              'Genau so erfüllt Contoso die Anforderung aus Fallstudie 1: Eine <strong>Automation Rule</strong> reagiert unmittelbar auf die Incident-Erstellung (Triage, Zuweisung, Trigger) und startet ein <strong>Playbook</strong> (auf Basis von <strong>Azure Logic Apps</strong>), das aktive Sitzungen widerruft, das Konto absichert und das SOC informiert.';
+            logBox.style.display = 'block';
+            logBox.innerHTML =
+              '<div><span class="ts">[09:18:01Z]</span> Automation Rule <strong>AR-Contoso-HighRisk-UEBA</strong> ausgelöst für <code>INC-4021</code></div>' +
+              '<div><span class="ts">[09:18:02Z]</span> Playbook <strong>PB-Contoso-Contain-Account (Azure Logic Apps)</strong> gestartet...</div>' +
+              '<div><span class="ok">[OK]</span> Microsoft Entra ID: Aktive Refresh-Tokens für <code>lena.hoffmann@contoso.example</code> widerrufen</div>' +
+              '<div><span class="ok">[OK]</span> Conditional Access / Named Location: Quell-IP <code>198.51.100.42</code> blockiert</div>' +
+              '<div><span class="ok">[OK]</span> SOC-Kanal benachrichtigt &amp; Kommentar an <code>INC-4021</code> angehängt</div>';
+            state.responseSolved = true;
+            checkStep7Completion();
+          } else if (choice === 'close') {
+            btn.classList.add('wrong');
+            logBox.style.display = 'none';
+            fb.className = 'feedback-box error';
+            fb.innerHTML = '<div class="fb-title">Riskant und falsch!</div>' +
+              'Wiederholte fehlgeschlagene Anmeldungen auf ein Konto mit <code>BlastRadius: High</code> aus einem neuen Land sind ein typisches Vorzeichen für Credential-Stuffing oder Password-Spraying. Außerdem überwacht das <code>Azure Activity Log</code> nur ARM-Verwaltungsaktionen, nicht Benutzeranmeldungen in Entra ID.';
+          } else {
+            btn.classList.add('wrong');
+            logBox.style.display = 'none';
+            fb.className = 'feedback-box error';
+            fb.innerHTML = '<div class="fb-title">Falscher Azure-Dienst</div>' +
+              '<code>Azure Advisor</code> gibt Best-Practice-Empfehlungen (Kosten, Sicherheit, Zuverlässigkeit), führt aber keine automatisierte Echtzeit-Incident-Response aus. Dafür nutzt Microsoft Sentinel <strong>Automation Rules</strong> und <strong>Playbooks</strong> (<code>Azure Logic Apps</code>).';
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-quiz-choice]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const choice = btn.dataset.quizChoice;
+          document.querySelectorAll('[data-quiz-choice]').forEach(function (b) {
+            b.classList.remove('correct', 'wrong');
+          });
+          const fb = document.getElementById('quiz-feedback');
+          fb.style.display = 'block';
+
+          if (choice === 'B') {
+            btn.classList.add('correct');
+            fb.className = 'feedback-box success';
+            fb.innerHTML = '<div class="fb-title">Volltreffer! Konzept von SC-200 Frage 1 sicher verstanden</div>' +
+              'Immer wenn du Spaltennamen oder <code>dynamic</code>-Eigenschaften einer Sentinel-Tabelle wie <code>BehaviorAnalytics</code> suchst, öffnest du im <strong>Log Analytics Workspace</strong> das Abfragefenster (<code>Logs</code>), klappst im Bereich <code>Tables</code> die Tabelle auf und inspizierst Spalten per <code>| getschema</code> bzw. Beispielwerte (wie <code>ActivityInsights.FirstTimeConnectionFromCountryObservedInTenant</code>) per <code>| take 10</code>!';
+            state.quizSolved = true;
+            checkStep7Completion();
+          } else if (choice === 'A') {
+            btn.classList.add('wrong');
+            fb.className = 'feedback-box error';
+            fb.innerHTML = '<div class="fb-title">Falsch – Microsoft Defender for Cloud (ehem. Azure Security Center)</div>' +
+              '<code>Security alerts</code> zeigen Workload-Warnungen, aber kein KQL-Tabellenschema der UEBA-Tabelle <code>BehaviorAnalytics</code>.';
+          } else if (choice === 'C') {
+            btn.classList.add('wrong');
+            fb.className = 'feedback-box error';
+            fb.innerHTML = '<div class="fb-title">Falsch – Azure Activity Log</div>' +
+              'Das <code>Azure Activity Log</code> protokolliert ARM-Verwaltungsvorgänge auf Abonnement-Ebene und bietet keinen Schema-Browser für <code>BehaviorAnalytics</code>.';
+          } else {
+            btn.classList.add('wrong');
+            fb.className = 'feedback-box error';
+            fb.innerHTML = '<div class="fb-title">Falsch – Azure Advisor</div>' +
+              '<code>Azure Advisor</code> liefert Best-Practice-Empfehlungen zur Optimierung von Azure-Ressourcen, aber keine KQL-Spaltendefinitionen.';
+          }
+        });
+      });
+
+      /* ================= NAVIGATION, MODAL & RESET ================= */
+      document.querySelectorAll('#pipeline-stepper .step-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToStep(Number(btn.dataset.step));
+        });
+      });
+
+      document.querySelectorAll('[data-jump-step]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToStep(Number(btn.dataset.jumpStep));
+        });
+      });
+
+      document.getElementById('btn-scroll-sources').addEventListener('click', function () {
+        document.getElementById('sources-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const caseModal = document.getElementById('case-modal');
+      document.getElementById('btn-open-case').addEventListener('click', function () {
+        caseModal.classList.add('open');
+      });
+      document.getElementById('btn-close-case').addEventListener('click', function () {
+        caseModal.classList.remove('open');
+      });
+      caseModal.addEventListener('click', function (e) {
+        if (e.target === caseModal) caseModal.classList.remove('open');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && caseModal.classList.contains('open')) {
+          caseModal.classList.remove('open');
+        }
+      });
+
+      document.getElementById('btn-reset-sim').addEventListener('click', function () {
+        window.location.reload();
+      });
+
+      /* ================= INITIAL RENDER ================= */
+      renderConnectors();
+      renderSchemaTree('');
+      selectGraphNode('user');
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>
