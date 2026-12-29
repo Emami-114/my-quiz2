@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" viewBox="0 0 880 510">
+  <title>Answer Area — Microsoft Defender XDR</title>
+  <desc>1. join (B), 2. project (G), 3. project (K). The inner projection includes DeviceName and DeviceId.</desc>
+  <rect width="880" height="510" fill="#101c2e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff">
+    <text x="28" y="40" font-weight="700" font-size="24">Answer Area</text>
+    <text x="850" y="39" text-anchor="end" fill="#9eb7d5" font-size="17">Microsoft Defender XDR  /  KQL</text>
+  </g>
+  <path d="M28 58H852 M28 354H852" stroke="#38506b"/>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="20" fill="#e9f1fb" xml:space="preserve">
+    <text x="30" y="91">EmailAttachmentInfo</text>
+    <text x="30" y="121">| where SenderFromAddress =~ <tspan fill="#ffda98">"MaliciousSender@example.com"</tspan></text>
+    <text x="30" y="151">| where isnotempty(SHA256)</text>
+    <text x="30" y="181">| <tspan fill="#69efcb" font-weight="bold">join</tspan> (</text>
+    <text x="30" y="211">    DeviceFileEvents</text>
+    <text x="30" y="241">    | <tspan fill="#69efcb" font-weight="bold">project</tspan> FileName, SHA256, <tspan fill="#98d4ff">DeviceName, DeviceId</tspan></text>
+    <text x="30" y="271">) on SHA256</text>
+    <text x="30" y="301">| <tspan fill="#69efcb" font-weight="bold">project</tspan> Timestamp, FileName, SHA256, DeviceName, DeviceId,</text>
+    <text x="30" y="331">    NetworkMessageId, SenderFromAddress, RecipientEmailAddress</text>
+  </g>
+  <g fill="#69efcb" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="bold">
+    <text x="805" y="181">[1]</text>
+    <text x="805" y="241">[2]</text>
+    <text x="805" y="301">[3]</text>
+  </g>
+  <g fill="#154641" stroke="#43bfaa">
+    <rect x="272" y="366" width="176" height="36" rx="6"/>
+    <rect x="463" y="412" width="176" height="36" rx="6"/>
+    <rect x="463" y="458" width="176" height="36" rx="6"/>
+  </g>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="19" fill="#b9cde3">
+    <text x="30" y="391">[1]<tspan x="96">A  extend</tspan><tspan x="287" fill="#87ffdc" font-weight="bold">B  join</tspan><tspan x="478">C  project</tspan><tspan x="669">D  union</tspan></text>
+    <text x="30" y="437">[2]<tspan x="96">E  extend</tspan><tspan x="287">F  join</tspan><tspan x="478" fill="#87ffdc" font-weight="bold">G  project</tspan><tspan x="669">H  union</tspan></text>
+    <text x="30" y="483">[3]<tspan x="96">I  extend</tspan><tspan x="287">J  join</tspan><tspan x="478" fill="#87ffdc" font-weight="bold">K  project</tspan><tspan x="669">L  union</tspan></text>
+  </g>
+</svg>
