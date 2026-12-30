@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="316" viewBox="0 0 800 316" role="img" aria-labelledby="title desc">
+  <title id="title">Answer Area — Microsoft Purview</title>
+  <desc id="desc">Under the assumptions in the exercise, Search1 is Yes, Search2 is No, and Search3 is No.</desc>
+  <rect width="800" height="316" rx="14" fill="#101c2e"/>
+  <rect y="60" width="800" height="44" fill="#213650"/>
+  <path d="M24 158H776 M24 212H776 M24 266H776" stroke="#3a526e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-size="20">
+    <text x="28" y="39" font-size="24" font-weight="700">Answer Area</text>
+    <g font-weight="600">
+      <text x="28" y="89">Statements</text>
+      <text x="596" y="89" text-anchor="middle">Yes</text>
+      <text x="716" y="89" text-anchor="middle">No</text>
+    </g>
+    <text x="28" y="138">Search1 will return File1.docx.</text>
+    <text x="28" y="192">Search2 will return File2.docx.</text>
+    <text x="28" y="246">Search3 will return File3.docx.</text>
+    <text x="28" y="296" fill="#bfd0e6" font-size="16">Search1 and Search3 depend on the assumptions in the exercise.</text>
+  </g>
+  <g fill="none" stroke="#91a8c3" stroke-width="2">
+    <circle cx="716" cy="131" r="13"/>
+    <circle cx="596" cy="185" r="13"/>
+    <circle cx="596" cy="239" r="13"/>
+  </g>
+  <g fill="#54e1ba">
+    <circle cx="596" cy="131" r="15"/>
+    <circle cx="716" cy="185" r="15"/>
+    <circle cx="716" cy="239" r="15"/>
+  </g>
+  <path d="M589 131l5 5 9-10 M709 185l5 5 9-10 M709 239l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

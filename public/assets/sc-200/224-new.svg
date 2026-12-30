@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="800" viewBox="0 0 1020 800" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Sentinel</title>
+  <desc id="description">A. extend creates the account and IP columns. F. summarize groups failed logons by both columns.</desc>
+  <rect width="1020" height="800" rx="14" fill="#101c2e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff">
+    <text x="30" y="42" font-size="26" font-weight="700">Answer Area</text>
+    <text x="984" y="40" font-size="18" text-anchor="end" fill="#bfd0e6">Microsoft Sentinel · Corrected notebook cell</text>
+  </g>
+  <g font-family="Consolas, monospace" font-size="20" fill="#dce8f8">
+    <rect x="130" y="62" width="256" height="44" rx="6" fill="#54e1ba"/>
+    <text x="158" y="91" font-weight="bold" fill="#102238">A  Extend</text>
+    <rect x="403" y="62" width="256" height="44" rx="6" fill="#213650"/>
+    <text x="431" y="91">B  Parse</text>
+    <rect x="676" y="62" width="256" height="44" rx="6" fill="#213650"/>
+    <text x="704" y="91">C  summarize</text>
+    <rect x="130" y="116" width="256" height="44" rx="6" fill="#213650"/>
+    <text x="158" y="145">D  Extend</text>
+    <rect x="403" y="116" width="256" height="44" rx="6" fill="#213650"/>
+    <text x="431" y="145">E  Parse</text>
+    <rect x="676" y="116" width="256" height="44" rx="6" fill="#54e1ba"/>
+    <text x="704" y="145" font-weight="bold" fill="#102238">F  summarize</text>
+    <text x="40" y="91">[1]</text>
+    <text x="40" y="145">[2]</text>
+  </g>
+  <rect x="22" y="182" width="976" height="594" rx="9" fill="#091322"/>
+  <g font-family="Consolas, monospace" font-size="19" fill="#e1edff" xml:space="preserve">
+    <text x="43" y="214">from msticpy.data.core.data_providers import QueryProvider</text>
+    <text x="43" y="241"></text>
+    <text x="43" y="268">qry_prov = QueryProvider("MSSentinel")</text>
+    <text x="43" y="295">qry_prov.connect()</text>
+    <text x="43" y="322"></text>
+    <text x="43" y="349">lookback = "1d"</text>
+    <text x="43" y="376">failed_threshold = 25</text>
+    <text x="43" y="403"></text>
+    <text x="43" y="430">kql = f"""</text>
+    <text x="43" y="457">SecurityEvent</text>
+    <text x="43" y="484">| where TimeGenerated &gt;= ago({lookback})</text>
+    <text x="43" y="511">| where EventID == 4625</text>
+    <text x="43" y="538">| where isnotempty(IpAddress) and IpAddress != "-"</text>
+    <text x="43" y="565">| <tspan fill="#54e1ba" font-weight="bold">extend</tspan> AccountCustomEntity = TargetUserName, IPCustomEntity = IpAddress</text>
+    <text x="43" y="592">| <tspan fill="#54e1ba" font-weight="bold">summarize</tspan> Failures=count(), StartTime=min(TimeGenerated),</text>
+    <text x="43" y="619">      EndTime=max(TimeGenerated) by AccountCustomEntity, IPCustomEntity</text>
+    <text x="43" y="646">| where Failures &gt;= {failed_threshold}</text>
+    <text x="43" y="673">| order by Failures desc</text>
+    <text x="43" y="700">"""</text>
+    <text x="43" y="727"></text>
+    <text x="43" y="754">results_df = qry_prov.exec_query(kql)</text>
+    <text x="43" y="781">results_df.head(10)</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="615" viewBox="0 0 1040 615" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Graph activity logs</title>
+  <desc id="description">C. matches regex selects requests by URI. F. UserId identifies the requesting user. The optional status filter is disabled.</desc>
+  <rect width="1040" height="615" rx="14" fill="#101c2e"/>
+  <text x="30" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#f3f7ff">Answer Area</text>
+  <g font-family="Consolas, monospace" font-size="20" fill="#e1edff">
+    <text x="32" y="97">[1]</text>
+    <text x="32" y="154">[2]</text>
+    <rect x="102" y="67" width="292" height="44" rx="6" fill="#213650"/>
+    <text x="119" y="97" fill="#f3f7ff">A<tspan x="157">contains</tspan></text>
+    <rect x="410" y="67" width="292" height="44" rx="6" fill="#213650"/>
+    <text x="427" y="97" fill="#f3f7ff">B<tspan x="465">has</tspan></text>
+    <rect x="718" y="67" width="292" height="44" rx="6" fill="#54e1ba"/>
+    <text x="735" y="97" fill="#102238" font-weight="bold">C<tspan x="773">matches</tspan></text>
+    <path d="M967 89l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="102" y="124" width="292" height="44" rx="6" fill="#213650"/>
+    <text x="119" y="154" fill="#f3f7ff">D<tspan x="157">AccountName</tspan></text>
+    <rect x="410" y="124" width="292" height="44" rx="6" fill="#213650"/>
+    <text x="427" y="154" fill="#f3f7ff">E<tspan x="465">DistinguishedName</tspan></text>
+    <rect x="718" y="124" width="292" height="44" rx="6" fill="#54e1ba"/>
+    <text x="735" y="154" fill="#102238" font-weight="bold">F<tspan x="773">UserId</tspan></text>
+    <path d="M967 146l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <rect x="28" y="194" width="982" height="352" rx="9" fill="#091322"/>
+  <g font-family="Consolas, monospace" font-size="20" fill="#e1edff" xml:space="preserve">
+    <text x="48" y="231">MicrosoftGraphActivityLogs</text>
+    <text x="48" y="260">| where RequestMethod == "DELETE"</text>
+    <text x="48" y="289">| where RequestUri <tspan fill="#54e1ba" font-weight="bold">matches</tspan> regex @"/users/[0-9a-fA-F-]{36}$"</text>
+    <text x="48" y="318" fill="#a2b8cc">// | where ResponseStatusCode == 204</text>
+    <text x="48" y="347">| extend DeletedUserID = tostring(split(RequestUri, "/")[-1])</text>
+    <text x="48" y="376">| join kind=leftouter (</text>
+    <text x="48" y="405">    IdentityInfo</text>
+    <text x="48" y="434">    | summarize arg_max(TimeGenerated, *) by AccountObjectId</text>
+    <text x="48" y="463">) on $left.DeletedUserID == $right.AccountObjectId</text>
+    <text x="48" y="492">| project TimeGenerated, ResponseStatusCode, RequestMethod, UserAgent,</text>
+    <text x="48" y="521">    <tspan fill="#54e1ba" font-weight="bold">UserId</tspan>, AppId, AccountDisplayName, AccountUPN</text>
+  </g>
+  <text x="30" y="586" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#bfd0e6">Reconstructed option F. The optional HTTP 204 filter would restrict results to successful user deletions.</text>
+</svg>

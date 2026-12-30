@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="370" viewBox="0 0 980 370" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Defender for Endpoint</title>
+  <desc id="description">With full isolation in effect, the answers are Yes (A), No (D), No (F).</desc>
+  <rect width="980" height="370" rx="14" fill="#101c2e"/>
+  <rect y="60" width="980" height="46" fill="#213650"/>
+  <path d="M24 170H956 M24 234H956 M24 312H956" stroke="#3a526e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-size="21">
+    <text x="28" y="40" font-weight="700" font-size="25">Answer Area</text>
+    <g font-weight="600">
+      <text x="28" y="90">Statements</text>
+      <text x="810" y="90" text-anchor="middle">Yes</text>
+      <text x="914" y="90" text-anchor="middle">No</text>
+    </g>
+    <text x="28" y="145">Device1 blocks connections from Device4.</text>
+    <text x="28" y="209">Existing connections from Device2 to Device3 are maintained.</text>
+    <text x="28" y="266">The command run in the live response session identifies all the
+      <tspan x="28" dy="28">startup processes.</tspan></text>
+    <text x="28" y="347" font-size="18" fill="#bfd0e6">Assumption: Full isolation has taken effect on Device1 and Device2.</text>
+  </g>
+  <circle cx="914" cy="138" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="810" cy="138" r="16" fill="#54e1ba"/>
+  <path d="M803 138l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="810" cy="202" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="914" cy="202" r="16" fill="#54e1ba"/>
+  <path d="M907 202l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="810" cy="273" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="914" cy="273" r="16" fill="#54e1ba"/>
+  <path d="M907 273l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

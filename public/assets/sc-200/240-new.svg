@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="366" viewBox="0 0 820 366" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Purview content searches</title>
+  <desc id="description">Under the exercise assumptions, Search1 is No, Search2 is No, and Search3 is Yes.</desc>
+  <rect width="820" height="366" rx="14" fill="#101c2e"/>
+  <rect y="60" width="820" height="46" fill="#213650"/>
+  <path d="M24 166H796 M24 226H796 M24 286H796" stroke="#3a526e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-size="21">
+    <text x="28" y="40" font-weight="700" font-size="25">Answer Area</text>
+    <g font-weight="600">
+      <text x="28" y="90">Statements</text>
+      <text x="632" y="90" text-anchor="middle">Yes</text>
+      <text x="742" y="90" text-anchor="middle">No</text>
+    </g>
+    <text x="28" y="143">Search1 will include Email1.</text>
+    <text x="28" y="203">Search2 will include Email2.</text>
+    <text x="28" y="263">Search3 will include Email3.</text>
+    <text x="28" y="316" font-size="18" fill="#bfd0e6">Search1 uses a document property unsupported for Exchange attachments.</text>
+    <text x="28" y="342" font-size="18" fill="#bfd0e6">Search3 assumes successful sender resolution and an unchanged display name.</text>
+  </g>
+  <circle cx="632" cy="136" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="742" cy="136" r="16" fill="#54e1ba"/>
+  <path d="M735 136l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="632" cy="196" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="742" cy="196" r="16" fill="#54e1ba"/>
+  <path d="M735 196l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="742" cy="256" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="632" cy="256" r="16" fill="#54e1ba"/>
+  <path d="M625 256l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

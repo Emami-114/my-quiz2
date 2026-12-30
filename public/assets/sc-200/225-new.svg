@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="558" viewBox="0 0 930 558" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Graph security API</title>
+  <desc id="description">B. List alerts_v2. E. Filter by alert creation time. Replace the date placeholder before sending the request.</desc>
+  <rect width="930" height="558" rx="14" fill="#101c2e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-weight="600">
+    <text x="30" y="42" font-size="26">Answer Area</text>
+    <text x="30" y="89" font-size="21">Endpoint: https://graph.microsoft.com/</text>
+    <text x="30" y="335" font-size="21">Alert time filter parameter:</text>
+  </g>
+  <g font-family="Consolas, monospace" font-size="20">
+    <rect x="30" y="104" width="870" height="42" rx="6" fill="#213650"/>
+    <text x="50" y="132" fill="#f3f7ff">A<tspan x="97">v1.0/security/alerts</tspan></text>
+    <rect x="30" y="152" width="870" height="42" rx="6" fill="#54e1ba"/>
+    <text x="50" y="180" fill="#102238" font-weight="bold">B<tspan x="97">v1.0/security/alerts_v2</tspan></text>
+    <path d="M853 173l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="200" width="870" height="42" rx="6" fill="#213650"/>
+    <text x="50" y="228" fill="#f3f7ff">C<tspan x="97">v1.0/security/incidents</tspan></text>
+    <rect x="30" y="248" width="870" height="42" rx="6" fill="#213650"/>
+    <text x="50" y="276" fill="#f3f7ff">D<tspan x="97">v1.0/security/incidents/{incident-id}</tspan></text>
+    <rect x="30" y="350" width="870" height="42" rx="6" fill="#54e1ba"/>
+    <text x="50" y="378" fill="#102238" font-weight="bold">E<tspan x="97">$filter=createdDateTime ge {DATE-3days}</tspan></text>
+    <path d="M853 371l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="398" width="870" height="42" rx="6" fill="#213650"/>
+    <text x="50" y="426" fill="#f3f7ff">F<tspan x="97">$search="createdDateTime&gt;=3days"</tspan></text>
+    <rect x="30" y="446" width="870" height="42" rx="6" fill="#213650"/>
+    <text x="50" y="474" fill="#f3f7ff">G<tspan x="97">$top=3</tspan></text>
+  </g>
+  <text x="30" y="530" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#bfd0e6">Replace {DATE-3days} with the UTC timestamp from 72 hours ago.</text>
+</svg>

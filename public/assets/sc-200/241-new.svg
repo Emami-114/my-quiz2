@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Data collection rule DCR1</title>
+  <desc id="description">Server1: No (B). Server2: Yes (C). Server3: No (F).</desc>
+  <rect width="1000" height="420" rx="14" fill="#101c2e"/>
+  <rect y="60" width="1000" height="46" fill="#213650"/>
+  <path d="M24 194H976 M24 282H976 M24 370H976" stroke="#3a526e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-size="21">
+    <text x="28" y="40" font-weight="700" font-size="25">Answer Area</text>
+    <g font-weight="600">
+      <text x="28" y="90">Statements</text>
+      <text x="830" y="90" text-anchor="middle">Yes</text>
+      <text x="930" y="90" text-anchor="middle">No</text>
+    </g>
+    <text x="28" y="143">Server1 can be added to DCR1 as a resource and all the Windows
+      <tspan x="28" dy="28">event logs can be gathered.</tspan></text>
+    <text x="28" y="231">Server2 can be added to DCR1 as a resource and specific Windows
+      <tspan x="28" dy="28">event log events can be gathered.</tspan></text>
+    <text x="28" y="319">Server3 can be added to DCR1 as a resource and all the Linux
+      <tspan x="28" dy="28">syslog data can be gathered.</tspan></text>
+    <text x="28" y="401" font-size="18" fill="#bfd0e6">Server2 must be connected to Azure Arc and the Azure Monitor Agent must run before collection starts.</text>
+  </g>
+  <circle cx="830" cy="150" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="930" cy="150" r="16" fill="#54e1ba"/>
+  <path d="M923 150l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="930" cy="238" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="830" cy="238" r="16" fill="#54e1ba"/>
+  <path d="M823 238l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="830" cy="326" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="930" cy="326" r="16" fill="#54e1ba"/>
+  <path d="M923 326l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

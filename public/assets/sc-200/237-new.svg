@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="458" viewBox="0 0 1000 458" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Defender XDR</title>
+  <desc id="description">1. No (B). 2. Yes (C). 3. Yes (E). File quarantine removes the original and retains a copy.</desc>
+  <rect width="1000" height="458" rx="14" fill="#101c2e"/>
+  <rect y="60" width="1000" height="46" fill="#213650"/>
+  <path d="M24 226H976 M24 320H976 M24 406H976" stroke="#3a526e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-size="21">
+    <text x="28" y="40" font-weight="700" font-size="25">Answer Area</text>
+    <g font-weight="600">
+      <text x="28" y="90">Statements</text>
+      <text x="830" y="90" text-anchor="middle">Yes</text>
+      <text x="930" y="90" text-anchor="middle">No</text>
+    </g>
+    <text x="28" y="143">The custom detection rule can be used to automate the deletion
+      <tspan x="28" dy="30">of email messages from a user’s mailbox based on the</tspan>
+      <tspan x="28" dy="30">RecipientEmailAddress column.</tspan></text>
+    <text x="28" y="265">The custom detection rule can be used to restrict app execution
+      <tspan x="28" dy="30">automatically based on the DeviceId column.</tspan></text>
+    <text x="28" y="355">The custom detection rule can be used to automate the deletion
+      <tspan x="28" dy="30">of a file based on the SHA256 column.</tspan></text>
+    <text x="28" y="440" font-size="18" fill="#bfd0e6">Quarantine removes the file from its original location and keeps a copy.</text>
+  </g>
+  <circle cx="830" cy="166" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="930" cy="166" r="16" fill="#54e1ba"/>
+  <path d="M923 166l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="930" cy="273" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="830" cy="273" r="16" fill="#54e1ba"/>
+  <path d="M823 273l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="930" cy="363" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="830" cy="363" r="16" fill="#54e1ba"/>
+  <path d="M823 363l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

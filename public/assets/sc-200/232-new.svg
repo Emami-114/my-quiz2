@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Security Copilot</title>
+  <desc id="description">Under the stated assumptions, all three answers are Yes. The first requires Capacity1 in Sub1 and an SCU increase in the Azure portal.</desc>
+  <rect width="1000" height="360" rx="14" fill="#101c2e"/>
+  <rect y="60" width="1000" height="46" fill="#213650"/>
+  <path d="M24 166H976 M24 226H976 M24 286H976" stroke="#3a526e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-size="21">
+    <text x="28" y="40" font-weight="700" font-size="25">Answer Area</text>
+    <g font-weight="600">
+      <text x="28" y="90">Statements</text>
+      <text x="830" y="90" text-anchor="middle">Yes</text>
+      <text x="930" y="90" text-anchor="middle">No</text>
+    </g>
+    <text x="28" y="143">User1 can add an additional capacity to Capacity1.</text>
+    <text x="28" y="203">User2 can view the capacity usage information of Capacity2.</text>
+    <text x="28" y="263">User3 can configure additional plugins in Capacity2.</text>
+    <text x="28" y="316" font-size="18" fill="#bfd0e6">Assumptions: Capacity1 is in Sub1 and Capacity2 is in Sub2. User1 increases SCUs in the Azure portal.</text>
+    <text x="28" y="341" font-size="18" fill="#bfd0e6">User3 configures plugins in the workspace associated with Capacity2.</text>
+  </g>
+  <circle cx="930" cy="136" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="830" cy="136" r="16" fill="#54e1ba"/>
+  <path d="M823 136l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="930" cy="196" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="830" cy="196" r="16" fill="#54e1ba"/>
+  <path d="M823 196l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="930" cy="256" r="14" fill="none" stroke="#91a8c3" stroke-width="2"/>
+  <circle cx="830" cy="256" r="16" fill="#54e1ba"/>
+  <path d="M823 256l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
