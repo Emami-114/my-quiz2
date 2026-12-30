@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" viewBox="0 0 880 510" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Sentinel incident triage</title>
+  <desc id="description">C. Microsoft Sentinel Responder. E. Directory Readers for a guest who assigns incidents in the Azure portal.</desc>
+  <rect width="880" height="510" rx="14" fill="#101c2e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-weight="600">
+    <text x="30" y="42" font-size="26">Answer Area</text>
+    <text x="30" y="88" font-size="21">Azure role:</text>
+    <text x="30" y="290" font-size="21">Microsoft Entra role:</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="20">
+    <rect x="30" y="102" width="820" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="131" fill="#f3f7ff">A<tspan x="97">Microsoft Sentinel Automation Contributor</tspan></text>
+    <rect x="30" y="152" width="820" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="181" fill="#f3f7ff">B<tspan x="97">Microsoft Sentinel Contributor</tspan></text>
+    <rect x="30" y="202" width="820" height="44" rx="6" fill="#54e1ba"/>
+    <text x="50" y="231" fill="#102238" font-weight="bold">C<tspan x="97">Microsoft Sentinel Responder</tspan></text>
+    <path d="M804 224l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="304" width="820" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="333" fill="#f3f7ff">D<tspan x="97">Attribute Assignment Reader</tspan></text>
+    <rect x="30" y="354" width="820" height="44" rx="6" fill="#54e1ba"/>
+    <text x="50" y="383" fill="#102238" font-weight="bold">E<tspan x="97">Directory Readers</tspan></text>
+    <path d="M804 376l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="404" width="820" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="433" fill="#f3f7ff">F<tspan x="97">Global Reader</tspan></text>
+  </g>
+  <text x="30" y="485" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#bfd0e6">The second selection assumes User1 is a guest who assigns incidents in the Azure portal.</text>
+</svg>

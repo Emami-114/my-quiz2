@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="490" viewBox="0 0 880 490" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Sentinel</title>
+  <desc id="description">A1. Windows Forwarded Events data connector. B1. Windows Event Forwarding.</desc>
+  <rect width="880" height="490" rx="14" fill="#101c2e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-weight="600">
+    <text x="30" y="42" font-size="26">Answer Area</text>
+    <text x="30" y="88" font-size="21">Use the:</text>
+    <text x="30" y="290" font-size="21">On the servers, implement:</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="21">
+    <rect x="30" y="102" width="820" height="44" rx="6" fill="#54e1ba"/>
+    <text x="50" y="131" fill="#102238" font-weight="bold">A1: Windows Forwarded Events data connector</text>
+    <path d="M804 124l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="152" width="820" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="181" fill="#f3f7ff">A2: Windows Security Events via AMA data connector</text>
+    <rect x="30" y="202" width="820" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="231" fill="#f3f7ff">A3: Windows Security Events via AMA data connector</text>
+    <rect x="30" y="304" width="820" height="44" rx="6" fill="#54e1ba"/>
+    <text x="50" y="333" fill="#102238" font-weight="bold">B1: Windows Event Forwarding</text>
+    <path d="M804 326l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="354" width="820" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="383" fill="#f3f7ff">B2: The Azure Monitor Agent</text>
+    <rect x="30" y="404" width="820" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="433" fill="#f3f7ff">B3: The Azure Arc agent</text>
+  </g>
+</svg>

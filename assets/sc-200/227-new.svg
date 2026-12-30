@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="366" viewBox="0 0 900 366" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Purview Audit</title>
+  <desc id="description">A. Add User4 to Audit Reader. G. Search for SendAs.</desc>
+  <rect width="900" height="366" rx="14" fill="#101c2e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-weight="600">
+    <text x="30" y="44" font-size="26">Answer Area</text>
+    <text x="30" y="96" font-size="21">Role group to add User4 to:</text>
+    <text x="462" y="96" font-size="21">Mailbox activity to search for:</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="20">
+    <rect x="30" y="115" width="408" height="48" rx="6" fill="#54e1ba"/>
+    <text x="48" y="146" fill="#102238" font-weight="bold">A<tspan x="90">Audit Reader</tspan></text>
+    <path d="M393 139l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="171" width="408" height="48" rx="6" fill="#213650"/>
+    <text x="48" y="202" fill="#f3f7ff">B<tspan x="90">Compliance Administrator</tspan></text>
+    <rect x="30" y="227" width="408" height="48" rx="6" fill="#213650"/>
+    <text x="48" y="258" fill="#f3f7ff">C<tspan x="90">eDiscovery Manager</tspan></text>
+    <rect x="30" y="283" width="408" height="48" rx="6" fill="#213650"/>
+    <text x="48" y="314" fill="#f3f7ff">D<tspan x="90">Security Reader</tspan></text>
+    <rect x="462" y="115" width="408" height="48" rx="6" fill="#213650"/>
+    <text x="480" y="146" fill="#f3f7ff">E<tspan x="522">MailItemsAccessed</tspan></text>
+    <rect x="462" y="171" width="408" height="48" rx="6" fill="#213650"/>
+    <text x="480" y="202" fill="#f3f7ff">F<tspan x="522">Send</tspan></text>
+    <rect x="462" y="227" width="408" height="48" rx="6" fill="#54e1ba"/>
+    <text x="480" y="258" fill="#102238" font-weight="bold">G<tspan x="522">SendAs</tspan></text>
+    <path d="M825 251l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="462" y="283" width="408" height="48" rx="6" fill="#213650"/>
+    <text x="480" y="314" fill="#f3f7ff">H<tspan x="522">SendOnBehalf</tspan></text>
+  </g>
+</svg>

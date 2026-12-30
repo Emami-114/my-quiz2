@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="908" height="700" viewBox="0 0 908 700" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Defender for Endpoint</title>
+  <desc id="description">E. Live Response in Advanced features. H. Device groups with Full remediation.</desc>
+  <rect width="908" height="700" rx="14" fill="#101c2e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-weight="600">
+    <text x="30" y="42" font-size="26">Answer Area</text>
+    <text x="30" y="88" font-size="21">To ensure that the analysts can run PowerShell scripts:</text>
+    <text x="30" y="388" font-size="21">To perform the automatic remediation of threats:</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="20">
+    <rect x="30" y="102" width="848" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="131" fill="#f3f7ff">A<tspan x="97">Automatically resolve alerts in Advanced features</tspan></text>
+    <rect x="30" y="152" width="848" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="181" fill="#f3f7ff">B<tspan x="97">Automation uploads</tspan></text>
+    <rect x="30" y="202" width="848" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="231" fill="#f3f7ff">C<tspan x="97">Device groups</tspan></text>
+    <rect x="30" y="252" width="848" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="281" fill="#f3f7ff">D<tspan x="97">Enable EDR in block mode in Advanced features</tspan></text>
+    <rect x="30" y="302" width="848" height="44" rx="6" fill="#54e1ba"/>
+    <text x="50" y="331" fill="#102238" font-weight="bold">E<tspan x="97">Live Response in Advanced features</tspan></text>
+    <path d="M832 324l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="402" width="848" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="431" fill="#f3f7ff">F<tspan x="97">Automatically resolve alerts in Advanced features</tspan></text>
+    <rect x="30" y="452" width="848" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="481" fill="#f3f7ff">G<tspan x="97">Automation uploads</tspan></text>
+    <rect x="30" y="502" width="848" height="44" rx="6" fill="#54e1ba"/>
+    <text x="50" y="531" fill="#102238" font-weight="bold">H<tspan x="97">Device groups</tspan></text>
+    <path d="M832 524l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="30" y="552" width="848" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="581" fill="#f3f7ff">I<tspan x="97">Enable EDR in block mode in Advanced features</tspan></text>
+    <rect x="30" y="602" width="848" height="44" rx="6" fill="#213650"/>
+    <text x="50" y="631" fill="#f3f7ff">J<tspan x="97">Live Response in Advanced features</tspan></text>
+  </g>
+  <text x="30" y="680" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#bfd0e6">Set the remediation level for the relevant device groups to Full remediation.</text>
+</svg>

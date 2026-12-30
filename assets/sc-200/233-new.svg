@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="542" viewBox="0 0 930 542" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Defender XDR</title>
+  <desc id="description">B. let names the query expression. E. split separates the recipient address at the @ sign.</desc>
+  <rect width="930" height="542" rx="14" fill="#101c2e"/>
+  <text x="30" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#f3f7ff">Answer Area</text>
+  <g font-family="Consolas, monospace" font-size="21" fill="#e1edff">
+    <text x="32" y="97">[1]</text>
+    <text x="32" y="154">[2]</text>
+    <rect x="102" y="67" width="254" height="44" rx="6" fill="#213650"/>
+    <text x="119" y="97" fill="#f3f7ff">A<tspan x="160">alias</tspan></text>
+    <rect x="372" y="67" width="254" height="44" rx="6" fill="#54e1ba"/>
+    <text x="389" y="97" fill="#102238" font-weight="bold">B<tspan x="430">let</tspan></text>
+    <path d="M582 89l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="642" y="67" width="254" height="44" rx="6" fill="#213650"/>
+    <text x="659" y="97" fill="#f3f7ff">C<tspan x="700">set</tspan></text>
+    <rect x="102" y="124" width="254" height="44" rx="6" fill="#213650"/>
+    <text x="119" y="154" fill="#f3f7ff">D<tspan x="160">parse</tspan></text>
+    <rect x="372" y="124" width="254" height="44" rx="6" fill="#54e1ba"/>
+    <text x="389" y="154" fill="#102238" font-weight="bold">E<tspan x="430">split</tspan></text>
+    <path d="M582 146l7 7 14-15" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="642" y="124" width="254" height="44" rx="6" fill="#213650"/>
+    <text x="659" y="154" fill="#f3f7ff">F<tspan x="700">substring</tspan></text>
+  </g>
+  <rect x="28" y="194" width="874" height="320" rx="9" fill="#091322"/>
+  <g font-family="Consolas, monospace" font-size="20" fill="#e1edff" xml:space="preserve">
+    <text x="48" y="231"><tspan fill="#54e1ba" font-weight="bold">let</tspan> MaliciousEmails=EmailEvents</text>
+    <text x="48" y="260">| where ThreatTypes has "Malware"</text>
+    <text x="48" y="289">| project TimeEmail = Timestamp, Subject, SenderFromAddress,</text>
+    <text x="48" y="318">    AccountName = tostring(<tspan fill="#54e1ba" font-weight="bold">split</tspan>(RecipientEmailAddress, "@")[0]);</text>
+    <text x="48" y="347">MaliciousEmails</text>
+    <text x="48" y="376">| join (</text>
+    <text x="48" y="405">    IdentityLogonEvents</text>
+    <text x="48" y="434">    | project LogonTime = Timestamp, AccountName, DeviceName</text>
+    <text x="48" y="463">) on AccountName</text>
+    <text x="48" y="492">| where (LogonTime - TimeEmail) between (0min.. 30min)</text>
+  </g>
+</svg>

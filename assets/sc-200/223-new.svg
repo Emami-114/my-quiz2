@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="376" viewBox="0 0 920 376" role="img" aria-labelledby="title description">
+  <title id="title">Answer Area — Microsoft Graph activity logs</title>
+  <desc id="description">1. No (B). 2. Yes (C). 3. No (F).</desc>
+  <rect width="920" height="376" rx="14" fill="#101c2e"/>
+  <rect y="60" width="920" height="46" fill="#213650"/>
+  <path d="M24 194H896 M24 282H896" stroke="#3a526e"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#f3f7ff" font-size="21">
+    <text x="28" y="40" font-weight="700" font-size="25">Answer Area</text>
+    <g font-weight="600">
+      <text x="28" y="90">Statements</text>
+      <text x="750" y="90" text-anchor="middle">Yes</text>
+      <text x="854" y="90" text-anchor="middle">No</text>
+    </g>
+    <text x="28" y="143">The RequestId field can be used to group requests that were
+      <tspan x="28" dy="28">in a single batch.</tspan></text>
+    <text x="28" y="231">Request1 was initiated by an application making app-only
+      <tspan x="28" dy="28">Microsoft Graph calls.</tspan></text>
+    <text x="28" y="319">The AppId field in Request2 can be used to identify the
+      <tspan x="28" dy="28">credentials used to make the Microsoft Graph call.</tspan></text>
+  </g>
+  <g fill="none" stroke="#91a8c3" stroke-width="2">
+    <circle cx="750" cy="150" r="14"/>
+    <circle cx="854" cy="238" r="14"/>
+    <circle cx="750" cy="326" r="14"/>
+  </g>
+  <g fill="#54e1ba">
+    <circle cx="854" cy="150" r="16"/>
+    <circle cx="750" cy="238" r="16"/>
+    <circle cx="854" cy="326" r="16"/>
+  </g>
+  <path d="M847 150l5 5 9-10 M743 238l5 5 9-10 M847 326l5 5 9-10" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
