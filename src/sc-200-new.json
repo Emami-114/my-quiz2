@@ -4904,5 +4904,1344 @@
       "answer": "C, G",
       "explanation": "1. Group1 – Security Admin (C) can assign initiatives in Defender for Cloud at the subscription level, including regulatory compliance standards.\n2. Group2 – Security Admin (G) can edit security policies. Contributor, selected in the original exhibit, can apply recommendations to resources but cannot edit security policies.\n\nOwner would give both groups more permissions than required. Security Assessment Contributor is for managing security assessments. Security Admin is therefore the least privileged role among the suitable options for each task."
     }
+  },
+  {
+    "id": 172,
+    "de": {
+      "frage": "Sie müssen die Microsoft Sentinel-Anforderungen für App1 erfüllen.\n\nWas sollten Sie für App1 konfigurieren?",
+      "optionen": {
+        "A": "Eine API-Verbindung",
+        "B": "Einen Trigger",
+        "C": "Einen Connector",
+        "D": "Eine Autorisierung"
+      },
+      "antwort": "B",
+      "erklärung": "B – App1 wird derzeit über einen HTTP-Endpunkt aufgerufen. Damit App1 in einer Microsoft Sentinel-Automatisierungsregel als Playbook zur Auswahl steht, muss der Workflow mit dem passenden Sentinel-Trigger beginnen. Eine vorfallbasierte Regel zeigt nur Playbooks mit Vorfalltrigger an, eine warnungsbasierte Regel nur solche mit Warnungstrigger.\n\nDie Fallstudie legt den Regeltyp nicht fest. Eine API-Verbindung, ein Connector oder eine Autorisierung allein macht den HTTP-Workflow nicht für die Regel auswählbar."
+    },
+    "en": {
+      "question": "You need to meet the Microsoft Sentinel requirements for App1.\n\nWhat should you configure for App1?",
+      "options": {
+        "A": "An API connection",
+        "B": "A trigger",
+        "C": "A connector",
+        "D": "Authorization"
+      },
+      "answer": "B",
+      "explanation": "B – App1 is currently called through an HTTP endpoint. For App1 to appear in the list of playbooks for a Microsoft Sentinel automation rule, the workflow must start with the matching Sentinel trigger. An incident-based rule lists only playbooks with an incident trigger. An alert-based rule lists only playbooks with an alert trigger.\n\nThe case study does not specify the rule type. An API connection, a connector, or authorization alone cannot make the HTTP workflow selectable for the rule."
+    }
+  },
+  {
+    "id": 173,
+    "de": {
+      "frage": "Sie müssen den Aufwand für die Untersuchung der Fehlalarme von Microsoft Defender for Identity minimieren.\n\nWas sollten Sie überprüfen?",
+      "optionen": {
+        "A": "Den Zeitpunkt der Statusaktualisierung",
+        "B": "Den Warnungsstatus",
+        "C": "Die Zuverlässigkeit der Zuordnung der Quell-IP-Adresse zum Quellcomputer",
+        "D": "Die Methode zur Namensauflösung des Quellcomputers"
+      },
+      "antwort": "C",
+      "erklärung": "C – Bei den DCSync-Warnungen von Fabrikam ist entscheidend, wie sicher Defender for Identity die Quell-IP-Adresse einem Computer zuordnen konnte. Bei geringer Zuverlässigkeit prüfen Sie, welches Gerät die IP-Adresse zum angegebenen Zeitpunkt tatsächlich verwendet hat. War es ein Domänencontroller, der regulär Verzeichnisdaten repliziert hat, kann ein Fehlalarm vorliegen.\n\nEine geringe Zuverlässigkeit allein beweist keinen Fehlalarm. Die Auflösungsmethode (D) beschreibt, wie der Computer ermittelt wurde. Der Zuverlässigkeitswert zeigt direkt, wann Sie die Zuordnung überprüfen sollten. A und B betreffen den Bearbeitungsstand der Warnung."
+    },
+    "en": {
+      "question": "You need to minimize the effort required to investigate the Microsoft Defender for Identity false positive alerts.\n\nWhat should you review?",
+      "options": {
+        "A": "The status update time",
+        "B": "The alert status",
+        "C": "The certainty of the source computer",
+        "D": "The resolution method of the source computer"
+      },
+      "answer": "C",
+      "explanation": "C – For Fabrikam's DCSync alerts, review how confidently Defender for Identity mapped the source IP address to a computer. If certainty is low, verify which device used that IP address at the time of the event. If it was a domain controller performing normal directory replication, the alert may be a false positive.\n\nLow certainty alone does not prove a false positive. The resolution method (D) describes how the computer was identified. The certainty value directly indicates when to verify that mapping. A and B describe the handling of the alert."
+    }
+  },
+  {
+    "id": 174,
+    "de": {
+      "frage": "Sie müssen den nativen Cloud-Connector für Account1 bereitstellen, um die Anforderungen von Microsoft Defender for Cloud zu erfüllen.\n\nWas sollten Sie zuerst in Account1 tun?",
+      "optionen": {
+        "A": "Erstellen Sie einen AWS-Benutzer für Defender for Cloud.",
+        "B": "Erstellen Sie eine AWS Identity and Access Management-Rolle (IAM) für Defender for Cloud.",
+        "C": "Konfigurieren Sie AWS Security Hub.",
+        "D": "Stellen Sie den AWS Systems Manager-Agent (SSM-Agent) bereit."
+      },
+      "antwort": "D",
+      "erklärung": "D – Fabrikam will den Azure Connected Machine-Agent auf vorhandenen und künftigen EC2-Instanzen automatisch bereitstellen. Auf den 100 Instanzen in Account1 sind keine Agents installiert. Ohne den SSM-Agent kann Defender for Cloud die automatische Azure Arc-Bereitstellung nicht durchführen. Installieren Sie ihn auf den vorhandenen Instanzen und berücksichtigen Sie ihn auch bei der Bereitstellung neuer Instanzen.\n\nDie IAM-Rollen für den nativen Connector (B) werden beim Onboarding erstellt. Sie ersetzen den SSM-Agent nicht. Für die Nutzung von Systems Manager benötigen die Instanzen zusätzlich die entsprechenden Berechtigungen, etwa über die Richtlinie AmazonSSMManagedInstanceCore."
+    },
+    "en": {
+      "question": "You need to deploy the native cloud connector to Account1 to meet the Microsoft Defender for Cloud requirements.\n\nWhat should you do in Account1 first?",
+      "options": {
+        "A": "Create an AWS user for Defender for Cloud.",
+        "B": "Create an AWS Identity and Access Management (IAM) role for Defender for Cloud.",
+        "C": "Configure AWS Security Hub.",
+        "D": "Deploy the AWS Systems Manager (SSM) agent."
+      },
+      "answer": "D",
+      "explanation": "D – Fabrikam requires automatic deployment of the Azure Connected Machine agent to existing and future EC2 instances. The 100 instances in Account1 have no agents installed. Defender for Cloud cannot automatically provision Azure Arc without the SSM Agent. Install it on the existing instances and include it when provisioning new ones.\n\nThe native connector's IAM roles (B) are created during onboarding. They do not replace the SSM Agent. The instances also need permissions to use Systems Manager, for example through the AmazonSSMManagedInstanceCore policy."
+    }
+  },
+  {
+    "id": 175,
+    "de": {
+      "frage": "Sie haben einen Microsoft 365-Mandanten.\n\nDie Datei Filel.docx ist als Bedrohung bekannt.\n\nSie müssen verhindern, dass Benutzer Filel.docx herunterladen.\n\nWas sollten Sie tun?\n\nAnnahme für diese Übungsfrage: Die Datei wird ausschließlich über eine bekannte HTTPS-URL angeboten. Die Benutzer verwenden Microsoft Edge auf Geräten mit entsprechend konfiguriertem Webschutz von Microsoft Defender for Endpoint.",
+      "optionen": {
+        "A": "Fügen Sie im Microsoft Defender-Portal einen Indikator hinzu.",
+        "B": "Erstellen Sie im Microsoft Purview-Portal eine Vertraulichkeitsbezeichnung.",
+        "C": "Konfigurieren Sie im Microsoft Defender-Portal eine automatisierte Untersuchung.",
+        "D": "Erstellen Sie im Microsoft Purview-Portal eine Richtlinie zur Verhinderung von Datenverlust (DLP)."
+      },
+      "antwort": "A",
+      "erklärung": "A – Fügen Sie die Download-URL als Indikator mit der Aktion „Blockieren“ hinzu. Microsoft Edge kann den vollständigen HTTPS-Pfad sperren. Die Sperre gilt für diese Adresse. Eine Kopie unter einer anderen URL wäre davon nicht erfasst. Unter Windows unterstützt Defender for Endpoint Dateihashindikatoren nur für ausführbare Dateien im PE-Format, etwa EXE und DLL. Ein gewöhnliches DOCX-Dokument fällt nicht darunter.\n\nDie Originalfrage nennt weder die Downloadquelle noch den Speicherort. Der Dateiname allein reicht für A nicht aus. Liegt die Datei in SharePoint oder OneDrive, kann auch eine DLP-Richtlinie (D) anhand des Dokumentnamens den Zugriff einschränken. Ohne die Zusatzannahme ist die Antwort daher nicht eindeutig."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 tenant.\n\nYou have a known threat file named Filel.docx.\n\nYou need to prevent users from downloading Filel.docx.\n\nWhat should you do?\n\nAssumption for this exercise: The file is available only through a known HTTPS URL. Users access it in Microsoft Edge on devices with Microsoft Defender for Endpoint web protection configured to enforce URL blocks.",
+      "options": {
+        "A": "From the Microsoft Defender portal, add an indicator.",
+        "B": "From the Microsoft Purview portal, create a sensitivity label.",
+        "C": "From the Microsoft Defender portal, configure an automated investigation.",
+        "D": "From the Microsoft Purview portal, create a data loss prevention (DLP) policy."
+      },
+      "answer": "A",
+      "explanation": "A – Add the download URL as an indicator and set the action to Block. Microsoft Edge can block the full HTTPS path. The block applies to that address. A copy at another URL would remain accessible. On Windows, Defender for Endpoint supports file hash indicators only for portable executable (PE) files such as EXE and DLL files. An ordinary DOCX document is outside that scope.\n\nThe original question specifies neither the download source nor the storage location. The file name alone is insufficient for A. If the file is stored in SharePoint or OneDrive, a DLP policy (D) can also restrict access based on the document name. Without the added assumption, the question has no unambiguous answer."
+    }
+  },
+  {
+    "id": 176,
+    "label": "176-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/176-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich mit einer Tabelle namens Table1. Für Table1 ist der Plan „Analytics“ konfiguriert.\n\nSie müssen die Aufbewahrungsdauer für Table1 so konfigurieren, dass die Daten möglichst lange aufbewahrt werden.\n\nWie sollten Sie die Einstellungen für die Datenaufbewahrung konfigurieren? Wählen Sie für jede Einstellung eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Interaktive Aufbewahrung (A–D)\n2. Gesamte Aufbewahrungsdauer (E–H)",
+      "optionen": {
+        "A": "180 Tage",
+        "B": "270 Tage",
+        "C": "1 Jahr",
+        "D": "2 Jahre",
+        "E": "5 Jahre",
+        "F": "7 Jahre",
+        "G": "10 Jahre",
+        "H": "12 Jahre"
+      },
+      "antwort": "D, H",
+      "erklärung": "D – Bei einer Tabelle mit dem Plan „Analytics“ können Sie die Daten bis zu 2 Jahre (730 Tage) interaktiv abfragen.\n\nH – Die gesamte Aufbewahrungsdauer beträgt maximal 12 Jahre (4.383 Tage). Sie umfasst die interaktive Aufbewahrung. Bei beiden Höchstwerten bleiben die Daten nach den ersten 2 Jahren weitere 10 Jahre in der Langzeitaufbewahrung.\n\nFür die Gesamtdauer allein ist H entscheidend. D maximiert zusätzlich den Zeitraum, in dem die Daten direkt abfragbar sind."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that contains a table named Table1. Table1 has the Analytics plan configured.\n\nYou need to configure the retention period for Table1. The solution must maximize the retention of data stored in Table1.\n\nHow should you configure the Data retention settings? Select one option for each setting in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Interactive retention (A–D)\n2. Total retention period (E–H)",
+      "options": {
+        "A": "180 Days",
+        "B": "270 Days",
+        "C": "1 year",
+        "D": "2 years",
+        "E": "5 years",
+        "F": "7 years",
+        "G": "10 years",
+        "H": "12 years"
+      },
+      "answer": "D, H",
+      "explanation": "D – With the Analytics table plan, data remains available for interactive queries for up to 2 years (730 days).\n\nH – The maximum total retention period is 12 years (4,383 days). This includes interactive retention. With both settings at their maximum, the data spends the first 2 years in interactive retention and the remaining 10 years in long-term retention.\n\nH alone determines the maximum total duration. D also maximizes the time during which you can query the data directly."
+    }
+  },
+  {
+    "id": 177,
+    "label": "177-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/177-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement namens contoso.com mit einem Windows 11-Gerät namens Device1. Device1 ist bereits in Microsoft Defender for Endpoint integriert.\n\nSie erstellen in Defender for Endpoint die folgenden Gerätegruppen.\n\nRang | Name | Zuordnungsregel\n1 | Group1 | Betriebssystem ist Android\n2 | Group2 | Name beginnt mit „Device“\n3 | Group3 | Name beginnt mit „Device“ UND Domäne ist gleich contoso.com\n\nAnschließend integrieren Sie ein Android-Gerät namens Device2 in Defender for Endpoint.\n\nWelchen Gerätegruppen wird das jeweilige Gerät hinzugefügt? Wählen Sie für jedes Gerät eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Device1 (A–D)\n2. Device2 (E–H)",
+      "optionen": {
+        "A": "Nur Group2",
+        "B": "Nur Group3",
+        "C": "Nur Group2 und Group3",
+        "D": "Nur „Nicht gruppierte Geräte“ (Standard)",
+        "E": "Nur Group1",
+        "F": "Nur Group2",
+        "G": "Nur Group1 und Group2",
+        "H": "Nur „Nicht gruppierte Geräte“ (Standard)"
+      },
+      "antwort": "A, E",
+      "erklärung": "Defender for Endpoint ordnet jedes Gerät nur der passenden Gruppe mit dem höchsten Rang zu. Rang 1 hat die höchste Priorität.\n\nA – Auf Device1 läuft Windows 11. Damit scheidet Group1 aus. Der Name beginnt mit „Device“, sodass Group2 (Rang 2) greift. Selbst wenn die Gerätedomäne contoso.com lautet, hat Group2 Vorrang vor Group3 (Rang 3).\n\nE – Device2 erfüllt die Android-Regel von Group1 und die Namensregel von Group2. Group1 hat Rang 1 und erhält das Gerät daher als einzige Gruppe. Die im Originalbild markierte Zuordnung zu beiden Gruppen ist falsch."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription named contoso.com that contains a Windows 11 device named Device1. Device1 is onboarded to Microsoft Defender for Endpoint.\n\nYou perform the following actions:\n\n• In Defender for Endpoint, create the device groups shown in the following table.\n\nRank | Name | Matching rule\n1 | Group1 | OS In Android\n2 | Group2 | Name Starts with Device\n3 | Group3 | Name Starts with Device AND Domain Equals contoso.com\n\n• Onboard an Android device named Device2 to Defender for Endpoint.\n\nTo which device groups will each device be added? Select one option for each device in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Device1 (A–D)\n2. Device2 (E–H)",
+      "options": {
+        "A": "Group2 only",
+        "B": "Group3 only",
+        "C": "Group2 and Group3 only",
+        "D": "Ungrouped devices (default) only",
+        "E": "Group1 only",
+        "F": "Group2 only",
+        "G": "Group1 and Group2 only",
+        "H": "Ungrouped devices (default) only"
+      },
+      "answer": "A, E",
+      "explanation": "Defender for Endpoint adds each device only to the highest-ranked matching group. Rank 1 has the highest priority.\n\nA – Device1 runs Windows 11, so it does not match Group1. Its name starts with Device, which matches Group2 (rank 2). Even if the device domain is contoso.com, Group2 takes precedence over Group3 (rank 3).\n\nE – Device2 matches the Android rule for Group1 and the name rule for Group2. Group1 has rank 1, so only Group1 receives the device. The original image incorrectly selects both groups."
+    }
+  },
+  {
+    "id": 178,
+    "label": "178-new",
+    "image": "sc-200/178-new.png",
+    "imageRole": "question",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich mit den in der Abbildung gezeigten Tabellen.\n\nSie müssen die Protokolldaten mithilfe einer Suche untersuchen. Welche Tabellen können Sie durchsuchen?\n\nPräzisierung für diese Übung: Gemeint ist ein Suchauftrag (Search job) in Microsoft Sentinel. Sie können für jede Tabelle einen eigenen Suchauftrag starten.",
+      "optionen": {
+        "A": "Nur Table3",
+        "B": "Nur Table1 und Table3",
+        "C": "Nur Table3 und Table4",
+        "D": "Nur Table1, Table3 und Table4",
+        "E": "Table1, Table2, Table3 und Table4"
+      },
+      "antwort": "E",
+      "erklärung": "E – Suchaufträge unterstützen die Tabellenpläne Basic und Analytics. Damit können Sie sowohl die interaktiv aufbewahrten Daten in Table1 und Table3 als auch die archivierten Daten in Table2 und Table4 durchsuchen. Eine vorherige Wiederherstellung ist dafür nicht erforderlich.\n\nDie Originalfrage spricht nur von einer „Suche“. Bei einer direkten interaktiven Abfrage der gezeigten Tabellen wären nur die Daten in Table1 und Table3 verfügbar (B). Der Suchauftrag erfasst auch Daten in der Langzeitaufbewahrung, die in der Abbildung als „Archive period“ bezeichnet wird."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that contains the tables shown in the exhibit.\n\nYou need to investigate the log data by using a search. Which tables can you search?\n\nClarification for this exercise: The search is a Microsoft Sentinel search job. You can run a separate search job for each table.",
+      "options": {
+        "A": "Table3 only",
+        "B": "Table1 and Table3 only",
+        "C": "Table3 and Table4 only",
+        "D": "Table1, Table3, and Table4 only",
+        "E": "Table1, Table2, Table3, and Table4"
+      },
+      "answer": "E",
+      "explanation": "E – Search jobs support both Basic and Analytics table plans. They can search the interactive data in Table1 and Table3 as well as the archived data in Table2 and Table4 without restoring it first.\n\nThe original question says only “a search.” A direct interactive query of the tables shown would have access only to the data in Table1 and Table3 (B). A search job can also retrieve data in long-term retention, labeled “Archive period” in the exhibit."
+    }
+  },
+  {
+    "id": 179,
+    "label": "179-new",
+    "image": "sc-200/179-new.png",
+    "imageRole": "question",
+    "reconstructedOptions": [
+      "E"
+    ],
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement und die in der Tabelle gezeigten Geräte. Alle Geräte sind in Microsoft Defender for Endpoint integriert.\n\nSie untersuchen, ob Schadsoftware auf den Geräten eine Sicherheitslücke ausgenutzt hat. Sie müssen das Systemprotokoll jedes Geräts prüfen und dabei den Betrieb möglichst wenig beeinträchtigen.\n\nWelche Aktion sollten Sie im Microsoft Defender-Portal für jedes Gerät zuerst ausführen?\n\nHinweis zur Übungsfassung: Die Originaltabelle bezeichnet sowohl das Android- als auch das iOS-Gerät als Device3. Beide Geräte sind zu berücksichtigen. Option E wurde für diese Übung ergänzt.",
+      "optionen": {
+        "A": "Isolieren Sie das Gerät.",
+        "B": "Starten Sie eine Live Response-Sitzung.",
+        "C": "Sammeln Sie ein Untersuchungspaket.",
+        "D": "Starten Sie eine automatisierte Untersuchung.",
+        "E": "Keine der Aktionen A–D erfüllt die Anforderung für alle vier Geräte."
+      },
+      "antwort": "E",
+      "erklärung": "E – Die Originalfrage hat für die vier abgebildeten Plattformen keine vollständig richtige Antwort. Live Response (B) ermöglicht den gezielten Abruf von Protokolldaten unter Windows 11 und macOS. Android und iOS unterstützen diese Funktion nicht.\n\nFür Android und iOS dokumentiert Microsoft auch kein Untersuchungspaket (C) mit dem Systemprotokoll. Beim Windows-Paket führt Microsoft das Sicherheitsereignisprotokoll auf. Das Systemprotokoll ist ein separates Protokoll.\n\nDie Isolation (A) schränkt die Netzwerkverbindung ein. Eine automatisierte Untersuchung (D) analysiert mögliche Bedrohungen. Keine der beiden Aktionen stellt die angeforderten Systemprotokolle aller Geräte bereit."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription.\n\nYou have the devices shown in the table. All the devices are onboarded to Microsoft Defender for Endpoint. You are investigating a potential malware exploit on the devices.\n\nYou need to review the system log of each device. The solution must minimize disruptions to the devices. What should you do for each device first in the Microsoft Defender portal?\n\nPractice note: The original table labels both the Android and iOS devices as Device3. Consider both devices. Option E was added for this exercise.",
+      "options": {
+        "A": "Isolate the device.",
+        "B": "Initiate a live response session.",
+        "C": "Collect an investigation package.",
+        "D": "Initiate an automated investigation.",
+        "E": "None of the actions in A–D meets the requirement for all four devices."
+      },
+      "answer": "E",
+      "explanation": "E – None of the original options is fully correct for all four platforms shown. Live response (B) lets you retrieve specific log data on Windows 11 and macOS. Android and iOS do not support live response.\n\nMicrosoft does not document an investigation package (C) containing the system log for Android or iOS. For Windows, Microsoft lists the Security event log in the package contents. The System event log is a separate log.\n\nIsolation (A) restricts network connectivity. An automated investigation (D) analyzes potential threats. Neither action provides the requested system logs for all devices."
+    }
+  },
+  {
+    "id": 180,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich, der mit dem Microsoft Sentinel Data Lake verbunden ist.\n\nIn Microsoft Visual Studio Code möchten Sie Jupyter-Notebooks mit einem GitHub Copilot-Agenten zur Bedrohungssuche ausführen. Der Agent soll anhand von Anfragen in natürlicher Sprache relevante Tabellen finden und langfristig gespeicherte Daten im Data Lake abfragen.\n\nSie müssen den GitHub Copilot-Agenten mit dem Endpunkt der passenden Microsoft Sentinel-Toolsammlung für das Model Context Protocol (MCP) verbinden.\n\nWelche URL sollten Sie verwenden?\n\nAnnahme für diese Übung: Der Data Lake wurde vor dem 23. September 2026 separat angebunden. Sie verwenden weiterhin diese Konfiguration.",
+      "optionen": {
+        "A": "https://sentinel.microsoft.com/mcp/data-exploration",
+        "B": "https://sentinel.microsoft.com/mcp/graph",
+        "C": "https://sentinel.microsoft.com/mcp/triage",
+        "D": "https://sentinel.microsoft.com/mcp/security-copilot-agent-creation"
+      },
+      "antwort": "A",
+      "erklärung": "A – Die MCP-Sammlung „Data Exploration“ bietet eine semantische Tabellensuche und ein Werkzeug für KQL-Abfragen im separat angebundenen Sentinel Data Lake. Der Agent kann so aus einer Anfrage in natürlicher Sprache passende Tabellen und deren Schemas ermitteln und anschließend die gespeicherten Daten abfragen.\n\nDie Originalfrage nennt kein Onboarding-Datum. Für das integrierte Onboarding nach dem 23. September 2026 empfiehlt Microsoft die Sammlung „Triage“ (C). Dort kann der Agent über Advanced Hunting die verfügbaren Tabellen auflisten und die integrierte Data-Lake-Ebene abfragen."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that is connected to the Microsoft Sentinel data lake.\n\nIn Microsoft Visual Studio Code, you plan to run Jupyter notebooks by using a GitHub Copilot agent that hunts for threats. The agent will search for relevant tables and query long-term data in the data lake by using natural language queries.\n\nYou need to connect the GitHub Copilot agent to the Microsoft Sentinel Model Context Protocol (MCP) collection endpoint.\n\nWhich URL should you use?\n\nAssumption for this exercise: You onboarded the data lake separately before September 23, 2026, and still use that configuration.",
+      "options": {
+        "A": "https://sentinel.microsoft.com/mcp/data-exploration",
+        "B": "https://sentinel.microsoft.com/mcp/graph",
+        "C": "https://sentinel.microsoft.com/mcp/triage",
+        "D": "https://sentinel.microsoft.com/mcp/security-copilot-agent-creation"
+      },
+      "answer": "A",
+      "explanation": "A – The Data Exploration MCP collection provides semantic table search and a tool for running KQL queries against the separately onboarded Sentinel data lake. The agent can use a natural language request to find relevant tables and their schemas, then query the stored data.\n\nThe original question omits the onboarding date. For integrated onboarding after September 23, 2026, Microsoft recommends the Triage collection (C). Its advanced hunting tools can list available tables and query the built-in data lake tier."
+    }
+  },
+  {
+    "id": 181,
+    "label": "181-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/181-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich, der mit dem Microsoft Defender-Portal verbunden ist.\n\nSie aktivieren die Verhaltensebenen der Benutzer- und Entitätsverhaltensanalyse (UEBA) und bestätigen, dass Verhaltensdatensätze generiert werden.\n\nSie müssen eine Abfrage für die erweiterte Suche erstellen, die ausschließlich die von Microsoft Sentinel generierten UEBA-Verhaltensdatensätze zurückgibt.\n\nWie sollten Sie die KQL-Abfrage vervollständigen? Wählen Sie für jede Lücke eine Option. Jede richtige Auswahl zählt einen Punkt.\n\nBehaviorEntities\n| where [1] [2] \"Microsoft Sentinel\"\n\n1. Spalte (A–C)\n2. Vergleichsoperator (D–F)",
+      "optionen": {
+        "A": "Categories",
+        "B": "ServiceSource",
+        "C": "Title",
+        "D": "<>",
+        "E": "==",
+        "F": "has"
+      },
+      "antwort": "B, E",
+      "erklärung": "B – ServiceSource gibt an, welcher Dienst das Verhalten erkannt hat. Die vorgegebene Tabelle BehaviorEntities enthält auch Einträge anderer Dienste, etwa Microsoft Defender for Cloud Apps.\n\nE – Der Operator == vergleicht den vollständigen Dienstnamen unter Beachtung der Groß- und Kleinschreibung. Der Operator has sucht nach Begriffen und prüft keine exakte Gleichheit.\n\nBehaviorEntities\n| where ServiceSource == \"Microsoft Sentinel\"\n\nBehaviorEntities liefert die beteiligten Entitäten. Für die Verhaltensdatensätze selbst verwendet Microsoft im Dokumentationsbeispiel BehaviorInfo mit demselben Filter."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that is connected to the Microsoft Defender portal.\n\nYou enable the User and Entity Behavior Analytics (UEBA) behavior layers and confirm that behavior records are being generated.\n\nYou need to create an advanced hunting query that returns only the UEBA behavior records generated by Microsoft Sentinel.\n\nHow should you complete the KQL query? Select one option for each blank in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\nBehaviorEntities\n| where [1] [2] \"Microsoft Sentinel\"\n\n1. Column (A–C)\n2. Comparison operator (D–F)",
+      "options": {
+        "A": "Categories",
+        "B": "ServiceSource",
+        "C": "Title",
+        "D": "<>",
+        "E": "==",
+        "F": "has"
+      },
+      "answer": "B, E",
+      "explanation": "B – ServiceSource identifies the service that detected the behavior. The supplied BehaviorEntities table can also contain records from other services, such as Microsoft Defender for Cloud Apps.\n\nE – The == operator requires an exact, case-sensitive match for the entire service name. The has operator searches for terms and does not test for exact equality.\n\nBehaviorEntities\n| where ServiceSource == \"Microsoft Sentinel\"\n\nBehaviorEntities returns the entities involved in each behavior. For the behavior records themselves, Microsoft's example uses BehaviorInfo with the same filter."
+    }
+  },
+  {
+    "id": 182,
+    "label": "182-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/182-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich, der Prozessereignisse von Endpunkten in einen Log Analytics-Arbeitsbereich aufnimmt.\n\nSie müssen eine Hunting-Abfrage erstellen, um verdächtige, selten beobachtete Prozesse auf Windows-Geräten zu identifizieren. Die Lösung muss folgende Anforderungen erfüllen:\n\n• Geben Sie die 20 Prozessnamen zurück, die in den letzten 24 Stunden am seltensten beobachtet wurden.\n• Schließen Sie die genehmigten Verwaltungstools anhand einer Liste aus.\n\nWie sollten Sie die KQL-Abfrage vervollständigen? Wählen Sie für jede Lücke eine Option. Jede richtige Auswahl zählt einen Punkt.\n\nDeviceProcessEvents\n| extend Timestamp = TimeGenerated\n| where Timestamp [1]\n| where FileName !in (ApprovedTools)\n| distinct FileName, DeviceId\n| summarize DeviceCount = count() by FileName\n| top 20 by DeviceCount [2]\n\n1. Zeitfilter (A–C)\n2. Sortierreihenfolge (D–F)\n\nHinweis zur Übungsfassung: Die Abbildung zeigt nur einen Teil der Abfrage. Der Zeitspaltenalias, der Listenname und die Berechnung von DeviceCount wurden ergänzt. Die Eingabedaten umfassen hier nur Windows-Geräte. ApprovedTools ist eine bereits definierte Liste genehmigter Dateinamen mit passender Groß- und Kleinschreibung.",
+      "optionen": {
+        "A": "<= ago(24h)",
+        "B": ">= ago(24h)",
+        "C": "between (ago(48h) .. ago(24h))",
+        "D": "asc",
+        "E": "desc",
+        "F": "Nulls last"
+      },
+      "antwort": "B, D",
+      "erklärung": "B – ago(24h) ergibt den Zeitpunkt vor 24 Stunden. >= schließt alle ab diesem Zeitpunkt erfassten Ereignisse ein. Der Filter !in entfernt die genehmigten Tools vor der Zählung.\n\nD – asc sortiert DeviceCount aufsteigend. So liefert top 20 die Prozessnamen mit den kleinsten Werten. „Nulls last“ regelt nur die Position von Nullwerten.\n\nDie Abbildung gibt DeviceCount vor. Daher bedeutet „selten“ hier, dass ein Prozess auf wenigen unterschiedlichen Geräten vorkam. Mehrere Starts desselben Prozesses auf einem Gerät zählen nur einmal. Die Anzahl der Prozessstarts könnte eine andere Rangfolge ergeben.\n\nIm Log Analytics-Schema heißt die Zeitspalte TimeGenerated. Der Alias übernimmt den Namen Timestamp aus der Abbildung und dem Advanced-Hunting-Schema.\n\nDeviceProcessEvents\n| extend Timestamp = TimeGenerated\n| where Timestamp >= ago(24h)\n| where FileName !in (ApprovedTools)\n| distinct FileName, DeviceId\n| summarize DeviceCount = count() by FileName\n| top 20 by DeviceCount asc"
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that ingests endpoint process events into a Log Analytics workspace.\n\nYou need to create a hunting query that identifies suspicious, rarely seen processes on Windows devices. The solution must meet the following requirements:\n\n• Return the 20 least common process names observed during the last 24 hours.\n• Exclude a list of approved administrative tools.\n\nHow should you complete the KQL query? Select one option for each blank in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\nDeviceProcessEvents\n| extend Timestamp = TimeGenerated\n| where Timestamp [1]\n| where FileName !in (ApprovedTools)\n| distinct FileName, DeviceId\n| summarize DeviceCount = count() by FileName\n| top 20 by DeviceCount [2]\n\n1. Time filter (A–C)\n2. Sort order (D–F)\n\nPractice note: The exhibit shows only part of the query. The time column alias, list name, and DeviceCount calculation were added for this exercise. Assume the input contains only Windows devices. ApprovedTools is a predefined list of approved file names with matching capitalization.",
+      "options": {
+        "A": "<= ago(24h)",
+        "B": ">= ago(24h)",
+        "C": "between (ago(48h) .. ago(24h))",
+        "D": "asc",
+        "E": "desc",
+        "F": "Nulls last"
+      },
+      "answer": "B, D",
+      "explanation": "B – ago(24h) returns the time 24 hours ago. The >= operator includes events recorded at or after that point. The !in filter excludes approved tools before counting.\n\nD – asc sorts DeviceCount in ascending order, so top 20 returns the process names with the smallest counts. “Nulls last” only controls where null values appear.\n\nThe exhibit specifies DeviceCount, so this exercise measures rarity by the number of distinct devices on which each process appeared. Repeated launches on the same device count once. Counting launches could produce a different ranking.\n\nThe Log Analytics schema uses TimeGenerated. The alias preserves the name Timestamp used in the exhibit and the advanced hunting schema.\n\nDeviceProcessEvents\n| extend Timestamp = TimeGenerated\n| where Timestamp >= ago(24h)\n| where FileName !in (ApprovedTools)\n| distinct FileName, DeviceId\n| summarize DeviceCount = count() by FileName\n| top 20 by DeviceCount asc"
+    }
+  },
+  {
+    "id": 183,
+    "label": "183-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/183-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement namens Sub1, das mit dem Microsoft Entra-Mandanten contoso.com verknüpft ist. Sub1 enthält einen Log Analytics-Arbeitsbereich namens Workspace1. Alle Protokolle von contoso.com werden an Workspace1 gestreamt.\n\nSie haben ein Microsoft 365 E5-Abonnement.\n\nSie müssen in Workspace1 die folgenden Aktivitäten abfragen:\n\n• HTTP-Anforderungen an den Microsoft Graph-Dienst von contoso.com\n• Anmeldungen von Drittanbieter-Apps, die Zertifikate oder geheime Clientschlüssel verwenden\n\nWie sollten Sie die KQL-Abfrage vervollständigen? Wählen Sie für jede Lücke eine Option. Jede richtige Auswahl zählt einen Punkt.\n\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| join (\n    [1]\n    | where TimeGenerated > ago(1d)\n) on $left.SignInActivityId == $right.[2]\n\n1. Tabelle mit den Anmeldungen (A–C)\n2. Spalte für die Verknüpfung (D–F)",
+      "optionen": {
+        "A": "AADNonInteractiveUserSignInLogs",
+        "B": "AADServicePrincipalSignInLogs",
+        "C": "SigninLogs",
+        "D": "CorrelationId",
+        "E": "ServicePrincipalId",
+        "F": "UniqueTokenIdentifier"
+      },
+      "antwort": "B, F",
+      "erklärung": "B – MicrosoftGraphActivityLogs enthält die HTTP-Anforderungen an Microsoft Graph. AADServicePrincipalSignInLogs erfasst Anmeldungen von Dienstprinzipalen, etwa wenn sich eine App mit einem Zertifikat oder einem geheimen Clientschlüssel ohne Benutzer anmeldet. Die Optionen A und C betreffen Benutzeranmeldungen.\n\nF – SignInActivityId im Graph-Protokoll entspricht dem UniqueTokenIdentifier im Anmeldeprotokoll. So lässt sich eine Anforderung der Anmeldung zuordnen, bei der das verwendete Token ausgestellt wurde. ServicePrincipalId allein unterscheidet mehrere Anmeldungen derselben App nicht.\n\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| join (\n    AADServicePrincipalSignInLogs\n    | where TimeGenerated > ago(1d)\n) on $left.SignInActivityId == $right.UniqueTokenIdentifier\n\nDer Tabellenname in B wurde korrigiert. Für den verdeckten Zeitfilter der Anmeldungen wurde wie auf der linken Seite ein Tag angenommen. Der vorgegebene join verwendet standardmäßig innerunique und kann mehrere Graph-Anforderungen mit derselben SignInActivityId auf eine Zeile reduzieren. Mit join kind=inner bleiben alle passenden Anforderungen erhalten."
+    },
+    "en": {
+      "question": "You have an Azure subscription named Sub1 that is linked to a Microsoft Entra tenant named contoso.com. Sub1 contains a Log Analytics workspace named Workspace1. All the logs from contoso.com are streamed to Workspace1.\n\nYou have a Microsoft 365 E5 subscription.\n\nYou need to query Workspace1 for the following:\n\n• HTTP requests to the Microsoft Graph service of contoso.com\n• Third-party app sign-in activities that use certificates or secrets\n\nHow should you complete the KQL query? Select one option for each blank in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| join (\n    [1]\n    | where TimeGenerated > ago(1d)\n) on $left.SignInActivityId == $right.[2]\n\n1. Sign-in table (A–C)\n2. Join column (D–F)",
+      "options": {
+        "A": "AADNonInteractiveUserSignInLogs",
+        "B": "AADServicePrincipalSignInLogs",
+        "C": "SigninLogs",
+        "D": "CorrelationId",
+        "E": "ServicePrincipalId",
+        "F": "UniqueTokenIdentifier"
+      },
+      "answer": "B, F",
+      "explanation": "B – MicrosoftGraphActivityLogs records HTTP requests to Microsoft Graph. AADServicePrincipalSignInLogs records service principal sign-ins, such as an app authenticating with a certificate or client secret without a user. A and C cover user sign-ins.\n\nF – SignInActivityId in the Graph activity log matches UniqueTokenIdentifier in the sign-in log. This links a request to the sign-in that issued the token used for the request. ServicePrincipalId alone cannot distinguish multiple sign-ins by the same app.\n\nMicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| join (\n    AADServicePrincipalSignInLogs\n    | where TimeGenerated > ago(1d)\n) on $left.SignInActivityId == $right.UniqueTokenIdentifier\n\nThe table name in B was corrected. The obscured sign-in time filter was assumed to use the same one-day window as the left side. The supplied join defaults to innerunique and can reduce multiple Graph requests with the same SignInActivityId to a single row. Use join kind=inner to retain every matching request."
+    }
+  },
+  {
+    "id": 184,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement.\n\nSie haben einen Microsoft Sentinel-Arbeitsbereich namens Workspace1, der mit Microsoft Defender XDR verbunden ist.\n\nSie haben ein Amazon Web Services-Konto (AWS) namens AWS1. Der Datenconnector für Amazon Simple Storage Service (Amazon S3) erfasst AWS CloudTrail-Ereignisse in Workspace1.\n\nEin zusammengeführter Incident zeigt zunächst eine riskante Microsoft Entra-Anmeldung. Anschließend protokolliert CloudTrail die Erstellung von AWS IAM-Zugriffsschlüsseln. Danach nimmt die AWS-API-Aktivität derselben Identität sprunghaft zu.\n\nSie müssen eine Lösung empfehlen, die die Auswirkungen ähnlicher Incidents dynamisch begrenzt. Die Lösung muss folgende Anforderungen erfüllen:\n\n• Sie müssen Maßnahmen zur Eindämmung von Angriffen überprüfen und bei Bedarf rückgängig machen können.\n• Der Verwaltungsaufwand muss möglichst gering sein.\n\nWas sollten Sie empfehlen?",
+      "optionen": {
+        "A": "Automatische Angriffsunterbrechung in Microsoft Defender XDR",
+        "B": "Automatisierungsregeln in Microsoft Sentinel und Playbooks in Azure Logic Apps",
+        "C": "Scans zur Multicloud-Datenermittlung in Microsoft Purview",
+        "D": "Benutzer- und Entitätsverhaltensanalyse (UEBA)"
+      },
+      "antwort": "A",
+      "erklärung": "A – Microsoft Defender XDR bewertet die zusammenhängenden Signale des Incidents. Erkennt Defender mit hoher Sicherheit einen Angriff, kann die automatische Angriffsunterbrechung den weiteren Zugriff der kompromittierten Identität einschränken. Im Info-Center (Action Center) können Sie die Maßnahmen prüfen und unterstützte Aktionen nach der Untersuchung rückgängig machen, etwa ein gesperrtes Benutzerkonto wieder aktivieren. Eigene Playbooks (B) erfordern zusätzlichen Entwicklungs- und Wartungsaufwand.\n\nFür AWS IAM ist diese Funktion als Vorschau dokumentiert. Damit Microsoft Sentinel einem betroffenen IAM-Benutzer oder einer föderierten Rolle eine Zugriffsverweigerungsrichtlinie zuweisen kann, müssen die entsprechenden IAM-Berechtigungen in AWS eingerichtet sein. Die Erfassung der CloudTrail-Protokolle über S3 allein reicht dafür nicht aus."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription.\n\nYou have a Microsoft Sentinel workspace named Workspace1 that is connected to Microsoft Defender XDR.\n\nYou have an Amazon Web Services (AWS) account named AWS1. AWS CloudTrail events are ingested into Workspace1 by using the Amazon Simple Storage Service (Amazon S3) data connector.\n\nYou have a unified incident that shows a risky Microsoft Entra sign-in followed by AWS IAM access key creation events in CloudTrail, and then a rapid increase in AWS API activity from the same identity.\n\nYou need to recommend a solution to dynamically limit the impact of similar incidents. The solution must meet the following requirements:\n\n• Ensure that you can review and undo attack containment actions if required.\n• Minimize administrative effort.\n\nWhat should you include in the recommendation?",
+      "options": {
+        "A": "Automatic attack disruption in Microsoft Defender XDR",
+        "B": "Microsoft Sentinel automation rules and Azure Logic Apps playbooks",
+        "C": "Microsoft Purview multicloud data discovery scans",
+        "D": "User and Entity Behavior Analytics (UEBA)"
+      },
+      "answer": "A",
+      "explanation": "A – Microsoft Defender XDR correlates signals across the incident. When Defender identifies an attack with high confidence, automatic attack disruption can restrict further access by the compromised identity. In the Action center, you can review the actions and undo supported actions after investigation, such as re-enabling a blocked user account. Custom playbooks (B) require additional development and maintenance.\n\nMicrosoft documents AWS IAM support as a preview. For Microsoft Sentinel to attach a deny policy to an affected IAM user or federated role, you must configure the appropriate IAM permissions in AWS. Ingesting CloudTrail logs through S3 alone does not grant those permissions."
+    }
+  },
+  {
+    "id": 185,
+    "de": {
+      "frage": "Sie haben ein Windows 11-Gerät namens Device1, das in Microsoft Defender for Endpoint integriert ist.\n\nSie starten auf Device1 eine Live Response-Sitzung, um die verdächtige ausführbare Datei update.exe aus dem Ordner C:\\Users\\Public\\Downloads abzurufen. Beim Versuch, die Datei während der Sitzung direkt herunterzuladen, erhalten Sie die Fehlermeldung, dass auf die Datei nicht zugegriffen werden kann.\n\nSie müssen sicherstellen, dass Sie update.exe über die Live Response-Sitzung abrufen können.\n\nWas sollten Sie zuerst tun?",
+      "optionen": {
+        "A": "Laden Sie MDELiveAnalyzer.ps1 und MDEClientAnalyzerPreview.zip in die Live Response-Bibliothek hoch.",
+        "B": "Aktivieren Sie den Problembehandlungsmodus auf Device1 und führen Sie Set-MpPreference -DisableTamperProtection $true aus.",
+        "C": "Laden Sie ein PowerShell-Skript in die Live Response-Bibliothek hoch, das die Datei in den temporären Ordner ($env:TEMP) kopiert.",
+        "D": "Laden Sie ein PowerShell-Skript in die Live Response-Bibliothek hoch, das zur Überprüfung von update.exe den Befehl Get-FileHash ausführt."
+      },
+      "antwort": "C",
+      "erklärung": "C – Für diesen Zugriffsfehler empfiehlt Microsoft, ein PowerShell-Skript in die Live Response-Bibliothek hochzuladen, das die Datei nach $env:TEMP kopiert. Führen Sie das Skript mit C:\\Users\\Public\\Downloads\\update.exe als Parameter aus. Laden Sie anschließend die Kopie aus dem temporären Ordner mit getfile herunter.\n\nDer Client Analyzer (A) sammelt Diagnoseprotokolle. Das Deaktivieren des Manipulationsschutzes (B) ist für diesen Ablauf unnötig. Get-FileHash (D) berechnet einen Hashwert und behebt den Zugriffsfehler nicht."
+    },
+    "en": {
+      "question": "You have a Windows 11 device named Device1 that is onboarded to Microsoft Defender for Endpoint.\n\nYou start a live response session on Device1 to collect a suspicious executable named update.exe in a folder named C:\\Users\\Public\\Downloads. When you attempt to download the file directly during the session, you receive an error message indicating that the file cannot be accessed.\n\nYou need to ensure that you can retrieve update.exe by using the live response session.\n\nWhat should you do first?",
+      "options": {
+        "A": "Upload MDELiveAnalyzer.ps1 and MDEClientAnalyzerPreview.zip to the live response library.",
+        "B": "Enable troubleshooting mode on Device1 and run Set-MpPreference -DisableTamperProtection $true.",
+        "C": "Upload a PowerShell script to the live response library that copies the file to the temporary folder ($env:TEMP).",
+        "D": "Upload a PowerShell script to the live response library that runs Get-FileHash against update.exe to validate the file."
+      },
+      "answer": "C",
+      "explanation": "C – For this access error, Microsoft recommends uploading a PowerShell script to the live response library that copies the file to $env:TEMP. Run the script with C:\\Users\\Public\\Downloads\\update.exe as its argument. Then use getfile to download the copy from the temporary folder.\n\nThe Client Analyzer (A) collects diagnostic logs. Disabling tamper protection (B) is unnecessary for this procedure. Get-FileHash (D) computes a hash and does not resolve the access error."
+    }
+  },
+  {
+    "id": 186,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich namens WS1. WS1 verwendet einen über Azure Arc verwalteten Linux-Protokollweiterleiter. Dieser empfängt Protokolle von mehreren Netzwerkgeräten. Einige Geräte senden Nachrichten im Common Event Format (CEF), andere senden einfache Syslog-Nachrichten. Alle Geräte verwenden dieselbe Syslog-Facility.\n\nSie müssen die Datenerfassung so konfigurieren, dass folgende Anforderungen erfüllt sind:\n\n• Verhindern Sie die doppelte Erfassung von Ereignissen.\n• Halten Sie Änderungen an den Netzwerkgeräten auf ein Minimum beschränkt.\n• Speichern Sie einfache Syslog-Ereignisse in der Tabelle Syslog.\n• Speichern Sie CEF-Ereignisse in der Tabelle CommonSecurityLog.\n• Verwenden Sie die API-basierte Methode für den Azure Monitor-Agent (AMA) mit einer Datensammlungsregel (DCR).\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Konfigurieren Sie in der DCR getrennte Facilities für CEF- und Syslog-Geräte.",
+        "B": "Legen Sie für die Syslog-Datenquelle einen niedrigeren Mindestschweregrad fest als für die CEF-Datenquelle.",
+        "C": "Konfigurieren Sie alle Netzwerkgeräteprotokolle so, dass ausschließlich der Datenstrom Microsoft-Syslog verwendet wird.",
+        "D": "Fügen Sie dem Syslog-Datenfluss die Eigenschaft transformKql hinzu, um CEF-formatierte Ereignisse bei der Erfassung auszuschließen."
+      },
+      "antwort": "D",
+      "erklärung": "D – Da alle Geräte dieselbe Facility verwenden, können CEF-Nachrichten über beide Datenströme eingehen. Die Transformation transformKql filtert CEF-Nachrichten nur aus Microsoft-Syslog heraus. So landen einfache Syslog-Ereignisse in Syslog und CEF-Ereignisse über Microsoft-CommonSecurityLog in CommonSecurityLog. Die Netzwerkgeräte können ihre bisherige Facility beibehalten.\n\nGetrennte Facilities (A) würden Änderungen an den Geräten erfordern. Der Schweregrad (B) unterscheidet die Nachrichtenformate nicht. Mit Microsoft-Syslog allein (C) fehlt der Datenstrom für CommonSecurityLog.\n\nMicrosoft empfiehlt, bei der Erkennung von CEF sowohl ProcessName als auch SyslogMessage zu prüfen, da ProcessName ab AMA-Version 1.41 bei abweichenden Syslog-Headern unzuverlässig sein kann."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace named WS1. WS1 uses a Linux log forwarder that is Azure Arc-enabled. The forwarder receives logs from multiple network appliances. Some appliances send Common Event Format (CEF) messages, and other appliances send plain Syslog messages. All network appliances use the same Syslog facility.\n\nYou need to configure data ingestion to meet the following requirements:\n\n• Duplicate ingestion must be prevented.\n• Changes to the network appliances must be minimized.\n• Plain Syslog events must be stored in a table named Syslog.\n• CEF events must be stored in a table named CommonSecurityLog.\n• The solution must use an API-based Azure Monitor Agent method that has a data collection rule (DCR).\n\nWhat should you do?",
+      "options": {
+        "A": "Configure separate facilities for CEF and Syslog devices in the DCR.",
+        "B": "Set the Syslog data source to a lower minimum severity level than the CEF data source.",
+        "C": "Configure all the appliance logs to use only the Microsoft-Syslog stream.",
+        "D": "Add an ingestion-time transformKql property to the Syslog data flow to exclude CEF-formatted events."
+      },
+      "answer": "D",
+      "explanation": "D – Because all appliances use the same facility, CEF messages can enter both streams. The transformKql transformation filters CEF messages out of Microsoft-Syslog only. Plain Syslog events go to Syslog, while Microsoft-CommonSecurityLog delivers CEF events to CommonSecurityLog. The appliances can keep their existing facility.\n\nSeparate facilities (A) would require changes to the appliances. Severity (B) cannot distinguish the two message formats. Using only Microsoft-Syslog (C) omits the stream needed for CommonSecurityLog.\n\nMicrosoft recommends checking both ProcessName and SyslogMessage to identify CEF messages. Starting with AMA version 1.41, ProcessName can be unreliable for nonstandard Syslog headers."
+    }
+  },
+  {
+    "id": 187,
+    "de": {
+      "frage": "Sie haben 250 Windows 11-Geräte, die in Microsoft Defender for Endpoint integriert sind.\n\nSie müssen eine Richtlinie zur Verringerung der Angriffsfläche (ASR) konfigurieren, die folgende Anforderungen erfüllt:\n\n• Konfigurationen, die von den empfohlenen ASR-Richtlinieneinstellungen abweichen, müssen verhindert werden.\n• Benutzer müssen benachrichtigt werden, wenn ein PsExec-Befehl ausgeführt wird.\n\nWie sollten Sie das Profil „Regeln zur Verringerung der Angriffsfläche“ in der Endpunktsicherheitsrichtlinie konfigurieren?",
+      "optionen": {
+        "A": "Legen Sie für alle empfohlenen Regeln „Block“ und für die Regel „Erstellung von Prozessen durch PsExec- und WMI-Befehle blockieren“ den Modus „Warn“ fest.",
+        "B": "Legen Sie für alle empfohlenen Regeln „Warn“ und für die Regel „Erstellung von Prozessen durch PsExec- und WMI-Befehle blockieren“ den Modus „Audit“ fest.",
+        "C": "Legen Sie für alle empfohlenen Regeln „Block“ und für die Regel „Erstellung von Prozessen durch PsExec- und WMI-Befehle blockieren“ den Modus „Audit“ fest.",
+        "D": "Legen Sie für alle empfohlenen Regeln „Warn“ und für die Regel „Erstellung von Prozessen durch PsExec- und WMI-Befehle blockieren“ den Modus „Block“ fest."
+      },
+      "antwort": "A",
+      "erklärung": "A – Microsoft empfiehlt für die ASR-Standardschutzregeln den Modus „Block“. Für die separate PsExec-/WMI-Regel zeigt „Warn“ unter Windows 11 eine Warnung an, wenn ein Befehl versucht, einen Prozess zu starten. „Audit“ protokolliert den Vorgang ohne Benutzerwarnung.\n\nAuch „Block“ kann bei der PsExec-/WMI-Regel eine Benachrichtigung auslösen. Bei D stehen jedoch die empfohlenen Regeln auf „Warn“, sodass sie nicht durchgehend erzwungen werden. Die spezifische Regel reagiert auf die Prozesserstellung und garantiert keine Meldung bei jedem Aufruf von PsExec."
+    },
+    "en": {
+      "question": "You have 250 Windows 11 devices onboarded to Microsoft Defender for Endpoint.\n\nYou need to configure an attack surface reduction (ASR) policy that meets the following requirements:\n\n• Prevents all configurations that fail to comply with the recommended ASR policy settings\n• Notifies users when a PSExec command runs\n\nHow should you configure the Attack Surface Reduction Rules profile in the endpoint security policy?",
+      "options": {
+        "A": "Set all recommended rules to Block and set Block process creations originating from PSExec and WMI commands to Warn.",
+        "B": "Set all recommended rules to Warn and set Block process creations originating from PSExec and WMI commands to Audit.",
+        "C": "Set all recommended rules to Block and set Block process creations originating from PSExec and WMI commands to Audit.",
+        "D": "Set all recommended rules to Warn and set Block process creations originating from PSExec and WMI commands to Block."
+      },
+      "answer": "A",
+      "explanation": "A – Microsoft recommends Block for the standard ASR protection rules. For the separate PsExec/WMI rule, Warn displays a warning on Windows 11 when a command attempts to create a process. Audit logs the event without warning the user.\n\nBlock can also trigger a user notification for the PsExec/WMI rule. However, D sets the recommended rules to Warn, which allows overrides. The specific rule targets process creation, so a notification is not guaranteed for every invocation of PsExec."
+    }
+  },
+  {
+    "id": 188,
+    "label": "188-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/188-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft Defender XDR verwendet. Microsoft Defender for Endpoint ist aktiviert.\n\nEin Incident enthält eine automatisierte Untersuchung zu einer Warnung wegen verdächtiger PowerShell-Aktivität. Auf der Seite „Untersuchungsdetails“ wird der Status PendingResource angezeigt. Eine Abhilfemaßnahme wartet auf die Genehmigung durch einen Analysten.\n\nWas bedeutet der Untersuchungsstatus und wo können Sie die Abhilfemaßnahme genehmigen?\n\nWählen Sie für jeden Punkt eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Bedeutung des Untersuchungsstatus (A–C)\n2. Genehmigung der Abhilfemaßnahme (D–F)",
+      "optionen": {
+        "A": "Dieser Warnungstyp kann nicht automatisch untersucht werden.",
+        "B": "Die Untersuchung pausiert, bis die Genehmigung vorliegt oder das Gerät wieder verfügbar ist.",
+        "C": "Die Untersuchung läuft und weitere Beweisdaten werden noch analysiert.",
+        "D": "Info-Center (Action center)",
+        "E": "Erweiterte Suche (Advanced hunting)",
+        "F": "Gerätezeitachse (Device timeline)"
+      },
+      "antwort": "B, D",
+      "erklärung": "B – PendingResource bedeutet, dass die automatisierte Untersuchung pausiert. Hier steht die Genehmigung einer Abhilfemaßnahme aus. Der Status kann auch auftreten, wenn das Gerät mit dem gefundenen Artefakt vorübergehend nicht verfügbar ist. Die im Originalbild markierte laufende Analyse (C) passt daher nicht.\n\nD – Öffnen Sie im Microsoft Defender-Portal das Info-Center (Action center). Wählen Sie unter „Ausstehend“ (Pending) die Abhilfemaßnahme aus, prüfen Sie die Details und genehmigen Sie die Aktion."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR and has Microsoft Defender for Endpoint enabled.\n\nYou have an incident that contains an automated investigation for a suspicious PowerShell alert. On the Investigation details page, the investigation state is PendingResource, and a remediation step is waiting for analyst approval.\n\nYou need to identify what the investigation state indicates and what to use to approve the remediation step.\n\nWhat should you do? Select one option for each item in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. The investigation state indicates that (A–C)\n2. Approve the remediation step by using (D–F)",
+      "options": {
+        "A": "The alert type cannot be investigated automatically.",
+        "B": "The investigation is paused pending approval or device availability.",
+        "C": "The investigation is running, and additional evidence is still being analyzed.",
+        "D": "Action center",
+        "E": "Advanced hunting",
+        "F": "Device timeline"
+      },
+      "answer": "B, D",
+      "explanation": "B – PendingResource means the automated investigation is paused. In this incident, a remediation action is awaiting analyst approval. The same state can occur when the device on which an artifact was found is temporarily unavailable. The ongoing analysis selected in the original image (C) is therefore incorrect.\n\nD – Open the Action center in the Microsoft Defender portal. On the Pending tab, select the remediation action, review its details, and approve it."
+    }
+  },
+  {
+    "id": 189,
+    "label": "189-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/189-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement mit einem Microsoft Sentinel-Arbeitsbereich namens Workspace1. Das Abonnement enthält die folgenden virtuellen Computer:\n\n• 60 virtuelle Computer mit Windows Server\n• Einen virtuellen Computer namens VM1, auf dem Linux und ein Syslog-Dienst ausgeführt werden\n\nSie haben eine Azure-Firewall namens FW1, die Protokolle im Common Event Format (CEF) an VM1 sendet.\n\nSie müssen die Datenerfassung so konfigurieren, dass die folgenden Anforderungen erfüllt sind:\n\n• Die Anmeldeereignisse der virtuellen Computer mit Windows Server müssen in Workspace1 erfasst werden.\n• Die Ereignisse von FW1 müssen in Workspace1 erfasst werden.\n\nWelchen Datenconnector sollten Sie für die jeweilige Anforderung verwenden? Wählen Sie für jede Anforderung eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Anmeldeereignisse von Windows Server (A–C)\n2. Ereignisse von FW1 (D–F)",
+      "optionen": {
+        "A": "Azure Activity",
+        "B": "CEF via AMA",
+        "C": "Windows Security Events via AMA",
+        "D": "CEF via AMA",
+        "E": "Syslog via AMA",
+        "F": "Windows Security Events via AMA"
+      },
+      "antwort": "C, D",
+      "erklärung": "C – Windows Security Events via AMA erfasst Anmeldeereignisse aus dem Windows-Sicherheitsprotokoll der 60 Server in der Tabelle SecurityEvent. Dazu gehören erfolgreiche Anmeldungen (Ereignis-ID 4624) und fehlgeschlagene Anmeldungen (4625).\n\nD – Laut Aufgabe empfängt VM1 die Ereignisse von FW1 bereits im CEF-Format. Der Syslog-Dienst auf VM1 leitet die Nachrichten an den Azure Monitor-Agent (AMA) weiter. CEF via AMA verarbeitet die CEF-Felder und schreibt die Ereignisse in CommonSecurityLog. Syslog via AMA würde die Nachrichten in der Tabelle Syslog ablegen.\n\nDie Aufgabe setzt die CEF-Weiterleitung an VM1 voraus. Für die direkte Erfassung nativer Azure Firewall-Protokolle in einem Log Analytics-Arbeitsbereich verwendet man üblicherweise Diagnoseeinstellungen."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a Microsoft Sentinel workspace named Workspace1. The subscription contains the following virtual machines:\n\n• 60 virtual machines that run Windows Server\n• One virtual machine named VM1 that runs Linux and hosts a Syslog service\n\nYou have an Azure firewall named FW1 that sends Common Event Format (CEF) logs to VM1. You need to configure data collection to meet the following requirements:\n\n• Sign-in events from the Windows Server virtual machines must be ingested into Workspace1.\n• FW1 events must be ingested into Workspace1.\n\nWhich data connector should you use for each requirement? Select one option for each requirement in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Windows Server sign-in event ingestion (A–C)\n2. FW1 event ingestion (D–F)",
+      "options": {
+        "A": "Azure Activity",
+        "B": "CEF via AMA",
+        "C": "Windows Security Events via AMA",
+        "D": "CEF via AMA",
+        "E": "Syslog via AMA",
+        "F": "Windows Security Events via AMA"
+      },
+      "answer": "C, D",
+      "explanation": "C – Windows Security Events via AMA collects sign-in events from the Windows Security logs of the 60 servers into the SecurityEvent table. These include successful logons (event ID 4624) and failed logons (4625).\n\nD – The scenario states that VM1 already receives FW1 events in CEF format. The Syslog service on VM1 forwards the messages to the Azure Monitor Agent (AMA). CEF via AMA parses the CEF fields and sends the events to CommonSecurityLog. Syslog via AMA would send the messages to the Syslog table.\n\nThe question assumes that CEF forwarding to VM1 is already in place. Direct ingestion of native Azure Firewall logs into a Log Analytics workspace typically uses diagnostic settings."
+    }
+  },
+  {
+    "id": 190,
+    "label": "190-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/190-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben zwei Azure-Abonnements namens Sub1 und Sub2 sowie zwei Microsoft Entra-Mandanten namens Tenant1 und Tenant2.\n\nSub1 ist mit Tenant1 verknüpft und verwendet den Microsoft Sentinel Data Lake. Sub2 ist mit Tenant2 verknüpft. User2 hat ein Benutzerkonto in Tenant2 und ein Gastkonto in Tenant1.\n\nUser2 verwendet Microsoft Sentinel-Notebooks in Microsoft Visual Studio Code und den Microsoft Sentinel Model Context Protocol-Server (MCP) zur Bedrohungssuche. User2 hat Zugriff auf mehrere Microsoft Sentinel-Arbeitsbereiche.\n\nWenn sich User2 bei Visual Studio Code anmeldet, verwendet die MCP-Verbindung ein Token aus Tenant2. Die Konfiguration muss folgende Anforderungen erfüllen:\n\n• Visual Studio Code soll User2 bei Tenant1 authentifizieren.\n• Die Bedrohungssuche soll ausschließlich im Arbeitsbereich mit der ID 11111111-2222-3333-4444-555555555555 erfolgen.\n\nWie sollten Sie den JSON-Ausschnitt und den Prompt ergänzen? Wählen Sie für jede Lücke eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n{\n  \"Sentinel-mcp-server\": {\n    \"type\": \"http\",\n    \"url\": \"<URL>\",\n    \"headers\": {\n      \"[1]\": \"<tenant_id>\"\n    }\n  }\n}\n\n1. HTTP-Header [1] (A–D)\n2. Zusatz am Ende des Prompts [2] (E–H)",
+      "optionen": {
+        "A": "Authorization",
+        "B": "workspaceId",
+        "C": "x-mcp-client-tenant-id",
+        "D": "x-ms-tenant-id",
+        "E": "Listen Sie vor jeder Abfrage die Arbeitsbereiche auf.",
+        "F": "Führen Sie die Abfrage in einem beliebigen verfügbaren Arbeitsbereich aus.",
+        "G": "Verwenden Sie '11111111-2222-3333-4444-555555555555' als workspaceId.",
+        "H": "Verwenden Sie 'default' als workspaceId."
+      },
+      "antwort": "C, G",
+      "erklärung": "C – Setzen Sie den Header x-mcp-client-tenant-id auf die Mandanten-ID von Tenant1. Damit fordert Visual Studio Code für das Gastkonto ein Token im Ressourcenmandanten Tenant1 an. Tenant2 ist der Heimatmandant von User2.\n\nG – Der Prompt gibt die konkrete workspaceId vor. Wenn die Werkzeuge search_tables und query_lake diese ID als Parameter erhalten, beschränken sie die jeweilige Suche oder Abfrage auf diesen Arbeitsbereich. 'default' bezeichnet den Standardarbeitsbereich und garantiert keine bestimmte ID.\n\nDer Prompt steuert die Abfrage, lässt aber die Zugriffsrechte von User2 unverändert. Eine verbindliche Zugriffsbeschränkung erfordert entsprechend begrenzte Berechtigungen. Die Aufgabe setzt die mandantenübergreifend nutzbaren Data-Exploration-Werkzeuge voraus. Die Triage-Werkzeuge unterstützen diesen Gastzugriff laut Microsoft nicht."
+    },
+    "en": {
+      "question": "You have two Azure subscriptions named Sub1 and Sub2.\n\nYou have two Microsoft Entra tenants named Tenant1 and Tenant2.\n\nSub1 is linked to Tenant1 and uses Microsoft Sentinel data lake. Sub2 is linked to Tenant2. User2 has an account in Tenant2 and a guest account in Tenant1.\n\nUser2 uses Microsoft Sentinel notebooks in Microsoft Visual Studio Code and the Microsoft Sentinel Model Context Protocol (MCP) server for threat hunting. User2 can access multiple Microsoft Sentinel workspaces.\n\nWhen User2 signs in to Visual Studio Code, the MCP connection uses a token from Tenant2. You need to configure the MCP connection to meet the following requirements:\n\n• Ensure that Visual Studio Code authenticates User2 to Tenant1.\n• Ensure that hunting sessions run only against workspace ID 11111111-2222-3333-4444-555555555555.\n\nHow should you complete the JSON snippet and the prompt? Select one option for each blank in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n{\n  \"Sentinel-mcp-server\": {\n    \"type\": \"http\",\n    \"url\": \"<URL>\",\n    \"headers\": {\n      \"[1]\": \"<tenant_id>\"\n    }\n  }\n}\n\n1. HTTP header [1] (A–D)\n2. Prompt suffix [2] (E–H)",
+      "options": {
+        "A": "Authorization",
+        "B": "workspaceId",
+        "C": "x-mcp-client-tenant-id",
+        "D": "x-ms-tenant-id",
+        "E": "List workspaces before every query.",
+        "F": "Run against any available workspace.",
+        "G": "Use '11111111-2222-3333-4444-555555555555' as the workspaceId.",
+        "H": "Use 'default' as the workspaceId."
+      },
+      "answer": "C, G",
+      "explanation": "C – Set the x-mcp-client-tenant-id header to the tenant ID of Tenant1. This directs Visual Studio Code to request a token for the guest account in the resource tenant, Tenant1. Tenant2 is the home tenant of User2.\n\nG – The prompt specifies the exact workspaceId. When search_tables and query_lake receive this ID as a parameter, they scope the individual search or query to that workspace. 'default' selects the default workspace and does not guarantee a particular ID.\n\nThe prompt guides queries and leaves the permissions of User2 unchanged. Enforcing a hard access boundary requires restricting those permissions. This scenario assumes the Data Exploration tools. Microsoft documents that the Triage tools do not support this cross-tenant guest scenario."
+    }
+  },
+  {
+    "id": 191,
+    "de": {
+      "frage": "Sie haben ein Windows 11-Gerät namens Device1, das in Microsoft Defender for Endpoint integriert ist. Auf Device1 ist der Manipulationsschutz aktiviert.\n\nSie untersuchen eine potenzielle Bedrohung auf Device1 und aktivieren den Problembehandlungsmodus für das Gerät.\n\nSie müssen den Manipulationsschutz auf Device1 vorübergehend deaktivieren.\n\nWelches PowerShell-Cmdlet sollten Sie auf Device1 ausführen?",
+      "optionen": {
+        "A": "MDELiveAnalyzer.ps1",
+        "B": "Set-MpPreference",
+        "C": "Get-MpComputerStatus",
+        "D": "mpcmdrun.exe"
+      },
+      "antwort": "B",
+      "erklärung": "B – Mit Set-MpPreference ändern Sie Einstellungen von Microsoft Defender Antivirus. Der aktive Problembehandlungsmodus ermöglicht die vorübergehende Änderung des Manipulationsschutzes. Nach Ablauf des Modus gelten wieder die durch die Richtlinie vorgegebenen Einstellungen.\n\nGet-MpComputerStatus (C) zeigt den aktuellen Schutzstatus an. MDELiveAnalyzer.ps1 (A) dient der Diagnose und mpcmdrun.exe (D) ist ein Befehlszeilentool für Microsoft Defender Antivirus."
+    },
+    "en": {
+      "question": "You have a Windows 11 device named Device1 that is onboarded to Microsoft Defender for Endpoint and has tamper protection enabled.\n\nYou are investigating a potential threat on Device1.\n\nYou enable troubleshooting mode for Device1.\n\nYou need to temporarily disable tamper protection on Device1.\n\nWhich PowerShell command should you run on Device1?",
+      "options": {
+        "A": "MDELiveAnalyzer.ps1",
+        "B": "Set-MpPreference",
+        "C": "Get-MpComputerStatus",
+        "D": "mpcmdrun.exe"
+      },
+      "answer": "B",
+      "explanation": "B – Set-MpPreference changes Microsoft Defender Antivirus settings. Active troubleshooting mode allows a temporary change to tamper protection. When the mode expires, the policy-managed settings take effect again.\n\nGet-MpComputerStatus (C) reports the current protection status. MDELiveAnalyzer.ps1 (A) collects diagnostic information, and mpcmdrun.exe (D) is a Microsoft Defender Antivirus command-line utility."
+    }
+  },
+  {
+    "id": 192,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E3-Abonnement mit zwei Benutzern namens User1 und User2.\n\nEine Phishingwarnung deutet darauf hin, dass das Konto von User1 vor 240 Tagen kompromittiert worden sein könnte.\n\nUser2 durchsucht das Überwachungsprotokoll nach Aktivitäten von User1 und findet KEINE MailItemsAccessed-Ereignisse für User1.\n\nSie müssen sicherstellen, dass User2 künftig die Überwachungsdaten von User1 auch dann abfragen kann, wenn die Ereignisse bis zu 240 Tage zurückliegen. Die Kosten müssen so gering wie möglich bleiben.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Weisen Sie User1 und User2 jeweils eine Microsoft 365 E5-Lizenz zu.",
+        "B": "Fügen Sie User2 der Rollengruppe „Audit Reader“ hinzu.",
+        "C": "Weisen Sie User1 eine Microsoft 365 E5-Lizenz zu.",
+        "D": "Weisen Sie User2 eine Microsoft 365 E5-Lizenz zu."
+      },
+      "antwort": "C",
+      "erklärung": "C – MailItemsAccessed ist bereits bei Microsoft 365 E3 standardmäßig aktiviert. Audit (Standard) bewahrt die Einträge jedoch nur 180 Tage auf. Mit Microsoft 365 E5 werden die Exchange-Aktivitäten von User1 standardmäßig ein Jahr lang aufbewahrt. Damit sind die geforderten 240 Tage abgedeckt.\n\nFür die Aufbewahrung zählt die Lizenz des Benutzers, dessen Aktivität den Eintrag erzeugt. User2 kann bereits suchen. Weder die Rolle „Audit Reader“ noch eine E5-Lizenz für User2 verlängert die Aufbewahrung für User1. Daher genügt unter den angebotenen Optionen eine E5-Lizenz für User1. Bereits abgelaufene Einträge werden dadurch nicht wiederhergestellt."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E3 subscription that contains two users named User1 and User2.\n\nA phishing alert indicates that User1 might have been compromised 240 days ago.\n\nUser2 performs an audit search of User1's activity and does NOT find any MailItemsAccessed events for User1.\n\nYou need to ensure that User2 can query the audit data of User1 for future events that are up to 240 days old. The solution must minimize costs.\n\nWhat should you do?",
+      "options": {
+        "A": "Assign User1 and User2 a Microsoft 365 E5 license each.",
+        "B": "Add User2 to the Audit Reader role group.",
+        "C": "Assign User1 a Microsoft 365 E5 license.",
+        "D": "Assign User2 a Microsoft 365 E5 license."
+      },
+      "answer": "C",
+      "explanation": "C – MailItemsAccessed is already enabled by default with Microsoft 365 E3. However, Audit (Standard) retains the records for only 180 days. With Microsoft 365 E5, Exchange audit records generated by User1 are retained for one year by default, covering the required 240 days.\n\nRetention depends on the license of the user whose activity generates the record. User2 can already search the audit log. Neither the Audit Reader role nor an E5 license for User2 extends retention for User1. Of the available options, assigning E5 to User1 alone meets the requirement at the lowest cost. The upgrade cannot recover expired records."
+    }
+  },
+  {
+    "id": 193,
+    "label": "193-new",
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/193-new.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich, der mit dem Microsoft Defender-Portal verbunden ist.\n\nEine Abfrage für die erweiterte Suche auf Basis von BehaviorInfo liefert Verhaltensdatensätze der Benutzer- und Entitätsverhaltensanalyse (UEBA). Der zugehörige Benutzerprinzipalname (UPN) fehlt jedoch, da an einem Verhalten unterschiedliche Entitätstypen beteiligt sein können.\n\nSie müssen jeden zurückgegebenen Verhaltensdatensatz mit den zugehörigen Benutzer- und Entitätsdatensätzen verknüpfen und den UPN ausgeben.\n\nWas sollten Sie konfigurieren? Wählen Sie für jeden Punkt eine Option. Jede richtige Auswahl zählt einen Punkt.\n\n1. Verknüpfungsschlüssel für die Verhaltens- und Entitätsdatensätze (A–C)\n2. Feld für die Ausgabe des zugehörigen UPN (D–F)",
+      "optionen": {
+        "A": "AccountUpn",
+        "B": "BehaviorId",
+        "C": "bin(TimeGenerated, 5m)",
+        "D": "Geben Sie Description aus BehaviorInfo aus.",
+        "E": "Geben Sie AccountUpn aus BehaviorEntities aus.",
+        "F": "Geben Sie EntityType aus BehaviorEntities aus."
+      },
+      "antwort": "B, E",
+      "erklärung": "B – Die gemeinsame BehaviorId verknüpft einen Datensatz aus BehaviorInfo mit allen beteiligten Entitäten in BehaviorEntities. Ein Zeitfenster kann mehrere voneinander unabhängige Verhaltensweisen enthalten.\n\nE – AccountUpn aus BehaviorEntities enthält den Benutzerprinzipalnamen, sofern er für die jeweilige Entität vorliegt. EntityType gibt nur den Entitätstyp an. Bei Geräten oder IP-Adressen kann der UPN leer sein.\n\nBeispiel für die Verknüpfung und Ausgabe:\n\nBehaviorInfo\n| join kind=inner BehaviorEntities on BehaviorId\n| project BehaviorId, EntityType, AccountUpn"
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that is connected to the Microsoft Defender portal.\n\nYou have an advanced hunting query based on BehaviorInfo that returns User and Entity Behavior Analytics (UEBA) behavior records, but the associated user principal name (UPN) is missing because the behavior records include multiple types of entities.\n\nYou need to correlate each behavior record returned by the query with the associated user and entity records and display the UPN.\n\nWhat should you configure? Select one option for each item in the answer area.\n\nNOTE: Each correct selection is worth one point.\n\n1. Join key to correlate behaviors to user and entity records (A–C)\n2. Field to project for the associated UPN (D–F)",
+      "options": {
+        "A": "AccountUpn",
+        "B": "BehaviorId",
+        "C": "bin(TimeGenerated, 5m)",
+        "D": "Project Description from BehaviorInfo.",
+        "E": "Project AccountUpn from BehaviorEntities.",
+        "F": "Project EntityType from BehaviorEntities."
+      },
+      "answer": "B, E",
+      "explanation": "B – The shared BehaviorId links a record in BehaviorInfo to all entities involved in that behavior in BehaviorEntities. A time window can contain several unrelated behaviors.\n\nE – AccountUpn in BehaviorEntities contains the user principal name when one is available for that entity. EntityType only identifies the type of entity. Devices and IP addresses can have an empty UPN.\n\nExample join and projection:\n\nBehaviorInfo\n| join kind=inner BehaviorEntities on BehaviorId\n| project BehaviorId, EntityType, AccountUpn"
+    }
+  },
+  {
+    "id": 194,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft Graph-Aktivitätsprotokolle an einen Log Analytics-Arbeitsbereich sendet.\n\nSie erhalten die Meldung, dass das Zugriffstoken eines Benutzers kompromittiert wurde.\n\nIm Microsoft Entra-Anmeldeprotokoll identifizieren Sie einen verdächtigen Eintrag und erfassen die eindeutige ID des Tokens.\n\nSie müssen ermitteln, welche Microsoft Graph-Vorgänge mit diesem Zugriffstoken ausgeführt wurden. Dabei sollen möglichst wenige Aktivitäten anderer Tokens desselben Benutzers oder derselben Sitzung in die Ergebnisse einfließen.\n\nNach welchem Attribut sollten Sie die Microsoft Graph-Aktivitätsprotokolle filtern?",
+      "optionen": {
+        "A": "SessionId",
+        "B": "SignInActivityId",
+        "C": "OperationId",
+        "D": "UserId"
+      },
+      "antwort": "B",
+      "erklärung": "B – Vergleichen Sie SignInActivityId in MicrosoftGraphActivityLogs mit dem Wert von UniqueTokenIdentifier aus dem verdächtigen Microsoft Entra-Anmeldeeintrag. So ordnen Sie die Graph-Anforderungen dem betreffenden Zugriffstoken zu.\n\nSessionId (A) umfasst die gesamte Sitzung und UserId (D) alle Aktivitäten des Benutzers im Suchzeitraum. Beide können mehrere Tokens einschließen. OperationId (C) kennzeichnet eine einzelne Anforderung oder einen Anforderungsstapel.\n\nDas aktuelle Tabellenschema enthält außerdem UniqueTokenId. Dieses Feld steht hier nicht zur Auswahl. Microsoft verwendet für den Abgleich mit dem Entra-Anmeldeprotokoll SignInActivityId."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that sends Microsoft Graph activity logs to a Log Analytics workspace.\n\nYou receive a report that a user's access token was compromised.\n\nYou identify a suspicious Microsoft Entra sign-in entry and capture the token's unique ID.\n\nYou need to identify the Microsoft Graph operations performed by the access token. The solution must minimize the inclusion of activity generated by other tokens issued for the same user or session.\n\nWhich attribute should you use to filter the Microsoft Graph activity logs?",
+      "options": {
+        "A": "SessionId",
+        "B": "SignInActivityId",
+        "C": "OperationId",
+        "D": "UserId"
+      },
+      "answer": "B",
+      "explanation": "B – Compare SignInActivityId in MicrosoftGraphActivityLogs with the UniqueTokenIdentifier value from the suspicious Microsoft Entra sign-in record. This links Graph requests to the access token under investigation.\n\nSessionId (A) covers an entire session and UserId (D) covers the user's activity during the search period. Both can include multiple tokens. OperationId (C) identifies a single request or a batch of requests.\n\nThe current table schema also includes UniqueTokenId. That field is not among the choices. Microsoft uses SignInActivityId to correlate Graph requests with the Entra sign-in log."
+    }
+  },
+  {
+    "id": 195,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft Purview verwendet. Das einheitliche Überwachungsprotokoll ist aktiviert.\n\nUser1 meldet den Empfang einer verdächtigen E-Mail mit einer Microsoft Excel-Datei im Anhang.\n\nSie vermuten, dass kurz nach dem Öffnen des Anhangs über das Konto von User1 eine neue Posteingangsregel erstellt und auf Dateien in Microsoft SharePoint Online zugegriffen wurde.\n\nSie müssen die Protokolleinträge zu allen drei Ereignissen in einen einzigen Datensatz exportieren.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Aktivitäts-Explorer (Activity explorer)",
+        "B": "eDiscovery",
+        "C": "Suche im Überwachungsprotokoll (Audit log search)",
+        "D": "Data Security Posture Management"
+      },
+      "antwort": "C",
+      "erklärung": "C – Mit der Suche im einheitlichen Überwachungsprotokoll von Microsoft Purview können Sie die Aktivitäten von User1 in Exchange Online und SharePoint Online für denselben Zeitraum suchen und die Ergebnisse gemeinsam als CSV-Datei exportieren.\n\nAls erstes Ereignis ist hier der Zugriff auf den Anhang gemeint. Microsoft dokumentiert AttachmentAccess für Zugriffe über die Microsoft Graph-API. Die Erstellung einer Posteingangsregel kann je nach Client unter New-InboxRule oder UpdateInboxRules erscheinen. FileAccessed erfasst den Zugriff auf eine SharePoint-Datei.\n\nDie Aufgabe nennt den Zugriffsweg für den Anhang nicht. Der Export enthält alle drei Ereignisse nur, wenn sie protokolliert wurden. Ein lokal in Excel geöffneter Anhang erzeugt nicht zwingend einen eigenen AttachmentAccess-Eintrag."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Purview and has the unified audit log enabled.\n\nA user named User1 reports receiving a suspicious email that has an attached Microsoft Excel file.\n\nYou suspect that shortly after the attachment was opened, User1's account was used to create a new Inbox rule and access files in Microsoft SharePoint Online.\n\nYou need to export a single dataset that contains the records of all three events.\n\nWhat should you use?",
+      "options": {
+        "A": "Activity explorer",
+        "B": "eDiscovery",
+        "C": "Audit log search",
+        "D": "Data Security Posture Management"
+      },
+      "answer": "C",
+      "explanation": "C – Microsoft Purview audit log search lets you search the unified audit log for User1's Exchange Online and SharePoint Online activities over the same time range and export the combined results to a single CSV file.\n\nThis question treats attachment access as the first event. Microsoft documents AttachmentAccess for access through the Microsoft Graph API. Depending on the client, creating an Inbox rule can appear as New-InboxRule or UpdateInboxRules. FileAccessed records access to a SharePoint file.\n\nThe question does not specify how the attachment was accessed. The export can include all three events only if they were logged. Opening an attachment locally in Excel does not guarantee a separate AttachmentAccess record."
+    }
+  },
+  {
+    "id": 196,
+    "de": {
+      "frage": "Sie haben ein Windows 11-Gerät namens Device1, das in Microsoft Defender for Endpoint integriert ist. Auf Device1 ist der Manipulationsschutz aktiviert.\n\nEin Benutzer meldet, dass Microsoft Defender Antivirus die Installation einer Geschäftsanwendung (LOB) blockiert.\n\nSie aktivieren den Problembehandlungsmodus auf Device1.\n\nSie müssen die Protokolle und Momentaufnahmen der Einstellungen abrufen, die Defender for Endpoint im Rahmen der Problembehandlung auf Device1 erfasst. Der Verwaltungsaufwand muss möglichst gering sein.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Starten Sie eine Live Response-Sitzung.",
+        "B": "Starten Sie eine automatisierte Untersuchung.",
+        "C": "Sammeln Sie die Diagnosedateien für die Problembehandlung von Microsoft Defender Antivirus.",
+        "D": "Sammeln Sie ein Untersuchungspaket."
+      },
+      "antwort": "D",
+      "erklärung": "D – Wählen Sie auf der Geräteseite von Device1 im Microsoft Defender-Portal „Untersuchungspaket sammeln“ (Collect investigation package). Damit rufen Sie die Betriebsprotokolle und die Momentaufnahmen der Einstellungen gemeinsam ab.\n\nDefender for Endpoint erstellt eine Momentaufnahme von MpPreference vor Beginn des Problembehandlungsmodus und eine zweite kurz vor dessen Ablauf. Während der Modus aktiv ist, zeichnet Defender die Betriebsereignisse auf. Um beide Momentaufnahmen zu erhalten, sammeln Sie das Paket nach Ablauf des Modus. Die Daten bleiben bis zur Abholung auf dem Gerät."
+    },
+    "en": {
+      "question": "You have a Windows 11 device named Device1 that is onboarded to Microsoft Defender for Endpoint and has tamper protection enabled.\n\nA user reports that Microsoft Defender Antivirus is blocking the installation of a line-of-business (LOB) application.\n\nYou enable troubleshooting mode on Device1.\n\nYou need to retrieve the logs and the settings snapshots collected by Defender for Endpoint when Device1 is in troubleshooting mode. The solution must minimize administrative effort.\n\nWhat should you do?",
+      "options": {
+        "A": "Initiate a live response session.",
+        "B": "Initiate an automated investigation.",
+        "C": "Collect the Microsoft Defender Antivirus troubleshooting diagnostic files.",
+        "D": "Collect an investigation package."
+      },
+      "answer": "D",
+      "explanation": "D – Select Collect investigation package on the Device1 page in the Microsoft Defender portal. This retrieves the operational logs and settings snapshots together.\n\nDefender for Endpoint takes a snapshot of MpPreference before troubleshooting mode starts and a second one just before it expires. Defender collects operational logs while the mode is active. To obtain both snapshots, collect the package after troubleshooting mode expires. The data remains on the device until collected."
+    }
+  },
+  {
+    "id": 197,
+    "de": {
+      "frage": "Sie haben einen Microsoft-Sentinel-Arbeitsbereich, der einen Vorfall enthält, der durch die Analyseregel „Brute force attack against Azure Portal“ ausgelöst wurde.\n\nSie müssen die Geolocation-Informationen ermitteln, die diesem Vorfall entsprechen.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Prüfen Sie unter „Incidents“ die Details der mit dem Vorfall verknüpften Entität „AccountCustomEntity“.",
+        "B": "Prüfen Sie unter „Investigation“ die Erkenntnisse (Insights) der Vorfallsentität (incident entity).",
+        "C": "Prüfen Sie unter „Incidents“ die Details der mit dem Vorfall verknüpften Entität „IPCustomEntity“.",
+        "D": "Prüfen Sie unter „Overview“ die Karte „Potential malicious events“."
+      },
+      "antwort": "C",
+      "erklärung": "C – In Microsoft Sentinel werden Geolocation-Informationen (z. B. Land/Region, Bundesland, Stadt, Koordinaten, Organisation/ASN und Anbieter) über die IP-Entität bereitgestellt. Wenn Sie unter „Incidents“ den Vorfall öffnen und die Details bzw. die Entitätsseite der verknüpften IP-Entität (in älteren Regeln als IPCustomEntity bezeichnet) prüfen, sehen Sie die zugehörigen Geolocation-Daten von Microsoft Threat Intelligence.\n\nHinweis zur aktuellen Dokumentation: IPCustomEntity ist die ältere Benennung für benutzerdefinierte Entitäten; aktuelle Analyseregeln verwenden Entitätszuordnungen (Entity Mapping, Typ „IP“, Bezeichner „Address“). Zudem zeigt das Widget „Top Insights“ in den Vorfallsdetails und die IP-Entitätsseite (bzw. das Untersuchungsdiagramm bei Auswahl der IP-Entität) Geolocation-Kontext an.\n\nAccountCustomEntity (A) bezieht sich auf ein Benutzerkonto und enthält keine IP-Geolocation. Im Untersuchungsdiagramm (B) gehören Insights zu konkreten Entitäten wie IP oder Konto, nicht zu einer „Vorfallsentität“. Die (ältere) Übersichtskarte „Potential malicious events“ (D) visualisiert allgemeinen Netzwerkverkehr mit bekannten bösartigen IPs aus Threat-Intelligence-Feeds und ist nicht gezielt diesem einzelnen Vorfall zugeordnet."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that contains an incident triggered by the \"Brute force attack against Azure Portal\" analytics rule.\n\nYou need to identify the geolocation information that corresponds to the incident.\n\nWhat should you do?",
+      "options": {
+        "A": "From Incidents, review the details of the AccountCustomEntity entity associated with the incident.",
+        "B": "From Investigation, review insights on the incident entity.",
+        "C": "From Incidents, review the details of the IPCustomEntity entity associated with the incident.",
+        "D": "From Overview, review the Potential malicious events map."
+      },
+      "answer": "C",
+      "explanation": "C – In Microsoft Sentinel, geolocation information (such as country/region, state, city, coordinates, organization/ASN, and carrier) is attached to IP entities. Opening the incident from Incidents and reviewing the details or entity page of the associated IP entity (called IPCustomEntity in legacy rule schemas) displays the geolocation context supplied by Microsoft Threat Intelligence.\n\nCurrent documentation note: IPCustomEntity is legacy custom-entity naming; current analytics rules use entity mapping (entity type IP, identifier Address). Geolocation context is also surfaced via the Top Insights widget on the incident details view and on the IP entity page (or by selecting the IP entity node in the investigation graph).\n\nAccountCustomEntity (A) represents a user account rather than IP geolocation. In the investigation graph (B), insights belong to specific entities such as an IP address or account rather than an \"incident entity\". The (legacy) Overview \"Potential malicious events\" map (D) visualizes general traffic matching known malicious IP threat intelligence indicators and is not scoped to this specific incident."
+    }
+  },
+  {
+    "id": 198,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement, das Microsoft Defender XDR verwendet. Sie aktivieren die automatische Angriffsunterbrechung (Automatic attack disruption).\n\nWährend eines aktuellen Ransomware-Vorfalls hat Defender for Endpoint automatisch auf den Vorfall reagiert. Sie müssen die automatischen Reaktionen von Defender for Endpoint auf den Vorfall überprüfen.\n\nWas sollten Sie im Microsoft Defender-Portal verwenden?",
+      "optionen": {
+        "A": "Erweiterte Suche (Advanced hunting)",
+        "B": "Vorfälle (Incidents)",
+        "C": "Info-Center (Action center)",
+        "D": "Bedrohungsanalyse (Threat analytics)"
+      },
+      "antwort": "C",
+      "erklärung": "C – Im Microsoft Defender-Portal ist das Info-Center (Actions & submissions > Action center) der zentrale Ort zum Überprüfen, Nachverfolgen und ggf. Rückgängigmachen automatischer und manueller Wartungs- bzw. Reaktionsaktionen. Auf der Registerkarte „Verlauf“ (History) werden alle ausgeführten automatischen Reaktionen von Defender for Endpoint und der automatischen Angriffsunterbrechung (z. B. Geräte- oder Benutzereindämmung, Datei-Quarantäne) samt Details, Auslöser und Status aufgeführt.\n\nVorfälle (B) zeigt beim jeweiligen Vorfall zwar ebenfalls einen „Attack disruption“-Tag, eine Zusammenfassungskarte und betroffene Assets an, das Action center ist jedoch die dedizierte Ansicht zur Überprüfung und Verwaltung sämtlicher automatischen Reaktions- und Eindämmungsaktionen.\n\nDie erweiterte Suche (A) dient KQL-Abfragen über Ereignistabellen (etwa DisruptionAndResponseEvents) für proaktives Hunting, nicht als dedizierte Übersicht automatischer Reaktionen. Die Bedrohungsanalyse (D) liefert Threat-Intelligence-Berichte zu aktiven Bedrohungen und Kampagnen, keine Übersicht der ausgeführten Gegenmaßnahmen eines Vorfalls."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender XDR. You enable automatic attack disruption.\n\nDuring a recent ransomware incident, Defender for Endpoint responded automatically to the incident. You need to review the automatic responses of Defender for Endpoint to the incident.\n\nWhat should you use in the Microsoft Defender portal?",
+      "options": {
+        "A": "Advanced hunting",
+        "B": "Incidents",
+        "C": "Action center",
+        "D": "Threat analytics"
+      },
+      "answer": "C",
+      "explanation": "C – In the Microsoft Defender portal, the Action center (Actions & submissions > Action center) is the centralized hub for reviewing, auditing, and optionally undoing automated and manual remediation and response actions. On the History tab, you can review completed automatic responses from Defender for Endpoint and automatic attack disruption (such as device/user containment or file quarantine), including details, trigger context, and status.\n\nIncidents (B) also shows an Attack disruption tag, summary card, and affected assets on the incident page, whereas the Action center is the dedicated view for reviewing and managing all automatic response and containment actions.\n\nAdvanced hunting (A) is used for KQL queries across event tables (such as DisruptionAndResponseEvents) for threat hunting rather than as the dedicated action-review UI. Threat analytics (D) provides threat intelligence reports on active threats and campaigns, not the executed response actions for an incident."
+    }
+  },
+  {
+    "id": 199,
+    "de": {
+      "frage": "Sie haben einen Microsoft Entra-Mandanten und einen Microsoft Sentinel-Arbeitsbereich namens Workspace1.\n\nSie müssen die Langzeitaufbewahrung (Long-term retention) von Microsoft Entra-Überwachungsprotokollen in Workspace1 konfigurieren. Die Lösung muss die Aufbewahrungsdauer der Protokolle maximieren.\n\nAuf welchen Wert sollten Sie die Aufbewahrungsdauer festlegen?",
+      "optionen": {
+        "A": "2 Jahre",
+        "B": "4 Jahre",
+        "C": "7 Jahre",
+        "D": "12 Jahre"
+      },
+      "antwort": "D",
+      "erklärung": "D – Laut aktueller Microsoft-Dokumentation für Azure Monitor Logs, Log Analytics und Microsoft Sentinel kann die Gesamtaufbewahrungsdauer (Total retention = interaktive Analytics-Aufbewahrung plus Langzeitaufbewahrung/Archiv bzw. Microsoft Sentinel Data Lake) für Tabellen wie AuditLogs auf bis zu 12 Jahre (4.383 Tage) festgelegt werden.\n\n2 Jahre (A, 730 Tage) ist das Maximum für die reine interaktive Aufbewahrung im Analytics-Tarif. 4 Jahre (B) ist nicht das Maximum. 7 Jahre (C, 2.556 Tage) war der frühere Höchstwert für die Archivaufbewahrung und gilt teilweise noch als Limit in älteren CLI-Parametern oder veralteten Prüfungsunterlagen; im Portal und über die REST-API sind heute bis zu 12 Jahre möglich."
+    },
+    "en": {
+      "question": "You have a Microsoft Entra tenant and a Microsoft Sentinel workspace named Workspace1.\n\nYou need to configure the long-term retention of Microsoft Entra audit logs in Workspace1. The solution must maximize the retention of the logs.\n\nTo what should you set the retention period?",
+      "options": {
+        "A": "2 years",
+        "B": "4 years",
+        "C": "7 years",
+        "D": "12 years"
+      },
+      "answer": "D",
+      "explanation": "D – According to current Microsoft documentation for Azure Monitor Logs, Log Analytics, and Microsoft Sentinel, the total retention period (interactive Analytics retention plus long-term/archive retention, or Microsoft Sentinel data lake) for tables such as AuditLogs can be configured up to 12 years (4,383 days).\n\n2 years (A, 730 days) is the maximum for interactive Analytics-tier retention alone. 4 years (B) is not the maximum. 7 years (C, 2,556 days) was the previous archive limit and may still appear as a limit in older CLI documentation or outdated exam material, whereas the portal and REST API now support up to 12 years."
+    }
+  },
+  {
+    "id": 200,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement mit 1.000 Windows 11-Geräten.\n\nAuf den Geräten sind Microsoft 365 Apps installiert und die Geräte sind in Microsoft Defender for Endpoint integriert.\n\nSie müssen die folgenden Gerätebedrohungen eindämmen:\n\n• Microsoft Excel-Makros, die Skripte von nicht vertrauenswürdigen Websites herunterladen\n• Benutzer, die ausführbare Anhänge in Microsoft Outlook öffnen\n• Outlook-Regel- und Formular-Exploits (Outlook rules and forms exploits)\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Antivirus-Ausschlüsse von Microsoft Defender for Endpoint",
+        "B": "Adaptive Anwendungssteuerung (Adaptive application control) in Microsoft Defender for Cloud",
+        "C": "Regeln zur Verringerung der Angriffsfläche (Attack surface reduction rules) von Microsoft Defender for Endpoint",
+        "D": "Windows Defender Firewall-Regeln"
+      },
+      "antwort": "C",
+      "erklärung": "C – Regeln zur Verringerung der Angriffsfläche (ASR-Regeln) in Microsoft Defender for Endpoint adressieren genau diese Verhaltensmuster:\n• Excel-Makros / Skript-Downloads: u. a. „Block all Office applications from creating child processes“ (d4f940ab-401b-4efc-aadc-ad5f3c50688a), „Block Office applications from creating executable content“ (3b576869-a4ec-4529-8536-b80a7769e899), „Block Win32 API calls from Office macros“ (92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b) und „Block JavaScript or VBScript from launching downloaded executable content“ (d3e037e1-3eb8-44c8-a917-57927947596d).\n• Ausführbare Anhänge in Outlook: „Block executable content from email client and webmail“ (be9ba2d9-53ea-4cdc-84e5-9b1eeee46550).\n• Outlook-Regel- und Formular-Exploits: „Block Office communication application from creating child processes“ (26190899-1602-49e8-8b27-eb1d0a1ce869) — laut Microsoft-Dokumentation explizit auch gegen Outlook-Regel- und Formular-Exploits.\n\nAntivirus-Ausschlüsse (A) verringern den Schutz, statt Bedrohungen abzuwehren. Adaptive application control in Defender for Cloud (B) richtet sich an Azure-/Arc-Server, nicht an Windows-11-Office-/Outlook-Exploits. Windows Defender Firewall-Regeln (D) steuern Netzwerkverkehr, keine Makro-, Anhangs- oder Outlook-Exploit-Aktionen."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that contains 1,000 Windows 11 devices.\n\nThe devices have Microsoft 365 Apps installed and are onboarded to Microsoft Defender for Endpoint.\n\nYou need to mitigate the following device threats:\n\n• Microsoft Excel macros that download scripts from untrusted websites\n• Users that open executable attachments in Microsoft Outlook\n• Outlook rules and forms exploits\n\nWhat should you use?",
+      "options": {
+        "A": "Antivirus exclusions of Microsoft Defender for Endpoint",
+        "B": "Adaptive application control in Microsoft Defender for Cloud",
+        "C": "Attack surface reduction rules of Microsoft Defender for Endpoint",
+        "D": "Windows Defender Firewall rules"
+      },
+      "answer": "C",
+      "explanation": "C – Attack surface reduction (ASR) rules in Microsoft Defender for Endpoint directly target these behaviors:\n• Excel macros / downloaded scripts: rules such as \"Block all Office applications from creating child processes\" (d4f940ab-401b-4efc-aadc-ad5f3c50688a), \"Block Office applications from creating executable content\" (3b576869-a4ec-4529-8536-b80a7769e899), \"Block Win32 API calls from Office macros\" (92e97fa1-2edf-4476-bdd6-9dd0b4dddc7b), and \"Block JavaScript or VBScript from launching downloaded executable content\" (d3e037e1-3eb8-44c8-a917-57927947596d).\n• Executable attachments in Outlook: \"Block executable content from email client and webmail\" (be9ba2d9-53ea-4cdc-84e5-9b1eeee46550).\n• Outlook rules and forms exploits: \"Block Office communication application from creating child processes\" (26190899-1602-49e8-8b27-eb1d0a1ce869) — explicitly documented by Microsoft to mitigate Outlook rules and forms exploits.\n\nAntivirus exclusions (A) reduce protection instead of mitigating threats. Adaptive application control in Defender for Cloud (B) targets server workloads rather than Windows 11 Office/Outlook exploit behaviors. Windows Defender Firewall rules (D) filter network traffic rather than macro, attachment, or Outlook exploit actions."
+    }
+  },
+  {
+    "id": 201,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das einen virtuellen Computer namens VM1 enthält und Microsoft Defender for Cloud verwendet. In Microsoft Defender for Cloud ist die automatische Bereitstellung für die Verwendung des Azure Monitor Agent konfiguriert.\n\nSie müssen eine benutzerdefinierte Warnungsunterdrückungsregel (alert suppression rule) erstellen, um Fehlalarme wegen verdächtiger PowerShell-Verwendung auf VM1 zu unterdrücken.\n\nWas sollten Sie zuerst tun?",
+      "optionen": {
+        "A": "Führen Sie auf VM1 das Cmdlet Get-MpThreatCatalog aus.",
+        "B": "Lösen Sie auf VM1 eine PowerShell-Warnung aus.",
+        "C": "Fügen Sie in Microsoft Defender for Cloud eine Workflowautomatisierung hinzu.",
+        "D": "Exportieren Sie die Warnungen aus Microsoft Defender for Cloud in einen Log Analytics-Arbeitsbereich."
+      },
+      "antwort": "B",
+      "erklärung": "B – Laut Microsoft-Dokumentation für Microsoft Defender for Cloud gilt eine Warnungsunterdrückungsregel nur für Warnungstypen, die bereits mindestens einmal ausgelöst wurden. Daher müssen Sie zuerst eine PowerShell-Warnung auf VM1 auslösen, um sie im Portal (entweder direkt über die Warnung mit „Suppress similar alerts“ > „Create suppression rule“ oder unter „Suppression rules“ > „Custom“) auswählen und mit Entitätsbedingungen auf VM1 einschränken zu können.\n\nGet-MpThreatCatalog (A) listet lokal den Microsoft Defender Antivirus-Bedrohungskatalog auf und hilft nicht beim Erstellen einer Defender for Cloud-Unterdrückungsregel. Workflowautomatisierung (C) startet Logik-Apps als Reaktion auf Warnungen/Empfehlungen, ist aber keine Voraussetzung für Unterdrückungsregeln. Der Export in einen Log Analytics-Arbeitsbereich (D) dient der Protokollierung/Weiterleitung und ist für Unterdrückungsregeln ebenfalls nicht erforderlich."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a virtual machine named VM1 and uses Microsoft Defender for Cloud. Microsoft Defender for Cloud has automatic provisioning configured to use Azure Monitor Agent.\n\nYou need to create a custom alert suppression rule that will suppress false positive alerts for suspicious use of PowerShell on VM1.\n\nWhat should you do first?",
+      "options": {
+        "A": "On VM1, run the Get-MpThreatCatalog cmdlet.",
+        "B": "On VM1, trigger a PowerShell alert.",
+        "C": "From Microsoft Defender for Cloud, add a workflow automation.",
+        "D": "From Microsoft Defender for Cloud, export the alerts to a Log Analytics workspace."
+      },
+      "answer": "B",
+      "explanation": "B – According to the Microsoft Defender for Cloud documentation, a suppression rule applies only to alert types that have already been triggered at least once. You must therefore first trigger a PowerShell alert on VM1 so you can select it in the portal (either from the alert via Suppress similar alerts > Create suppression rule, or under Suppression rules > Custom) and scope the entity conditions to VM1.\n\nGet-MpThreatCatalog (A) lists the local Microsoft Defender Antivirus threat catalog and does not enable Defender for Cloud suppression rules. Workflow automation (C) triggers Logic Apps in response to alerts or recommendations and is not required for suppression rules. Continuous export to a Log Analytics workspace (D) is used for storing or forwarding alert data, not creating suppression rules."
+    }
+  },
+  {
+    "id": 202,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich namens Workspace1, der mit dem Microsoft Sentinel Data Lake verbunden ist. Workspace1 bewahrt 12 Jahre historischer Daten im Data Lake-Tarif auf.\n\nSie planen, eine erweiterte Hunting-Abfrage auszuführen, die join über mehrere Tabellen verwendet und direkt auf die Daten im Data Lake zugreift.\n\nSie müssen sicherstellen, dass Sie die Abfrage sowohl bei Bedarf während Untersuchungen als auch nach einem Zeitplan ausführen können. Die Lösung muss sicherstellen, dass die Abfrage asynchron ausgeführt werden kann.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "einen Suchauftrag (Search job)",
+        "B": "eine geplante Analyseregel, die nur den Analytics-Tarif abfragt",
+        "C": "eine Zusammenfassungsregel (Summary rule)",
+        "D": "einen KQL-Auftrag (KQL job)"
+      },
+      "antwort": "D",
+      "erklärung": "D – KQL-Aufträge (KQL jobs) im Microsoft Sentinel Data Lake führen einmalige (bei Bedarf) oder geplante Abfragen asynchron direkt auf den bis zu 12 Jahre gespeicherten Daten im Data Lake-Tarif aus. Sie unterstützen den vollen KQL-Sprachumfang einschließlich join und union über mehrere Tabellen hinweg.\n\nSuchaufträge (A) sind nur für einmalige Abfragen (nicht zeitgesteuert) ausgelegt, auf eine einzelne Tabelle beschränkt und unterstützen keine join-Operatoren. Eine geplante Analyseregel nur für den Analytics-Tarif (B) greift nicht auf den Data Lake-Tarif zu. Zusammenfassungsregeln (C) dienen der regelmäßigen, geplanten Aggregation umfangreicher Protokolle in Summary-Tabellen, nicht der bedarfsweisen Ausführung während Untersuchungen."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace named Workspace1 that is connected to the Microsoft Sentinel data lake. Workspace1 retains 12 years of historical data in the data lake tier.\n\nYou plan to run an advanced hunting query that uses join across multiple tables and directly accesses the data in the data lake.\n\nYou need to ensure that you can run the query on demand during investigations and on a schedule. The solution must ensure that the query can run asynchronously.\n\nWhat should you use?",
+      "options": {
+        "A": "a search job",
+        "B": "a scheduled analytics rule that queries the analytics tier only",
+        "C": "a summary rule",
+        "D": "a KQL job"
+      },
+      "answer": "D",
+      "explanation": "D – KQL jobs in the Microsoft Sentinel data lake execute one-time (on-demand) or scheduled queries asynchronously directly against data retained for up to 12 years in the data lake tier. They support full KQL operators, including join and union across multiple tables.\n\nSearch jobs (A) are one-time only (not scheduled), limited to a single table, and do not support join operators. A scheduled analytics rule querying only the analytics tier (B) cannot access the data lake tier. Summary rules (C) are designed for frequent scheduled aggregations into summary tables rather than on-demand investigation runs."
+    }
+  },
+  {
+    "id": 203,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich, für den Microsoft Sentinel Data Lake zur Langzeitaufbewahrung aktiviert ist.\n\nSie betreiben ein Microsoft Security Operations Center (SOC), das Jupyter-Notebooks für erweiterte Untersuchungen verwendet.\n\nSie führen wöchentlich eine hypothesengestützte Hunting-Abfrage aus, um potenzielle laterale Bewegungen (Lateral movement) zu erkennen. Die Abfrage sucht nach mehreren fehlgeschlagenen Anmeldungen, gefolgt von einer erfolgreichen Anmeldung.\n\nSie müssen rechenintensive Berechnungen für die Abfrage auslagern und die verarbeiteten Ergebnisse dauerhaft im Data Lake speichern.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Erstellen Sie eine Analyseregel.",
+        "B": "Erstellen Sie einen geplanten Notebook-Auftrag (scheduled notebook job).",
+        "C": "Verwenden Sie Livestream, um die Ergebnisse einer zweiten Hunting-Abfrage fortlaufend anzuhängen.",
+        "D": "Erstellen Sie jede Stunde eine Watchlist aus Rohereignissen."
+      },
+      "antwort": "B",
+      "erklärung": "B – Mit geplanten Jupyter-Notebook-Aufträgen (Notebook jobs) im Microsoft Sentinel Data Lake (erstellt über die Microsoft Sentinel-Erweiterung für Visual Studio Code und überwacht auf der Jobs-Seite im Microsoft Defender-Portal) können Sie wiederkehrende, rechenintensive Hunting- und Analyseaufgaben auf dedizierte Compute-Laufzeitpools (Small, Moderate, Large) auslagern. Über die PySpark-Bibliothek (z. B. MicrosoftSentinelProvider.save_as_table()) werden die verarbeiteten Ergebnisse dauerhaft in benutzerdefinierte Tabellen im Data Lake-Tarif (oder Analytics-Tarif) geschrieben.\n\nEine Analyseregel (A) erzeugt Warnungen/Vorfälle im Analytics-Tarif und dient nicht zum Auslagern rechenintensiver Notebook-Verarbeitung in den Data Lake. Livestream (C) ist eine temporäre, interaktive Sitzung für nahezu Echtzeit-Hunting und speichert Ergebnisse nicht dauerhaft im Data Lake. Watchlists (D) sind kleine Nachschlage-/Referenzlisten zur Anreicherung, nicht zur Speicherung umfangreicher verarbeiteter Ereignisdaten."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that has Microsoft Sentinel data lake enabled for long-term retention.\n\nYou have a Microsoft Security Operations Center (SOC) that uses Jupyter notebooks for advanced investigations.\n\nYou run a weekly, hypothesis-driven hunting query to detect potential lateral movement. The query looks for multiple failed sign-ins followed by a successful sign-in.\n\nYou need to offload heavy computation for the query and persist the processed results to the data lake.\n\nWhat should you do?",
+      "options": {
+        "A": "Create an analytics rule.",
+        "B": "Create a scheduled notebook job.",
+        "C": "Use livestream to continuously append the results of a second hunting query.",
+        "D": "Every hour, create a watchlist from raw events."
+      },
+      "answer": "B",
+      "explanation": "B – Scheduled Jupyter notebook jobs in the Microsoft Sentinel data lake (created with the Microsoft Sentinel extension for Visual Studio Code and monitored on the Jobs page in the Microsoft Defender portal) offload recurring, compute-intensive hunting and transformation tasks to dedicated runtime pools (Small, Moderate, Large). Using the PySpark library (such as MicrosoftSentinelProvider.save_as_table()), processed results can be persisted to custom tables in the data lake tier (or analytics tier).\n\nAn analytics rule (A) generates alerts and incidents in the analytics tier rather than offloading heavy notebook computation to persist results in the data lake. Livestream (C) provides a temporary interactive session for near-real-time hunting and does not persist results to the data lake. Watchlists (D) are small reference datasets for enrichment, not a mechanism for heavy computation or persisting processed event data."
+    }
+  },
+  {
+    "id": 204,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich namens Workspace1, der mit dem Microsoft Sentinel Data Lake verbunden ist und eine Tabelle namens Table1 enthält.\n\nSie müssen einen geplanten KQL-Auftrag (KQL job) namens Job1 erstellen, der stündlich ausgeführt wird, Daten über mehrere Microsoft Sentinel-Arbeitsbereiche hinweg abfragt und die Ausgabe von Job1 in Table1 schreibt.\n\nWas sollten Sie tun?",
+      "optionen": {
+        "A": "Weisen Sie der verwalteten Identität von Job1 die Rolle „Microsoft Sentinel Reader“ auf Workspace1 zu.",
+        "B": "Fügen Sie Job1 eine project-Anweisung hinzu.",
+        "C": "Hängen Sie das Suffix _KQL_CL an Table1 an.",
+        "D": "Stellen Sie sicher, dass die Ausgabe von Job1 dem Schema von Table1 entspricht."
+      },
+      "antwort": "D",
+      "erklärung": "D – Laut Microsoft-Dokumentation zu KQL-Aufträgen im Microsoft Sentinel Data Lake muss das Abfrageergebnis beim Schreiben in eine bereits vorhandene Tabelle (hier Table1) genau dem Schema der Zieltabelle entsprechen (Spaltennamen und Datentypen), um Schemakonflikte bzw. Fehler bei der Erfassung zu vermeiden.\n\nDie Rolle „Microsoft Sentinel Reader“ (A) erlaubt keinen Schreibzugriff auf Workspace1 (zum Erstellen/Schreiben in benutzerdefinierte Tabellen im Analytics-Tarif benötigt die verwaltete Identität des Data Lake, msg-resources-<guid>, die Rolle „Log Analytics Contributor“; zudem besitzt Job1 keine eigene separate Identität). Eine project-Anweisung (B) ist zwar eine Best Practice zur Begrenzung der Spalten und Kosten, stellt für sich allein aber nicht sicher, dass das Ergebnis dem Schema von Table1 entspricht. Das Suffix _KQL_CL (C) wird von Microsoft Sentinel automatisch nur beim Erstellen einer neuen Tabelle durch einen KQL-Auftrag angehängt, nicht bei der vorhandenen Tabelle Table1."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace named Workspace1 that is connected to the Microsoft Sentinel data lake and contains a table named Table1.\n\nYou need to create a scheduled KQL job named Job1 that runs hourly, queries data across multiple Microsoft Sentinel workspaces, and writes the output of Job1 to Table1.\n\nWhat should you do?",
+      "options": {
+        "A": "Assign the Microsoft Sentinel Reader role on Workspace1 to the managed identity of Job1.",
+        "B": "Add a project statement to Job1.",
+        "C": "Append the _KQL_CL suffix to Table1.",
+        "D": "Ensure that the output of Job1 matches the schema of Table1."
+      },
+      "answer": "D",
+      "explanation": "D – According to Microsoft documentation for KQL jobs in the Microsoft Sentinel data lake, when writing query output to an existing table (Table1), the query results must match the schema (column names and data types) of the existing target table to avoid ingestion failures or schema mismatches.\n\nAssigning Microsoft Sentinel Reader (A) does not grant write permissions to Workspace1 (writing/creating custom tables in the analytics tier requires assigning Log Analytics Contributor to the data lake's system-assigned managed identity, msg-resources-<guid>, not a separate managed identity for Job1). Adding a project statement (B) is a best practice for reducing column count and cost, but alone does not ensure compatibility with Table1's schema. Appending _KQL_CL (C) is done automatically by Microsoft Sentinel only when creating a new table from a KQL job, not when targeting the existing Table1."
+    }
+  },
+  {
+    "id": 205,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement.\n\nSie müssen die automatische Angriffsunterbrechung (Automatic attack disruption) von Microsoft Defender XDR so konfigurieren, dass Signale von Microsoft Defender for Cloud Apps verwendet werden.\n\nWelche zwei Aktionen sollten Sie für Defender for Cloud Apps im Microsoft Defender-Portal ausführen? Jede richtige Antwort ist Teil der Lösung.\n\nHINWEIS: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Stellen Sie die Benutzeranreicherung für Cloud Discovery (Cloud Discovery user enrichment) bereit.",
+        "B": "Aktivieren Sie die App-Governance (Turn on app governance).",
+        "C": "Aktivieren Sie unter „Information protection“ die Dateiüberwachung (file monitoring).",
+        "D": "Fügen Sie einen Protokollsammler (log collector) für den automatischen Protokollupload hinzu.",
+        "E": "Aktivieren Sie den Microsoft 365-Connector."
+      },
+      "antwort": "B, E",
+      "erklärung": "B, E – Laut Microsoft-Dokumentation für Microsoft Defender XDR (Automatic attack disruption) und Defender for Cloud Apps sind für die vollständige Signallieferung und automatische Unterbrechung cloud- bzw. OAuth-app-basierter Angriffe (z. B. kompromittierte OAuth-Apps oder BEC) zwei Schritte zentral:\n• Aktivieren des Microsoft 365-Connectors (E) unter Settings > Cloud Apps > Connected apps > App connectors — dabei müssen laut Microsoft ausdrücklich alle Kontrollkästchen (einschließlich Microsoft Entra ID-Apps, Benutzer/Gruppen, Verwaltungs- und Anmeldeereignisse sowie Microsoft 365-Aktivitäten/Dateien) aktiviert sein, da sonst App-Governance und automatische Angriffsunterbrechung nur eingeschränkt oder fehlerhaft funktionieren.\n• Aktivieren der App-Governance (B) unter Settings > Cloud Apps > App governance („Use app governance“), damit OAuth-Anwendungen und ihre Aktivitäten überwacht und kompromittierte Service Principals im Rahmen von automatischer Angriffsunterbrechung gestoppt bzw. deaktiviert werden können.\n\nCloud Discovery user enrichment (A) ordnet Shadow-IT-Protokolldaten Entra-ID-Benutzernamen zu. Die Dateiüberwachung unter Information protection (C) dient der Überprüfung und Steuerung von Dateiinhalten/DLP-Richtlinien in SharePoint/OneDrive. Ein Log Collector (D) lädt Firewall-/Proxy-Protokolle für Shadow IT hoch."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription.\n\nYou need to configure Microsoft Defender XDR automatic attack disruption to use signals generated by Microsoft Defender for Cloud Apps.\n\nWhich two actions should you perform for Defender for Cloud Apps in the Microsoft Defender portal? Each correct answer presents part of the solution.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Deploy Cloud Discovery user enrichment.",
+        "B": "Turn on app governance.",
+        "C": "From Information protection, enable file monitoring.",
+        "D": "Add a log collector for automatic log upload.",
+        "E": "Enable the Microsoft 365 connector."
+      },
+      "answer": "B, E",
+      "explanation": "B, E – According to Microsoft documentation for Microsoft Defender XDR automatic attack disruption and Defender for Cloud Apps, two configuration steps supply the cloud and OAuth app signals needed for automated disruption flows (such as compromised OAuth apps or BEC):\n• Enable the Microsoft 365 connector (E) under Settings > Cloud Apps > Connected apps > App connectors. Microsoft explicitly requires selecting all checkboxes (including Microsoft Entra ID apps, users/groups, management and sign-in events, and Microsoft 365 activities/files); leaving options unchecked can cause degraded functionality for app governance and attack disruption.\n• Turn on app governance (B) under Settings > Cloud Apps > App governance (Use app governance) so OAuth-enabled apps are monitored and compromised app service principals can be disrupted automatically.\n\nCloud Discovery user enrichment (A) maps Shadow IT traffic log usernames to Microsoft Entra ID users. File monitoring under Information protection (C) is used for DLP/file policy scanning in SharePoint/OneDrive. A log collector (D) automates uploads of firewall/proxy logs for Shadow IT discovery."
+    }
+  },
+  {
+    "id": 206,
+    "de": {
+      "frage": "Sie haben zwei Microsoft Entra-Mandanten namens Tenant1 und Tenant2. Jeder Mandant ist mit einem Azure-Abonnement verknüpft. Tenant1 enthält eine Gruppe namens Group1. Tenant2 enthält eine Gruppe namens Group2.\n\nSie müssen Microsoft Sentinel für jeden Mandanten implementieren. Die Lösung muss die folgenden Anforderungen erfüllen:\n\n• Sicherstellen, dass Group1 Sicherheitsvorfälle für Tenant1 und Tenant2 in einem einzigen Arbeitsbereich verwalten kann.\n• Sicherstellen, dass Group2 Sicherheitsvorfälle nur für Tenant2 verwalten kann.\n• Die Verwendung von Gastkonten minimieren.\n• Den Verwaltungsaufwand minimieren.\n• Die Kosten minimieren.\n\nWas sollten Sie in die Lösung aufnehmen?",
+      "optionen": {
+        "A": "einen Arbeitsbereich und Privileged Identity Management (PIM)",
+        "B": "einen Arbeitsbereich und mehrere RBAC-Rollenzuweisungen (Role-based access control)",
+        "C": "zwei Arbeitsbereiche und Azure Lighthouse",
+        "D": "zwei Arbeitsbereiche und Granular Delegated Admin Privileges (GDAP)"
+      },
+      "antwort": "C",
+      "erklärung": "C – Laut Microsoft-Dokumentation ist die empfohlene Architektur für mehrere Mandanten ein eigener Microsoft Sentinel-Arbeitsbereich pro Mandant (zwei Arbeitsbereiche) kombiniert mit Azure Lighthouse. Über Azure Lighthouse werden Ressourcen bzw. der Arbeitsbereich von Tenant2 an Tenant1 delegiert, sodass Group1 Vorfälle für beide Mandanten zentral ohne Gastkonten verwalten kann. Group2 behält ausschließlich Zugriff auf den Arbeitsbereich von Tenant2. Zudem entstehen für Azure Lighthouse selbst keine zusätzlichen Kosten, und mandantengebundene Datenconnectors (z. B. Microsoft Entra ID, Defender XDR) arbeiten nativ innerhalb ihres eigenen Mandanten.\n\nHinweis zur Aufgabenformulierung: Technisch werden die Daten bei zwei Arbeitsbereichen nicht in genau einem Log Analytics-Arbeitsbereich zusammengeführt, sondern über Azure Lighthouse in einer einheitlichen Ansicht für mehrere Arbeitsbereiche (Multiple workspace view bzw. mandantenübergreifende Ansicht im Defender-Portal) verwaltet.\n\nEin einzelner Arbeitsbereich mit PIM (A) oder mehreren RBAC-Rollenzuweisungen (B) erfordert Gastkonten für den mandantenübergreifenden Zugriff und erschwert die saubere Datentrennung sowie die Anbindung nativer Mandanten-Connectors. GDAP (D) ist ein CSP-Partnerfeature für delegierte Microsoft 365-/Entra-Adminrechte, nicht für die mandantenübergreifende Verwaltung von Azure-Abonnements oder Microsoft Sentinel-Arbeitsbereichen."
+    },
+    "en": {
+      "question": "You have two Microsoft Entra tenants named Tenant1 and Tenant2. Each tenant is linked to an Azure subscription. Tenant1 contains a group named Group1. Tenant2 contains a group named Group2.\n\nYou need to implement Microsoft Sentinel for each tenant. The solution must meet the following requirements:\n\n• Ensure that Group1 can manage security incidents for Tenant1 and Tenant2 in a single workspace.\n• Ensure that Group2 can manage security incidents only for Tenant2.\n• Minimize the use of guest accounts.\n• Minimize administrative effort.\n• Minimize costs.\n\nWhat should you include in the solution?",
+      "options": {
+        "A": "one workspace and Privileged Identity Management (PIM)",
+        "B": "one workspace and multiple role-based access control (RBAC) role assignments",
+        "C": "two workspaces and Azure Lighthouse",
+        "D": "two workspaces and granular delegated admin privileges (GDAP)"
+      },
+      "answer": "C",
+      "explanation": "C – According to Microsoft documentation, the recommended multi-tenant architecture is one Microsoft Sentinel workspace per tenant (two workspaces) combined with Azure Lighthouse. Azure Lighthouse delegates Tenant2's workspace to Tenant1 so Group1 can manage incidents for both tenants centrally without guest accounts, while Group2 retains access only to Tenant2's workspace. Azure Lighthouse has no additional cost, and tenant-bound data connectors (such as Microsoft Entra ID and Defender XDR) operate natively within their own tenants.\n\nWording note: Technically, with two workspaces, data is not merged into a single Log Analytics workspace; instead, Group1 manages incidents from both workspaces in a single unified view (multiple workspace view in the Azure portal or multi-tenant view in the Defender portal).\n\nA single workspace with PIM (A) or multiple RBAC role assignments (B) requires guest accounts for cross-tenant access and complicates data isolation and native tenant-bound connectors. GDAP (D) is a Cloud Solution Provider (CSP) feature for Microsoft 365/Entra admin delegation, not for cross-tenant management of Azure subscriptions or Microsoft Sentinel workspaces."
+    }
+  },
+  {
+    "id": 207,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft Security Copilot verwendet. Sie planen, ein benutzerdefiniertes GPT-Plugin für Copilot zu konfigurieren.\n\nWelches GPT-Modell sollten Sie verwenden?",
+      "optionen": {
+        "A": "davinci-002",
+        "B": "gpt-35-turbo",
+        "C": "o1-mini",
+        "D": "gpt-4o"
+      },
+      "antwort": "D",
+      "erklärung": "D – Laut der offiziellen Microsoft-Dokumentation für benutzerdefinierte GPT-Plugins in Microsoft Security Copilot wird in der Manifest-Einstellung „ModelName“ das Modell „gpt-4o“ (Familie GPT 4o, 128k Max Tokens) unterstützt.\n\nDie Modelle davinci-002 (A), gpt-35-turbo (B) und o1-mini (C; in der Vorlage als „of-mini“ erkannt) sind in der Security-Copilot-Dokumentation nicht als unterstützte ModelName-Werte für benutzerdefinierte GPT-Plugins aufgeführt."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Security Copilot. You plan to configure a custom GPT plugin for Copilot.\n\nWhich GPT model should you use?",
+      "options": {
+        "A": "davinci-002",
+        "B": "gpt-35-turbo",
+        "C": "o1-mini",
+        "D": "gpt-4o"
+      },
+      "answer": "D",
+      "explanation": "D – According to official Microsoft Security Copilot documentation for custom GPT plugins, the supported ModelName setting in the plugin manifest includes gpt-4o (GPT 4o family, 128k max tokens).\n\ndavinci-002 (A), gpt-35-turbo (B), and o1-mini (C; OCR'd as \"of-mini\" in the source text) are not listed in the Security Copilot documentation as supported ModelName values for custom GPT plugins."
+    }
+  },
+  {
+    "id": 208,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement, das Microsoft SharePoint Online verwendet.\n\nSie löschen Benutzer aus dem Abonnement.\n\nSie müssen benachrichtigt werden, wenn die gelöschten Benutzer im Monat vor der Löschung ihrer Konten zahlreiche Dokumente von SharePoint Online-Websites heruntergeladen haben.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "eine Zugriffsüberprüfung (Access review) in Microsoft Entra",
+        "B": "eine Dateirichtlinie (File policy) in Microsoft Defender for Cloud Apps",
+        "C": "eine Richtlinie zur Verwaltung von Insider-Risiken (Insider risk management policy) in Microsoft Purview",
+        "D": "eine Warnungsrichtlinie (Alert policy) in Microsoft Defender for Office 365"
+      },
+      "antwort": "C",
+      "erklärung": "C – Mit der Richtlinienvorlage „Datendiebstahl durch ausscheidende Benutzer“ (Data theft by departing users) in Microsoft Purview Insider Risk Management können Sie das Löschen von Benutzerkonten in Microsoft Entra ID als auslösendes Ereignis verwenden (ohne HR-Connector). Die Richtlinie bewertet rückwirkend verdächtige Exfiltrationsaktivitäten – darunter umfangreiche Dateidownloads aus SharePoint Online und OneDrive – im Zeitraum vor der Kontolöschung und löst Warnungen aus.\n\nEine Zugriffsüberprüfung in Microsoft Entra (A) prüft Mitgliedschaften und Berechtigungen, nicht vergangene Downloads. Eine Dateirichtlinie in Defender for Cloud Apps (B) überwacht Dateiattribute, Freigaben und Klassifizierungen, erkennt aber keine rückwirkenden Massendownloads ausgelöst durch eine Kontolöschung (Massendownloads würden zudem über Aktivitätsrichtlinien betrachtet). Eine Warnungsrichtlinie in Defender for Office 365 (D) bietet keinen Auslöser für Kontolöschungen mit rückwirkender Risikoanalyse über den Vormonat."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft SharePoint Online.\n\nYou delete users from the subscription.\n\nYou need to be notified if the deleted users downloaded numerous documents from SharePoint Online sites during the month before their accounts were deleted.\n\nWhat should you use?",
+      "options": {
+        "A": "an access review in Microsoft Entra",
+        "B": "a file policy in Microsoft Defender for Cloud Apps",
+        "C": "an insider risk management policy in Microsoft Purview",
+        "D": "an alert policy in Microsoft Defender for Office 365"
+      },
+      "answer": "C",
+      "explanation": "C – The \"Data theft by departing users\" policy template in Microsoft Purview Insider Risk Management supports Microsoft Entra ID user account deletion as a triggering event (without requiring an HR connector). It retroactively evaluates exfiltration indicators—such as downloading large numbers of files from SharePoint Online and OneDrive—in the timeframe leading up to account deletion and generates alerts.\n\nA Microsoft Entra access review (A) governs memberships and access rights rather than prior download activity. A Defender for Cloud Apps file policy (B) monitors file metadata, sharing, and classifications rather than retroactive mass downloads triggered by account deletion (mass download detection uses activity/anomaly policies instead). An alert policy in Defender for Office 365 (D) does not provide a departing-user deletion trigger with retroactive risk scoring over the prior month."
+    }
+  },
+  {
+    "id": 209,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das Microsoft Sentinel verwendet.\n\nSie müssen eine benutzerdefinierte Arbeitsmappe erstellen, die die durchschnittliche Zeit bis zum Schließen von Sicherheitsvorfällen berechnet. Die Lösung muss den Verwaltungsaufwand minimieren.\n\nWelche integrierte Microsoft Sentinel-Arbeitsmappenvorlage sollten Sie auswählen?",
+      "optionen": {
+        "A": "Incident Overview",
+        "B": "Workspace Usage Report",
+        "C": "Investigation Insights",
+        "D": "Security operations efficiency"
+      },
+      "antwort": "D",
+      "erklärung": "D – Die integrierte Arbeitsmappenvorlage „Security operations efficiency“ nutzt die Tabelle SecurityIncident und misst die Effizienz des SOC-Teams im Zeitverlauf – darunter Kennzahlen wie die durchschnittliche Zeit bis zur Bestätigung/Ersteinschätzung (MTTA/MTTT) und die durchschnittliche Zeit bis zum Schließen von Vorfällen (Mean Time to Close, MTTC). Durch Speichern und Anpassen dieser Vorlage minimieren Sie den Aufwand.\n\n„Incident Overview“ (A) konzentriert sich auf Detailinformationen zu einzelnen Vorfällen (Metadaten, Entitäten, Kommentare). „Workspace Usage Report“ (B) zeigt Datenaufnahmevolumen, Latenz und Kosten des Log Analytics-Arbeitsbereichs. „Investigation Insights“ (C) unterstützt die Untersuchung einzelner Warnungen und Entitäten, nicht aggregierte SOC-Schließzeiten."
+    },
+    "en": {
+      "question": "You have an Azure subscription that uses Microsoft Sentinel.\n\nYou need to create a custom workbook that will calculate the average time it takes to close security incidents. The solution must minimize administrative effort.\n\nWhich built-in Microsoft Sentinel workbook template should you select?",
+      "options": {
+        "A": "Incident Overview",
+        "B": "Workspace Usage Report",
+        "C": "Investigation Insights",
+        "D": "Security operations efficiency"
+      },
+      "answer": "D",
+      "explanation": "D – The built-in \"Security operations efficiency\" workbook template queries the SecurityIncident table to track SOC performance over time, including metrics such as mean time to acknowledge/triage (MTTA/MTTT) and mean time to close (MTTC). Saving and customizing this template minimizes administrative effort.\n\n\"Incident Overview\" (A) focuses on details for an individual incident (metadata, entities, comments). \"Workspace Usage Report\" (B) visualizes ingestion volume, latency, and workspace cost metrics. \"Investigation Insights\" (C) assists analysts with investigating alerts and entities rather than calculating aggregate incident closure metrics."
+    }
+  },
+  {
+    "id": 210,
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich namens Workspace1, der die Tabelle AzureActivity enthält.\n\nSie müssen die Aufbewahrungsdauer (Retention period) für die Tabelle AzureActivity konfigurieren. Die Lösung muss die folgenden Anforderungen erfüllen:\n\n• Den Zeitraum maximieren, in dem interaktive Abfragen ausgeführt werden können.\n• Die Aufbewahrungskosten minimieren.\n\nAuf welchen Wert sollten Sie die Aufbewahrungsdauer festlegen?",
+      "optionen": {
+        "A": "30 Tage",
+        "B": "90 Tage",
+        "C": "180 Tage",
+        "D": "2 Jahre"
+      },
+      "antwort": "B",
+      "erklärung": "B – Wenn Microsoft Sentinel in einem Log Analytics-Arbeitsbereich aktiviert ist, sind die ersten 90 Tage der interaktiven Aufbewahrung im Analytics-Tarif ohne zusätzliche Kosten enthalten (zudem ist die Erfassung von AzureActivity kostenlos und auch in eigenständigen Log Analytics-Arbeitsbereichen für AzureActivity und Usage 90 Tage gratis).\n\n30 Tage (A) verkürzt den Zeitraum für interaktive Abfragen ohne Kostenvorteil. 180 Tage (C) und 2 Jahre (D, 730 Tage) verlängern die interaktive Aufbewahrung über die kostenfreien 90 Tage hinaus und verursachen zusätzliche monatliche Aufbewahrungskosten pro GB. 90 Tage bietet daher den längsten kostenlosen Zeitraum für interaktive Abfragen."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace named Workspace1 that contains the AzureActivity table.\n\nYou need to configure the retention period for the AzureActivity table. The solution must meet the following requirements:\n\n• Maximize the period during which you can run interactive queries.\n• Minimize retention costs.\n\nTo what should you set the retention period?",
+      "options": {
+        "A": "30 days",
+        "B": "90 days",
+        "C": "180 days",
+        "D": "2 years"
+      },
+      "answer": "B",
+      "explanation": "B – When Microsoft Sentinel is enabled on a Log Analytics workspace, the first 90 days of interactive retention in the Analytics tier are included at no extra charge (and AzureActivity ingestion is free; even in a standalone Log Analytics workspace, AzureActivity and Usage include 90 days of free retention).\n\n30 days (A) shortens the interactive query period with no cost savings. 180 days (C) and 2 years (D, 730 days) extend interactive retention beyond the free 90-day allowance and incur additional per-GB/month retention charges. Therefore, 90 days maximizes interactive query retention while minimizing costs."
+    }
+  },
+  {
+    "id": 211,
+    "de": {
+      "frage": "Sie haben einen lokalen virtuellen Computer namens VM1, auf dem Windows Server ausgeführt wird. Sie haben einen Microsoft Sentinel-Arbeitsbereich namens Workspace1. Sie installieren den Azure Connected Machine-Agent auf VM1.\n\nSie müssen Ereignisse von VM1 erfassen und an Workspace1 senden.\n\nWelche zwei Aktionen sollten Sie ausführen? Jede richtige Antwort ist Teil der Lösung.\n\nHINWEIS: Jede richtige Antwort ist einen Punkt wert.",
+      "optionen": {
+        "A": "Fügen Sie im Microsoft Defender-Portal den Datenconnector „Windows Security Events via AMA“ hinzu.",
+        "B": "Fügen Sie im Microsoft Defender-Portal den Datenconnector „Syslog via AMA“ hinzu.",
+        "C": "Installieren Sie auf VM1 den Log Analytics-Agent.",
+        "D": "Aktivieren Sie auf VM1 die Azure Monitor Agent-Erweiterungen.",
+        "E": "Installieren Sie auf VM1 den Microsoft Monitoring Agent.",
+        "F": "Erstellen Sie im Microsoft Defender-Portal eine Datensammlungsregel (DCR), die auf VM1 abzielt."
+      },
+      "antwort": "A, F",
+      "erklärung": "A, F – Durch den Azure Connected Machine-Agent ist VM1 ein Azure Arc-fähiger Windows-Server. Um Windows-Sicherheitsereignisse an Microsoft Sentinel (Workspace1) zu senden, fügen Sie zunächst den Datenconnector „Windows Security Events via AMA“ hinzu (A) und erstellen darüber im Microsoft Defender-Portal eine Datensammlungsregel (DCR), die VM1 als Zielressource festlegt (F).\n\nLaut Microsoft-Dokumentation wird die Azure Monitor Agent-Erweiterung (AzureMonitorWindowsAgent) beim Erstellen und Zuweisen der DCR über das Portal automatisch auf der Zielmaschine installiert. Daher ist das manuelle Aktivieren von „Azure Monitor Agent-Erweiterungen“ auf VM1 (D) nicht als separater Schritt erforderlich – ohne DCR würden zudem keine Ereignisse gesammelt und ohne Connector wäre der Windows-Security-Events-Stream nicht eingerichtet.\n\n„Syslog via AMA“ (B) ist für Linux-Systeme vorgesehen. Der Log Analytics-Agent (C) und der Microsoft Monitoring Agent (E) sind derselbe veraltete Agent (MMA), der zum 31. August 2024 eingestellt und durch den Azure Monitor Agent (AMA) ersetzt wurde."
+    },
+    "en": {
+      "question": "You have an on-premises virtual machine named VM1 that runs Windows Server. You have a Microsoft Sentinel workspace named Workspace1. You install the Azure Connected Machine agent on VM1.\n\nYou need to collect events from VM1 and send the events to Workspace1.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.\n\nNOTE: Each correct answer is worth one point.",
+      "options": {
+        "A": "From the Microsoft Defender portal, add the Windows Security Events via AMA data connector.",
+        "B": "From the Microsoft Defender portal, add the Syslog via AMA data connector.",
+        "C": "On VM1, install the Log Analytics agent.",
+        "D": "On VM1, enable the Azure Monitor Agent extensions.",
+        "E": "On VM1, install the Microsoft Monitoring Agent.",
+        "F": "From the Microsoft Defender portal, create a data collection rule (DCR) that targets VM1."
+      },
+      "answer": "A, F",
+      "explanation": "A, F – Installing the Azure Connected Machine agent onboards VM1 as an Azure Arc-enabled Windows Server. To collect Windows security events and send them to Workspace1, add the \"Windows Security Events via AMA\" data connector (A) and create a data collection rule (DCR) targeting VM1 from the Microsoft Defender portal (F).\n\nAccording to Microsoft documentation, creating and associating a DCR through the connector wizard automatically installs the Azure Monitor Agent extension (AzureMonitorWindowsAgent) on targeted Arc-enabled machines, so manually enabling \"Azure Monitor Agent extensions\" on VM1 (D) is not required as a separate step. (Without the connector and DCR, no events would be collected.)\n\n\"Syslog via AMA\" (B) is for Linux systems. The Log Analytics agent (C) and Microsoft Monitoring Agent (E) refer to the deprecated legacy MMA agent, which was retired on August 31, 2024, and replaced by AMA."
+    }
+  },
+  {
+    "id": 212,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement, das Microsoft Copilot for Security (heute Microsoft Security Copilot) verwendet. Sie haben einen Security Copilot-Arbeitsbereich mit den folgenden Plugins:\n\n• Microsoft Entra\n• Microsoft Defender XDR\n\nIm Microsoft Defender-Portal nutzen Sie Security Copilot, um einen gemeldeten Vorfall zu untersuchen. Sie müssen ein Promptbook ausführen, das Informationen aus Microsoft Entra ID Protection in die Untersuchung einbezieht.\n\nWas sollten Sie zuerst tun?",
+      "optionen": {
+        "A": "Erstellen Sie im Microsoft Defender-Portal einen Vorfallsbericht (incident report).",
+        "B": "Erstellen Sie im Microsoft Defender-Portal eine Abfrage für die erweiterte Suche (advanced hunting query).",
+        "C": "Öffnen Sie die Untersuchung in der eigenständigen Oberfläche (standalone experience) von Security Copilot.",
+        "D": "Öffnen Sie die Untersuchung in Microsoft Sentinel."
+      },
+      "antwort": "C",
+      "erklärung": "C – Die eingebettete Security Copilot-Erfahrung im Microsoft Defender-Portal ist auf kontextbezogene Defender-Aufgaben beschränkt (z. B. Vorfallszusammenfassungen, Skriptanalyse, KQL-Abfragegenerierung, angeleitete Reaktionen und Vorfallsberichte). Um Promptbooks über die Promptbook-Bibliothek und mehrere aktivierte Plugins hinweg – hier Microsoft Entra (inkl. ID Protection) und Microsoft Defender XDR – auszuführen, müssen Sie den Kontext zuerst über „Open in Security Copilot“ in der eigenständigen Oberfläche (standalone experience, securitycopilot.microsoft.com) öffnen.\n\nEin Vorfallsbericht (A) fasst nur vorhandene Vorfallsdaten zusammen. Eine Advanced-Hunting-Abfrage (B) fragt Defender-Tabellen per KQL ab, führt aber kein pluginübergreifendes Promptbook mit Entra ID Protection aus. Microsoft Sentinel (D) ersetzt nicht die eigenständige Security Copilot-Oberfläche für die Promptbook-Bibliothek."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Copilot for Security (now Microsoft Security Copilot). You have a Security Copilot workspace that uses the following plugins:\n\n• Microsoft Entra\n• Microsoft Defender XDR\n\nFrom the Microsoft Defender portal, you use Security Copilot to investigate a reported incident. You need to run a promptbook that will include information from Microsoft Entra ID Protection in the investigation.\n\nWhat should you do first?",
+      "options": {
+        "A": "From the Microsoft Defender portal, create an incident report.",
+        "B": "From the Microsoft Defender portal, create an advanced hunting query.",
+        "C": "Open the investigation in the Security Copilot standalone experience.",
+        "D": "Open the investigation in Microsoft Sentinel."
+      },
+      "answer": "C",
+      "explanation": "C – The embedded Security Copilot experience in the Microsoft Defender portal is scoped to contextual Defender workflows (such as incident summaries, script analysis, KQL query generation, guided responses, and incident reports). To run promptbooks from the promptbook library across multiple enabled plugins—such as Microsoft Entra (including ID Protection) and Microsoft Defender XDR—first select \"Open in Security Copilot\" to transition the investigation into the standalone experience (securitycopilot.microsoft.com).\n\nCreating an incident report (A) only summarizes existing incident data. An advanced hunting query (B) runs KQL against Defender tables rather than executing a cross-plugin promptbook with Entra ID Protection. Opening Microsoft Sentinel (D) does not replace the standalone Security Copilot portal for running cross-plugin promptbooks."
+    }
+  },
+  {
+    "id": 213,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft Defender XDR verwendet. Das Abonnement enthält 500 Windows 11-Geräte, die in Microsoft Defender for Endpoint integriert sind. Sie stellen unbefugte Änderungen an der Mitgliedschaft der Gruppe „Administrators“ auf den Geräten fest.\n\nSie müssen eine Lösung konfigurieren, die die folgenden Anforderungen erfüllt:\n\n• Jede Stunde die Mitgliedschaft der Gruppe „Administrators“ auf jedem Endpunkt prüfen.\n• Wenn eine Änderung an der Mitgliedschaft der Gruppe „Administrators“ erkannt wird, einen Vorfall in Microsoft Defender XDR erstellen.\n\nWas sollten Sie zuerst erstellen?",
+      "optionen": {
+        "A": "eine Gerätegruppe (device group)",
+        "B": "eine Erkennungsregel (detection rule)",
+        "C": "eine Regel zur Warnungsoptimierung (alert tuning rule)",
+        "D": "eine Abfrage für die erweiterte Suche (advanced hunting query)"
+      },
+      "antwort": "D",
+      "erklärung": "D – Um in Microsoft Defender XDR eine benutzerdefinierte Erkennungsregel (Custom detection rule) zu erstellen, die stündlich läuft (mit festem 4-Stunden-Rückblick bei Defender XDR-Daten) und bei Treffern Warnungen/Vorfälle erzeugt, müssen Sie zuerst eine Abfrage für die erweiterte Suche (Advanced hunting query) erstellen und ausführen (z. B. auf der Tabelle DeviceEvents mit ActionType == \"UserAccountAddedToLocalGroup\" und Gruppen-SID S-1-5-32-544). Erst danach wählen Sie „Create detection rule“.\n\nEine Gerätegruppe (A) dient der RBAC-Zuweisung und den Automatisierungsstufen in Defender for Endpoint. Eine Erkennungsregel (B) ist erst der zweite Schritt auf Basis der KQL-Abfrage. Eine Regel zur Warnungsoptimierung (C) unterdrückt oder schließt bekannte Fehlalarme, statt neue Änderungen zu erkennen."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR. The subscription contains 500 Windows 11 devices that are onboarded to Microsoft Defender for Endpoint. You discover unauthorized changes to the membership of the Administrators group on the devices.\n\nYou need to configure a solution that meets the following requirements:\n\n• Every hour, check the Administrators group membership of each endpoint.\n• When a change to the Administrators group membership is detected, create an incident in Microsoft Defender XDR.\n\nWhat should you create first?",
+      "options": {
+        "A": "a device group",
+        "B": "a detection rule",
+        "C": "an alert tuning rule",
+        "D": "an advanced hunting query"
+      },
+      "answer": "D",
+      "explanation": "D – To create a custom detection rule in Microsoft Defender XDR that runs every hour (using a fixed 4-hour lookback window for Defender XDR data) and creates alerts/incidents on matches, you must first create and run an advanced hunting query (for example, querying DeviceEvents for ActionType == \"UserAccountAddedToLocalGroup\" and group SID S-1-5-32-544). From those query results, you then select \"Create detection rule\".\n\nA device group (A) scopes RBAC access and automation levels in Defender for Endpoint. A detection rule (B) is the second step, built from the advanced hunting query. An alert tuning rule (C) suppresses or resolves noisy alerts rather than detecting new membership changes."
+    }
+  },
+  {
+    "id": 214,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft Defender XDR, Microsoft Purview und Exchange Online verwendet.\n\nSie haben ein Partnerunternehmen namens Contoso, Ltd.\n\nSie müssen alle E-Mails überprüfen, die PDF-Anhänge enthalten und im letzten Monat von Contoso empfangen wurden. Die Lösung muss den Verwaltungsaufwand minimieren.\n\nWas sollten Sie verwenden?",
+      "optionen": {
+        "A": "Erweiterte Suche (Advanced Hunting)",
+        "B": "Inhalts-Explorer (Content explorer)",
+        "C": "Inhaltssuche (Content search)",
+        "D": "Aktivitäts-Explorer (Activity explorer)"
+      },
+      "antwort": "C",
+      "erklärung": "C – Mit der Inhaltssuche (Content search) in Microsoft Purview können Sie Exchange Online-Postfächer gezielt nach Absenderdomäne, Zeitraum (letzter Monat) und PDF-Anhängen (z. B. HasAttachment:true und AttachmentNames:*.pdf) durchsuchen und die tatsächlichen E-Mails samt Anhängen in der Vorschau prüfen oder exportieren – mit minimalem Verwaltungsaufwand.\n\nDie erweiterte Suche (A) in Defender XDR liefert in Tabellen wie EmailEvents und EmailAttachmentInfo nur Metadaten (standardmäßig 30 Tage), zeigt jedoch weder den E-Mail-Text noch den Inhalt der PDF-Anhänge an. Der Inhalts-Explorer (B) zeigt nur Inhalte mit Vertraulichkeitsbezeichnungen, Aufbewahrungsbezeichnungen oder Typen vertraulicher Informationen (SITs). Der Aktivitäts-Explorer (D) protokolliert Aktivitäten an klassifizierten/geschützten Inhalten, dient aber nicht zur Suche und Überprüfung von E-Mails mit PDF-Anhängen."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR, Microsoft Purview, and Exchange Online.\n\nYou have a partner company named Contoso, Ltd.\n\nYou need to review all the emails that contain PDF attachments and were received from Contoso during the past month. The solution must minimize administrative effort.\n\nWhat should you use?",
+      "options": {
+        "A": "Advanced Hunting",
+        "B": "Content explorer",
+        "C": "Content search",
+        "D": "Activity explorer"
+      },
+      "answer": "C",
+      "explanation": "C – Microsoft Purview Content search lets you search Exchange Online mailboxes by sender domain, date range (past month), and PDF attachments (for example, HasAttachment:true and AttachmentNames:*.pdf), and preview or export the actual emails and attachments with minimal administrative effort.\n\nAdvanced Hunting (A) in Defender XDR only exposes metadata in tables like EmailEvents and EmailAttachmentInfo (30-day default retention) and does not let you review the email body or PDF attachment contents. Content explorer (B) only lists items matching sensitivity labels, retention labels, or sensitive information types (SITs). Activity explorer (D) tracks label and DLP activities on classified content rather than searching and reviewing emails with PDF attachments."
+    }
+  },
+  {
+    "id": 215,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365 E5-Abonnement.\n\nSie müssen das Microsoft Purview-Überwachungsprotokoll (unified audit log) mithilfe von PowerShell auf einem Windows-Gerät durchsuchen.\n\nWas sollten Sie zuerst tun?",
+      "optionen": {
+        "A": "Ändern Sie die Liste TrustedHosts.",
+        "B": "Installieren Sie das Microsoft Exchange Online PowerShell-Modul.",
+        "C": "Installieren Sie das Microsoft Graph PowerShell-Modul.",
+        "D": "Aktivieren Sie PowerShell Remoting."
+      },
+      "antwort": "B",
+      "erklärung": "B – Laut Microsoft-Dokumentation wird das einheitliche Überwachungsprotokoll in Microsoft Purview über das Cmdlet Search-UnifiedAuditLog durchsucht. Dieses Cmdlet ist im Exchange Online PowerShell-Modul (ExchangeOnlineManagement) enthalten, sodass Sie zuerst dieses Modul installieren und sich anschließend mit Connect-ExchangeOnline verbinden müssen.\n\nTrustedHosts (A) und PowerShell Remoting (D) betreffen WinRM-Remotesitzungen und sind für das REST-basierte Exchange Online PowerShell-Modul nicht erforderlich. Das Microsoft Graph PowerShell-Modul (C) dient für Microsoft Graph-APIs und stellt nicht Search-UnifiedAuditLog bereit."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription.\n\nYou need to search the Microsoft Purview audit log by using PowerShell on a Windows device.\n\nWhat should you do first?",
+      "options": {
+        "A": "Modify the TrustedHosts list.",
+        "B": "Install the Microsoft Exchange Online PowerShell module.",
+        "C": "Install the Microsoft Graph PowerShell module.",
+        "D": "Enable PowerShell remoting."
+      },
+      "answer": "B",
+      "explanation": "B – According to Microsoft documentation, searching the Microsoft Purview unified audit log via PowerShell uses the Search-UnifiedAuditLog cmdlet, which is part of the Exchange Online PowerShell module (ExchangeOnlineManagement). You must install that module first and then connect using Connect-ExchangeOnline.\n\nModifying TrustedHosts (A) and enabling PowerShell remoting (D) relate to WinRM remote sessions and are not required for the REST-based Exchange Online PowerShell module. The Microsoft Graph PowerShell module (C) targets Microsoft Graph APIs and does not provide Search-UnifiedAuditLog."
+    }
+  },
+  {
+    "id": 216,
+    "de": {
+      "frage": "Sie haben ein Azure-Abonnement, das einen Microsoft Sentinel-Arbeitsbereich namens WS1 und 100 virtuelle Computer mit Windows Server enthält.\n\nSie müssen die Erfassung von Windows-Sicherheitsereignisprotokollen für die Aufnahme in WS1 konfigurieren. Die Lösung muss die folgenden Anforderungen erfüllen:\n\n• Einen vollständigen Benutzer-Audit-Trail einschließlich Anmelde- und Abmeldeereignissen erfassen.\n• Das Ereignisvolumen minimieren.\n• Den Verwaltungsaufwand minimieren.\n\nWelchen Ereignissatz (event set) sollten Sie auswählen?",
+      "optionen": {
+        "A": "All events (Alle Ereignisse)",
+        "B": "Custom (Benutzerdefiniert)",
+        "C": "Minimal",
+        "D": "Common (Allgemein)"
+      },
+      "antwort": "D",
+      "erklärung": "D – Laut Microsoft-Dokumentation für den Datenconnector „Windows Security Events via AMA“ enthält der Ereignissatz „Common“ einen vollständigen Benutzer-Audit-Trail einschließlich Benutzeranmelde- (z. B. Event-ID 4624) und Abmeldeereignissen (z. B. Event-ID 4634) sowie weitere empfohlene Audit-Ereignisse, reduziert jedoch das Volumen gegenüber „All events“ deutlich und erfordert keinen Konfigurationsaufwand für benutzerdefinierte XPath-Abfragen.\n\n„All events“ (A) erfasst alle Sicherheits- und AppLocker-Ereignisse und minimiert das Volumen nicht. „Custom“ (B) erfordert das Erstellen und Pflegen eigener XPath-Filter und erhöht den Verwaltungsaufwand. „Minimal“ (C) umfasst nur wenige Ereignisse möglicher Sicherheitsverletzungen und enthält keinen vollständigen Benutzer-Audit-Trail (Abmeldeereignisse fehlen)."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a Microsoft Sentinel workspace named WS1 and 100 virtual machines that run Windows Server.\n\nYou need to configure the collection of Windows Security event logs for ingestion to WS1. The solution must meet the following requirements:\n\n• Capture a full user audit trail including user sign-in and user sign-out events.\n• Minimize the volume of events.\n• Minimize administrative effort.\n\nWhich event set should you select?",
+      "options": {
+        "A": "All events",
+        "B": "Custom",
+        "C": "Minimal",
+        "D": "Common"
+      },
+      "answer": "D",
+      "explanation": "D – According to Microsoft documentation for the \"Windows Security Events via AMA\" data connector, the \"Common\" event set provides a full user audit trail—including user sign-in (Event ID 4624) and sign-out (Event ID 4634) events—and other recommended auditing events while significantly reducing ingestion volume compared to \"All events\" and requiring no custom XPath maintenance.\n\n\"All events\" (A) collects all Security and AppLocker events and does not minimize volume. \"Custom\" (B) requires authoring and maintaining custom XPath queries, increasing administrative effort. \"Minimal\" (C) collects only a small subset of events indicating potential breaches and does not provide a full user audit trail (it omits sign-out events)."
+    }
+  },
+  {
+    "id": 217,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft Copilot for Security (heute Microsoft Security Copilot) verwendet.\n\nSie erstellen ein Promptbook namens Book1.\n\nFür Book1 müssen Sie einen Prompt erstellen, der eine Eingabe (Input) namens IncidentID enthält.\n\nWie sollten Sie IncidentID formatieren?",
+      "optionen": {
+        "A": "<IncidentID>",
+        "B": "$IncidentID$",
+        "C": "##IncidentID##",
+        "D": "[IncidentID]"
+      },
+      "antwort": "A",
+      "erklärung": "A – Laut der offiziellen Microsoft-Dokumentation („Build your own promptbooks“) werden Eingabeparameter in benutzerdefinierten Microsoft Security Copilot-Promptbooks in spitzen Klammern ohne Leerzeichen angegeben: <IncidentID>. So erkennt Security Copilot den Platzhalter und zeigt ihn beim Ausführen unter „Inputs you'll need“ an.\n\n$IncidentID$ (B), ##IncidentID## (C) und [IncidentID] (D) entsprechen nicht der unterstützten Promptbook-Eingabesyntax."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Copilot for Security (now Microsoft Security Copilot).\n\nYou create a promptbook named Book1.\n\nFor Book1, you need to create a prompt that contains an input named IncidentID.\n\nHow should you format IncidentID?",
+      "options": {
+        "A": "<IncidentID>",
+        "B": "$IncidentID$",
+        "C": "##IncidentID##",
+        "D": "[IncidentID]"
+      },
+      "answer": "A",
+      "explanation": "A – According to official Microsoft documentation (\"Build your own promptbooks\"), input parameters in custom Microsoft Security Copilot promptbooks are formatted using angle brackets with no spaces: <IncidentID>. Security Copilot then exposes the parameter under \"Inputs you'll need\" when the promptbook is run.\n\n$IncidentID$ (B), ##IncidentID## (C), and [IncidentID] (D) are not the supported promptbook input syntax."
+    }
+  },
+  {
+    "id": 218,
+    "de": {
+      "frage": "Sie planen, Warnungen aus Microsoft Defender for Cloud mithilfe einer SIEM-Lösung eines Drittanbieters zu überprüfen.\n\nSie müssen Warnungen ermitteln, die auf die Verwendung der MITRE ATT&CK-Taktik „Privilege Escalation“ hinweisen.\n\nNach welchem JSON-Schlüssel sollten Sie suchen?",
+      "optionen": {
+        "A": "Intent",
+        "B": "Description",
+        "C": "ExtendedProperties",
+        "D": "Entities"
+      },
+      "antwort": "A",
+      "erklärung": "A – Im JSON-Schema exportierter Microsoft Defender for Cloud-Warnungen enthält das Feld „Intent“ (bzw. „intent“ in der REST-API) die Kill-Chain-Absicht bzw. die MITRE ATT&CK-Taktik (z. B. PrivilegeEscalation, Execution oder InitialAccess).\n\n„Description“ (B) enthält die textuelle Beschreibung der Warnung. „ExtendedProperties“ (C) speichert warnungsspezifische Zusatzmetadaten als Schlüssel-Wert-Paare. „Entities“ (D) enthält die betroffenen Entitäten (z. B. Hosts, Konten, IP-Adressen oder Cloud-Ressourcen)."
+    },
+    "en": {
+      "question": "You plan to review Microsoft Defender for Cloud alerts by using a third-party security information and event management (SIEM) solution.\n\nYou need to locate alerts that indicate the use of the Privilege Escalation MITRE ATT&CK tactic.\n\nWhich JSON key should you search?",
+      "options": {
+        "A": "Intent",
+        "B": "Description",
+        "C": "ExtendedProperties",
+        "D": "Entities"
+      },
+      "answer": "A",
+      "explanation": "A – In the JSON schema of exported Microsoft Defender for Cloud alerts, the \"Intent\" field (or \"intent\" in the REST API) stores the kill-chain intent / MITRE ATT&CK tactic (such as PrivilegeEscalation, Execution, or InitialAccess).\n\n\"Description\" (B) contains the human-readable alert description. \"ExtendedProperties\" (C) stores alert-specific key-value metadata. \"Entities\" (D) lists affected or involved entities (such as hosts, accounts, IP addresses, or cloud resources)."
+    }
+  },
+  {
+    "id": 219,
+    "de": {
+      "frage": "Sie haben ein Microsoft 365-Abonnement, das Microsoft Defender XDR verwendet. Alle Endgeräte sind in Microsoft Defender for Endpoint integriert.\n\nSie haben ein Azure-Abonnement, das einen Microsoft Sentinel-Arbeitsbereich namens Workspace1 enthält. Alle Microsoft Defender XDR-Ereignisse werden in Workspace1 erfasst.\n\nSie haben einen Microsoft Entra-Mandanten.\n\nSie erstellen eine KQL-Abfrage namens query1, die Geräteprotokolle nach einer bekannten Sicherheitslücke durchsucht.\n\nSie müssen sicherstellen, dass query1 jede Stunde ausgeführt wird. Die Lösung muss den Verwaltungsaufwand minimieren.\n\nWas sollten Sie konfigurieren?",
+      "optionen": {
+        "A": "eine Automatisierungsregel (automation rule)",
+        "B": "automatisierte Untersuchung und Reaktion (AIR)",
+        "C": "eine Watchlist",
+        "D": "eine benutzerdefinierte Erkennungsregel (custom detection rule)"
+      },
+      "antwort": "D",
+      "erklärung": "D – Mit einer benutzerdefinierten Erkennungsregel (Custom detection rule) in Microsoft Defender XDR können Sie eine Advanced-Hunting-KQL-Abfrage (hier query1 auf Geräteprotokollen) mit minimalem Aufwand so planen, dass sie stündlich („Every hour“, mit festem 4-Stunden-Rückblick bei Defender XDR-Daten) ausgeführt wird.\n\nEine Automatisierungsregel in Microsoft Sentinel (A) reagiert auf erstellte/geänderte Vorfälle oder Warnungen, führt aber keine KQL-Abfragen stündlich aus. AIR (B) untersucht und behebt Bedrohungen automatisch nach einer Warnung, statt Abfragen zeitgesteuert auszuführen. Eine Watchlist (C) ist eine Referenzliste zur Datenanreicherung, kein Abfragezeitplan."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR. All endpoint devices are onboarded to Microsoft Defender for Endpoint.\n\nYou have an Azure subscription that contains a Microsoft Sentinel workspace named Workspace1. All Microsoft Defender XDR events are ingested into Workspace1.\n\nYou have a Microsoft Entra tenant.\n\nYou create a KQL query named query1 that searches device logs for a known vulnerability.\n\nYou need to ensure that query1 runs every hour. The solution must minimize administrative effort.\n\nWhat should you configure?",
+      "options": {
+        "A": "an automation rule",
+        "B": "automated investigation and response (AIR)",
+        "C": "a watchlist",
+        "D": "a custom detection rule"
+      },
+      "answer": "D",
+      "explanation": "D – A custom detection rule in Microsoft Defender XDR lets you schedule an advanced hunting KQL query (here, query1 over device logs) to run every hour (with a fixed 4-hour lookback window for Defender XDR data) with minimal administrative effort.\n\nAn automation rule in Microsoft Sentinel (A) acts on created or updated incidents and alerts rather than scheduling hourly KQL queries. AIR (B) investigates and remediates threats automatically in response to alerts rather than running scheduled queries. A watchlist (C) is a reference dataset for enrichment, not a query scheduler."
+    }
   }
 ]
