@@ -10046,5 +10046,96 @@
       "answer": "B",
       "explanation": "B – According to official Microsoft Learn documentation for Microsoft Sentinel (\"Automate threat response with playbooks in Microsoft Sentinel\"), Microsoft Sentinel playbooks are built on **Azure Logic Apps**. As the first step, you must create **an Azure logic app** (configured with the Microsoft Sentinel alert trigger and response actions). Only after the Logic App playbook exists can you attach it to an automation rule (using the \"When alert is created\" trigger) so that it runs automatically in response to alerts.\n\nWhy the other options are incorrect:\n• A (a trigger in Azure Functions): Microsoft Sentinel playbooks are Azure Logic Apps workflows, not Azure Functions triggers (though a Logic App can invoke an Azure Function as a step).\n• C (a hunting query in Microsoft Sentinel): Hunting queries are manual proactive KQL queries and do not create or automatically trigger playbooks.\n• D (an automation rule in Microsoft Sentinel): An automation rule references an existing playbook, so it is configured **after** the Azure Logic App playbook has been created."
     }
+  },
+  {
+    "id": 338,
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement, das Microsoft Defender for Cloud verwendet. Sie müssen die Ansicht der Sicherheitswarnungen (security alerts) so filtern, dass die folgenden Warnungen angezeigt werden:\n\n• Unusual user accessed a key vault\n• Log on from an unusual location\n• Impossible travel activity\n\nWelchen Schweregrad (severity) sollten Sie verwenden?",
+      "optionen": {
+        "A": "Informativ (Informational)",
+        "B": "Niedrig (Low)",
+        "C": "Mittel (Medium)",
+        "D": "Hoch (High)"
+      },
+      "antwort": "C",
+      "erklärung": "C – Laut der offiziellen Microsoft-Learn-Referenztabelle für Sicherheitswarnungen in Microsoft Defender for Cloud („Reference table for all security alerts“) sind alle drei genannten verhaltens- bzw. anomaliebasierten Warnungen standardmäßig mit dem Schweregrad **Medium (Mittel)** klassifiziert:\n• „Unusual user accessed a key vault“ (Defender for Key Vault, `KV_UserAnomaly`): Medium\n• „Log on from an unusual location“ (Defender for SQL, z. B. `SQL.DB_GeoAnomaly`): Medium\n• „Impossible travel activity“ (Defender for Cloud Apps / Defender for Cloud): Medium\n\n(Hinweis: Der fehlerhafte Text „uses resource type for Cloud“ in der Vorlage wurde zu „uses Microsoft Defender for Cloud“ korrigiert.)\n\nWarum die anderen Optionen falsch sind:\n• A (Informational), B (Low), D (High): Entsprechen nicht dem dokumentierten Standardschweregrad „Medium“ dieser drei Anomaliewarnungen (High ist typischerweise bestätigten/kritischen Angriffen vorbehalten, Low/Informational risikoärmeren oder rein informativen Ereignissen)."
+    },
+    "en": {
+      "question": "You have an Azure subscription that uses Microsoft Defender for Cloud. You need to filter the security alerts view to show the following alerts:\n\n• Unusual user accessed a key vault\n• Log on from an unusual location\n• Impossible travel activity\n\nWhich severity should you use?",
+      "options": {
+        "A": "Informational",
+        "B": "Low",
+        "C": "Medium",
+        "D": "High"
+      },
+      "answer": "C",
+      "explanation": "C – According to the official Microsoft Learn security alerts reference for Microsoft Defender for Cloud (\"Reference table for all security alerts\"), all three behavioral/anomaly alerts are classified by default with **Medium** severity:\n• \"Unusual user accessed a key vault\" (Defender for Key Vault, KV_UserAnomaly): Medium\n• \"Log on from an unusual location\" (Defender for SQL, e.g., SQL.DB_GeoAnomaly): Medium\n• \"Impossible travel activity\" (Defender for Cloud Apps / Defender for Cloud): Medium\n\n(Note: Garbled source text \"uses resource type for Cloud\" was normalized to \"uses Microsoft Defender for Cloud\".)\n\nWhy the other options are incorrect:\n• A (Informational), B (Low), D (High): Do not match the documented default Medium severity of these three anomaly alerts (High is typically reserved for confirmed/high-confidence active threats, while Low and Informational cover lower-risk or purely informational events)."
+    }
+  },
+  {
+    "id": 339,
+    "image": "sc-200/339-new.png",
+    "imageAfterParagraph": 1,
+    "imageAlt": "<code segment>\nSkillGroups:\n- Format: <target>\nSkills:",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Copilot for Security verwendet. Sie planen, den folgenden Code auszuführen, um ein benutzerdefiniertes Plug-in für Copilot for Security zu erstellen.\n\nSie müssen ein Format angeben und den Codeabschnitt vervollständigen. Welches Format sollten Sie für die Variable <target> verwenden?",
+      "optionen": {
+        "A": "API",
+        "B": "GPT",
+        "C": "KQL",
+        "D": "SQL"
+      },
+      "antwort": "A",
+      "erklärung": "A – API ist die erwartete Antwort im Lösungsschlüssel dieser Übungsfrage. Der Ausschnitt allein ist mehrdeutig. Microsoft Learn zeigt die Felder SkillGroups, Format und Skills auch für GPT und KQL.\n\nEntscheidend ist die Aufgabe des Plug-ins. Ein Verweis auf eine OpenAPI-Spezifikation (OpenApiSpecUrl) spricht für API. Eine Promptvorlage mit ModelName spricht für GPT. Eine Abfrage mit Target: Sentinel spricht für KQL. SQL ist kein unterstütztes SkillGroups-Format. Im Bild fehlt der Hinweis, der API eindeutig machen würde."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Copilot for Security. You plan to run the following code to create a custom Copilot for Security plugin.\n\nYou need to specify a format and complete the code segment. Which format should you use for the <target> variable?",
+      "options": {
+        "A": "API",
+        "B": "GPT",
+        "C": "KQL",
+        "D": "SQL"
+      },
+      "answer": "A",
+      "explanation": "A – API is the expected answer in the practice key. The snippet alone is ambiguous. Microsoft Learn also shows SkillGroups, Format, and Skills in both GPT and KQL examples.\n\nThe plugin's purpose determines the format. A reference to an OpenAPI specification (OpenApiSpecUrl) indicates API. A prompt template with ModelName indicates GPT. A query with Target: Sentinel indicates KQL. SQL is not a supported SkillGroups format. The image lacks a clue that would uniquely identify API."
+    }
+  },
+  {
+    "id": 340,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEFG"
+    ],
+    "image": "sc-200/340-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement mit Microsoft Defender for Endpoint Plan 2. Zum Abonnement gehört ein Windows-Gerät namens Device1.\n\nIm Rahmen einer Untersuchung wurden auf Device1 aufgrund benutzerdefinierter Indikatoren 20 Dateien unter Quarantäne gestellt.\n\nSie müssen die 20 Dateien aus der Quarantäne freigeben.\n\nWie vervollständigen Sie den Befehl? Wählen Sie für jedes Feld die passende Option aus.\n\n[Feld 1] [Feld 2] -Name EUS:Win32/CustomEnterpriseBlock -All\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "MpCmdRun.exe",
+        "B": "MsMpEng.exe",
+        "C": "Start-MpRollback",
+        "D": "-GetFiles",
+        "E": "-RemoveDefinitions",
+        "F": "-ResetPlatform",
+        "G": "-Restore"
+      },
+      "antwort": "A,G",
+      "erklärung": "MpCmdRun.exe -Restore -Name EUS:Win32/CustomEnterpriseBlock -All\n\nFeld 1 (A) – MpCmdRun.exe ist das Befehlszeilentool von Microsoft Defender Antivirus.\n\nFeld 2 (G) – Mit -Restore stellen Sie Dateien aus der Quarantäne wieder her. -Name gibt den Erkennungsnamen für benutzerdefinierte Blockierungen an. Ohne -All wird nur die zuletzt unter diesem Namen isolierte Datei wiederhergestellt.\n\nMit -All werden alle passenden Dateien der letzten 30 Tage auf Device1 wiederhergestellt. Das können auch mehr als die 20 Dateien der Untersuchung sein."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender for Endpoint Plan 2 and contains a Windows device named Device1.\n\nTwenty files on Device1 are quarantined by custom indicators as part of an investigation.\n\nYou need to release the 20 files from quarantine.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\n[Field 1] [Field 2] -Name EUS:Win32/CustomEnterpriseBlock -All\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "MpCmdRun.exe",
+        "B": "MsMpEng.exe",
+        "C": "Start-MpRollback",
+        "D": "-GetFiles",
+        "E": "-RemoveDefinitions",
+        "F": "-ResetPlatform",
+        "G": "-Restore"
+      },
+      "answer": "A,G",
+      "explanation": "MpCmdRun.exe -Restore -Name EUS:Win32/CustomEnterpriseBlock -All\n\nField 1 (A) – MpCmdRun.exe is the Microsoft Defender Antivirus command-line tool.\n\nField 2 (G) – Use -Restore to recover quarantined files. -Name specifies the threat name for custom blocks. Without -All, only the most recently quarantined file with that name is restored.\n\nWith -All, Defender restores all matching files quarantined on Device1 in the last 30 days. This can include files beyond the 20 in the investigation."
+    }
   }
 ]

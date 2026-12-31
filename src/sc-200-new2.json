@@ -136,5 +136,137 @@
       "answer": "B,F",
       "explanation": "Field 1 (B) – Microsoft Sentinel Automation Contributor. The Microsoft Sentinel service account needs this role so that an automation rule can run the playbook when an incident is created. Microsoft Sentinel Playbook Operator is intended for users who run playbooks manually.\n\nField 2 (F) – RG2. Microsoft Sentinel requires permission on the resource group that contains the playbook, LApp1. RG1 contains the workspace, WS1. Assigning the role across the entire subscription, Sub1, would grant more access than required."
     }
+  },
+  {
+    "id": 342,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEFG"
+    ],
+    "paragraphImages": {
+      "1": {
+        "src": "sc-200/342-query.png",
+        "alt": {
+          "de": "let nonInteractive = AADNonInteractiveUserSignInLogs\n| extend Status = parse_json(Status);\nunion SigninLogs,nonInteractive\n| extend ErrorCode = tostring(Status.errorCode)\n| extend FailureReason = tostring(Status.failureReason)\n| summarize errCount = count() by ErrorCode, FailureReason, Category",
+          "en": "let nonInteractive = AADNonInteractiveUserSignInLogs\n| extend Status = parse_json(Status);\nunion SigninLogs,nonInteractive\n| extend ErrorCode = tostring(Status.errorCode)\n| extend FailureReason = tostring(Status.failureReason)\n| summarize errCount = count() by ErrorCode, FailureReason, Category"
+        }
+      }
+    },
+    "image": "sc-200/342-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben eine Microsoft Sentinel-Arbeitsmappe, die die folgende KQL-Abfrage enthält.\n\nSie müssen eine Visualisierung erstellen, die die Zellen der Spalte errCount abhängig vom jeweils zurückgegebenen Wert einfärbt.\n\nWie konfigurieren Sie die Visualisierung? Wählen Sie in Feld 1 die Visualisierung (Visualization) und in Feld 2 den Spaltenrenderer (Column renderer) aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Graph",
+        "B": "Grid",
+        "C": "Text",
+        "D": "Big number",
+        "E": "Heatmap",
+        "F": "Text",
+        "G": "Thresholds"
+      },
+      "antwort": "B,E",
+      "erklärung": "Feld 1 (B) – Grid zeigt die Abfrageergebnisse als Tabelle an. Sie können die Darstellung für jede Spalte einzeln festlegen.\n\nFeld 2 (E) – Heatmap färbt jede Zelle in errCount anhand ihres Zahlenwerts ein. Die Abfrage zählt die Anmeldungen pro Kombination aus ErrorCode, FailureReason und Category. Die Farbskala macht hohe und niedrige Werte auf einen Blick erkennbar.\n\nThresholds wäre sinnvoll, wenn für bestimmte Wertebereiche feste Farben vorgegeben wären. Die Aufgabe nennt keine solchen Grenzwerte."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workbook that contains the following KQL query.\n\nYou need to create a visual that will change the color of the errCount column based on the value returned.\n\nHow should you configure the visual? To answer, select the appropriate options in the answer area. Select the visualization in Field 1 and the column renderer in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Graph",
+        "B": "Grid",
+        "C": "Text",
+        "D": "Big number",
+        "E": "Heatmap",
+        "F": "Text",
+        "G": "Thresholds"
+      },
+      "answer": "B,E",
+      "explanation": "Field 1 (B) – Grid displays the query results as a table and lets you configure each column individually.\n\nField 2 (E) – Heatmap colors each cell in errCount according to its numeric value. The query counts sign-ins for each combination of ErrorCode, FailureReason, and Category. The color scale makes high and low counts easy to compare.\n\nThresholds would be useful for assigning specific colors to predefined ranges. The question specifies no such cutoffs."
+    }
+  },
+  {
+    "id": 343,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "paragraphImages": {
+      "3": {
+        "src": "sc-200/343-connectors.png",
+        "alt": {
+          "de": "Microsoft Entra ID erfasst Überwachungsprotokolle und Microsoft Graph-Aktivitätsprotokolle. Microsoft 365 erfasst Aktivitäten aus Microsoft Exchange Online, Microsoft SharePoint Online und Microsoft Teams.",
+          "en": "Microsoft Entra ID collects audit logs and Microsoft Graph activity logs. Microsoft 365 collects activity from Microsoft Exchange Online, Microsoft SharePoint Online, and Microsoft Teams."
+        }
+      }
+    },
+    "image": "sc-200/343-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Defender XDR verwendet.\n\nSie haben einen Microsoft Sentinel-Arbeitsbereich.\n\nDie Microsoft Sentinel-Connectors sind wie in der folgenden Tabelle dargestellt konfiguriert.\n\nSie untersuchen in Microsoft Sentinel verdächtige Microsoft Graph-API-Aktivitäten im Zusammenhang mit Richtlinien für bedingten Zugriff. Sie müssen nach folgenden Aktivitäten suchen:\n\n• Herunterladen der Richtlinien für bedingten Zugriff mit PowerShell\n• Aktualisieren der Richtlinien für bedingten Zugriff im Microsoft Entra Admin Center\n\nWelche Tabellen sollten Sie für die jeweilige Aktivität abfragen? Wählen Sie in Feld 1 die Tabelle für Downloads und in Feld 2 die Tabellen für Aktualisierungen aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "AuditLogs",
+        "B": "MicrosoftGraphActivityLogs",
+        "C": "OfficeActivity",
+        "D": "AuditLogs und MicrosoftGraphActivityLogs",
+        "E": "AuditLogs und OfficeActivity",
+        "F": "OfficeActivity und MicrosoftGraphActivityLogs"
+      },
+      "antwort": "B,D",
+      "erklärung": "Feld 1 (B) – MicrosoftGraphActivityLogs. Beim Abruf der Richtlinien über Microsoft Graph sendet PowerShell GET-Anforderungen. In dieser Tabelle können Sie die Anforderungsmethode, die Zieladresse und den Antwortstatus prüfen. Ein reiner Lesezugriff löst keine Richtlinienänderung in AuditLogs aus.\n\nFeld 2 (D) – AuditLogs und MicrosoftGraphActivityLogs. In AuditLogs zeigt das Ereignis „Update Conditional Access policy“, wer die Richtlinie geändert hat und welche Eigenschaften betroffen waren. In MicrosoftGraphActivityLogs finden Sie die zugehörige PATCH-Anforderung an Microsoft Graph.\n\nOfficeActivity erfasst in dieser Konfiguration Aktivitäten aus Exchange Online, SharePoint Online und Teams. Die Richtlinien werden in Microsoft Entra ID verwaltet."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender XDR.\n\nYou have a Microsoft Sentinel workspace.\n\nMicrosoft Sentinel connectors are configured as shown in the following table.\n\nYou use Microsoft Sentinel to investigate suspicious Microsoft Graph API activity related to Conditional Access policies. You need to search for the following activities:\n\n• Downloads of the Conditional Access policies by using PowerShell\n• Updates to the Conditional Access policies by using the Microsoft Entra admin center\n\nWhich tables should you query for each activity? Select the table for downloads in Field 1 and the tables for updates in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "AuditLogs",
+        "B": "MicrosoftGraphActivityLogs",
+        "C": "OfficeActivity",
+        "D": "AuditLogs and MicrosoftGraphActivityLogs",
+        "E": "AuditLogs and OfficeActivity",
+        "F": "OfficeActivity and MicrosoftGraphActivityLogs"
+      },
+      "answer": "B,D",
+      "explanation": "Field 1 (B) – MicrosoftGraphActivityLogs. PowerShell sends GET requests to Microsoft Graph to retrieve the policies. This table records the request method, URI, and response status. Reading a policy does not generate a policy change event in AuditLogs.\n\nField 2 (D) – AuditLogs and MicrosoftGraphActivityLogs. The “Update Conditional Access policy” event in AuditLogs identifies who changed the policy and which properties changed. MicrosoftGraphActivityLogs records the corresponding PATCH request to Microsoft Graph.\n\nIn this configuration, OfficeActivity covers Exchange Online, SharePoint Online, and Teams. Conditional Access policies are managed in Microsoft Entra ID."
+    }
+  },
+  {
+    "id": 344,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/344-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich mit einer benutzerdefinierten Arbeitsmappe.\n\nSie benötigen eine Abfrage, die Sicherheitsereignisse zusammenfasst. Die Lösung muss folgende Anforderungen erfüllen:\n\n• Ermitteln Sie die Anzahl der Sicherheitsereignisse, die in den letzten sieben Tagen erfasst wurden.\n• Stellen Sie die Anzahl der Ereignisse pro Tag in einem Diagramm dar.\n\nWie vervollständigen Sie die Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\nSecurityEvent\n| summarize count() by [Feld 1]([Feld 2], 7d)\n| render timechart\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert. Die beiden Felder werden gemäß der Vorlage bewertet. Die feste Zeitangabe in der Vorlage ist fehlerhaft.",
+      "optionen": {
+        "A": "bin",
+        "B": "coalesce",
+        "C": "extract",
+        "D": "max_of",
+        "E": "Account",
+        "F": "EventID",
+        "G": "ProcessId",
+        "H": "TimeGenerated"
+      },
+      "antwort": "A,H",
+      "erklärung": "Feld 1 (A) – bin gruppiert Zeitstempel in gleich große Intervalle.\nFeld 2 (H) – TimeGenerated ist die einzige angebotene Zeitspalte. Sie gibt an, wann das Ereignis an der Quelle entstanden ist.\n\nFehler in der Vorlage: bin(TimeGenerated, 7d) bildet Siebentagesintervalle. Die Abfrage enthält weder eine Tagesgruppierung noch einen Filter für die letzten sieben Tage. Keine Kombination der angebotenen Optionen erfüllt beide Anforderungen vollständig.\n\nFür die Auswertung nach Erfassungszeit liefert ingestion_time() den ungefähren Zeitpunkt der Aufnahme in UTC. Der Filter begrenzt die Daten auf die letzten sieben Tage. bin(IngestedAt, 1d) gruppiert sie nach UTC-Kalendertag.\n\nSecurityEvent\n| extend IngestedAt = ingestion_time()\n| where IngestedAt >= ago(7d)\n| summarize EventCount = count() by Day = bin(IngestedAt, 1d)\n| order by Day asc\n| render timechart"
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that contains a custom workbook.\n\nYou need to query for a summary of security events. The solution must meet the following requirements:\n\n• Identify the number of security events ingested during the past week.\n• Display the count of events by day in a chart.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nSecurityEvent\n| summarize count() by [Field 1]([Field 2], 7d)\n| render timechart\n\nNOTE: Each correct selection is worth one point. The two fields are scored according to the original answer key. The fixed time interval in the template is incorrect.",
+      "options": {
+        "A": "bin",
+        "B": "coalesce",
+        "C": "extract",
+        "D": "max_of",
+        "E": "Account",
+        "F": "EventID",
+        "G": "ProcessId",
+        "H": "TimeGenerated"
+      },
+      "answer": "A,H",
+      "explanation": "Field 1 (A) – bin groups timestamps into equal intervals.\nField 2 (H) – TimeGenerated is the only timestamp offered. It represents when the event was generated at the source.\n\nThe original template has an error. bin(TimeGenerated, 7d) groups events into seven-day intervals. The query neither groups by day nor filters for the past seven days. No combination of the available options fully meets both requirements.\n\nFor counts by ingestion time, ingestion_time() returns the approximate UTC time of ingestion. The filter selects the last seven days, and bin(IngestedAt, 1d) groups the results by UTC calendar day.\n\nSecurityEvent\n| extend IngestedAt = ingestion_time()\n| where IngestedAt >= ago(7d)\n| summarize EventCount = count() by Day = bin(IngestedAt, 1d)\n| order by Day asc\n| render timechart"
+    }
   }
 ]
