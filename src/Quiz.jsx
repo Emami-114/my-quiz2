@@ -445,6 +445,10 @@ export default function Quiz() {
       : `${import.meta.env.BASE_URL}assets/${imageName}`
     : null;
 
+  const questionText = qContent.frage || qContent.question || "Keine Frage vorhanden";
+  const paragraphs = questionText.split("\n\n");
+  const imageBreak = rawQ?.imageAfterParagraph ?? paragraphs.length;
+
   // Active topic object
   const currentTopicObj =
     TOPIC_CONFIGS.find((t) => t.id === activeTopic) || {
@@ -760,7 +764,21 @@ export default function Quiz() {
 
           {/* Question Text */}
           <h1 className="whitespace-pre-wrap break-words text-lg sm:text-xl md:text-2xl font-semibold text-slate-100 mb-6 leading-relaxed">
-            {qContent.frage || qContent.question || "Keine Frage vorhanden"}
+            {rawQ?.paragraphImages ? paragraphs.slice(0, imageBreak).map((text, index) => {
+              const illustration = rawQ.paragraphImages[index + 1];
+              return (
+                <span key={index} className="block mt-6 first:mt-0">
+                  {text}
+                  {illustration && (
+                    <img
+                      src={`${import.meta.env.BASE_URL}assets/${illustration.src}`}
+                      alt={illustration.alt[lang] || illustration.alt.en}
+                      className="block mt-3 max-w-full h-auto rounded border border-slate-700"
+                    />
+                  )}
+                </span>
+              );
+            }) : paragraphs.slice(0, imageBreak).join("\n\n")}
           </h1>
 
           {/* Optional Illustration Image */}
@@ -768,15 +786,22 @@ export default function Quiz() {
             <div className="flex justify-center mb-6">
               <img
                 src={imageUrl}
-                alt="Question diagram"
+                alt={rawQ.imageAlt || "Question diagram"}
                 onError={(e) => {
+                  if (imageName.startsWith("http") || e.currentTarget.src.startsWith("https://emami-114.github.io/my-quiz2/assets/")) return;
                   // Fallback to GitHub Pages asset hosting if relative image path fails
                   e.target.onerror = null;
                   e.target.src = `https://emami-114.github.io/my-quiz2/assets/${imageName}`;
                 }}
-                className="max-h-72 max-w-full rounded-xl border border-slate-700 bg-slate-950/80 p-2 object-contain shadow-lg"
+                className="max-h-72 max-w-full whitespace-pre-wrap text-slate-100 rounded-xl border border-slate-700 bg-slate-950/80 p-2 object-contain shadow-lg"
               />
             </div>
+          )}
+
+          {imageBreak < paragraphs.length && (
+            <p className="whitespace-pre-wrap break-words text-lg sm:text-xl md:text-2xl font-semibold text-slate-100 mb-6 leading-relaxed">
+              {paragraphs.slice(imageBreak).join("\n\n")}
+            </p>
           )}
 
           {isOrdered && (
