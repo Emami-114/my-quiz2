@@ -10047,7 +10047,7 @@
       "explanation": "B – According to official Microsoft Learn documentation for Microsoft Sentinel (\"Automate threat response with playbooks in Microsoft Sentinel\"), Microsoft Sentinel playbooks are built on **Azure Logic Apps**. As the first step, you must create **an Azure logic app** (configured with the Microsoft Sentinel alert trigger and response actions). Only after the Logic App playbook exists can you attach it to an automation rule (using the \"When alert is created\" trigger) so that it runs automatically in response to alerts.\n\nWhy the other options are incorrect:\n• A (a trigger in Azure Functions): Microsoft Sentinel playbooks are Azure Logic Apps workflows, not Azure Functions triggers (though a Logic App can invoke an Azure Function as a step).\n• C (a hunting query in Microsoft Sentinel): Hunting queries are manual proactive KQL queries and do not create or automatically trigger playbooks.\n• D (an automation rule in Microsoft Sentinel): An automation rule references an existing playbook, so it is configured **after** the Azure Logic App playbook has been created."
     }
   },
-  {
+   {
     "id": 338,
     "de": {
       "frage": "Sie verfügen über ein Azure-Abonnement, das Microsoft Defender for Cloud verwendet. Sie müssen die Ansicht der Sicherheitswarnungen (security alerts) so filtern, dass die folgenden Warnungen angezeigt werden:\n\n• Unusual user accessed a key vault\n• Log on from an unusual location\n• Impossible travel activity\n\nWelchen Schweregrad (severity) sollten Sie verwenden?",
@@ -10136,6 +10136,1291 @@
       },
       "answer": "A,G",
       "explanation": "MpCmdRun.exe -Restore -Name EUS:Win32/CustomEnterpriseBlock -All\n\nField 1 (A) – MpCmdRun.exe is the Microsoft Defender Antivirus command-line tool.\n\nField 2 (G) – Use -Restore to recover quarantined files. -Name specifies the threat name for custom blocks. Without -All, only the most recently quarantined file with that name is restored.\n\nWith -All, Defender restores all matching files quarantined on Device1 in the last 30 days. This can include files beyond the 20 in the investigation."
+    }
+  },
+  {
+    "id": 341,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEFG"
+    ],
+    "paragraphImages": {
+      "1": {
+        "src": "sc-200/341-resources.png",
+        "alt": {
+          "de": "WS1 ist ein Microsoft Sentinel-Arbeitsbereich in RG1 mit der geplanten Abfrageregel Rule1. LApp1 ist eine Azure-Logik-App in RG2 mit einem Microsoft Sentinel-Incidenttrigger.",
+          "en": "WS1 is a Microsoft Sentinel workspace in RG1 containing scheduled query rule Rule1. LApp1 is an Azure logic app in RG2 with a Microsoft Sentinel incident trigger."
+        }
+      }
+    },
+    "image": "sc-200/341-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement namens Sub1, das die in der folgenden Tabelle aufgeführten Ressourcen enthält.\n\nSie planen, Rule1 so zu konfigurieren, dass LApp1 ausgelöst wird, wenn ein Incident erstellt wird.\n\nEmpfehlen Sie eine Rolle für die rollenbasierte Zugriffssteuerung (RBAC), die Sie WS1 zuweisen sollten, und den passenden Geltungsbereich für die Zuweisung. Die Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche Kombination empfehlen Sie? Wählen Sie in Feld 1 die Rolle und in Feld 2 den Geltungsbereich aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Logic App Operator",
+        "B": "Microsoft Sentinel Automation Contributor",
+        "C": "Microsoft Sentinel Playbook Operator",
+        "D": "LApp1",
+        "E": "RG1",
+        "F": "RG2",
+        "G": "Sub1"
+      },
+      "antwort": "B,F",
+      "erklärung": "Feld 1 (B) – Microsoft Sentinel Automation Contributor. Damit eine Automatisierungsregel das Playbook bei einem neuen Incident starten kann, benötigt das Microsoft Sentinel-Dienstkonto diese Rolle. Microsoft Sentinel Playbook Operator ist für die manuelle Ausführung durch Benutzer vorgesehen.\n\nFeld 2 (F) – RG2. Microsoft Sentinel benötigt die Berechtigung für die Ressourcengruppe des Playbooks LApp1. RG1 enthält den Arbeitsbereich WS1. Eine Zuweisung für das gesamte Abonnement Sub1 würde mehr Zugriff gewähren als erforderlich."
+    },
+    "en": {
+      "question": "You have an Azure subscription named Sub1 that contains the resources shown in the following table.\n\nYou plan to configure Rule1 to trigger LApp1 when an incident is generated.\n\nYou need to recommend the role-based access control (RBAC) role that you should assign to WS1 and the scope at which you should assign the role. The solution must follow the principle of least privilege.\n\nWhat should you recommend? Select the role in Field 1 and the scope in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Logic App Operator",
+        "B": "Microsoft Sentinel Automation Contributor",
+        "C": "Microsoft Sentinel Playbook Operator",
+        "D": "LApp1",
+        "E": "RG1",
+        "F": "RG2",
+        "G": "Sub1"
+      },
+      "answer": "B,F",
+      "explanation": "Field 1 (B) – Microsoft Sentinel Automation Contributor. The Microsoft Sentinel service account needs this role so that an automation rule can run the playbook when an incident is created. Microsoft Sentinel Playbook Operator is intended for users who run playbooks manually.\n\nField 2 (F) – RG2. Microsoft Sentinel requires permission on the resource group that contains the playbook, LApp1. RG1 contains the workspace, WS1. Assigning the role across the entire subscription, Sub1, would grant more access than required."
+    }
+  },
+  {
+    "id": 342,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEFG"
+    ],
+    "paragraphImages": {
+      "1": {
+        "src": "sc-200/342-query.png",
+        "alt": {
+          "de": "let nonInteractive = AADNonInteractiveUserSignInLogs\n| extend Status = parse_json(Status);\nunion SigninLogs,nonInteractive\n| extend ErrorCode = tostring(Status.errorCode)\n| extend FailureReason = tostring(Status.failureReason)\n| summarize errCount = count() by ErrorCode, FailureReason, Category",
+          "en": "let nonInteractive = AADNonInteractiveUserSignInLogs\n| extend Status = parse_json(Status);\nunion SigninLogs,nonInteractive\n| extend ErrorCode = tostring(Status.errorCode)\n| extend FailureReason = tostring(Status.failureReason)\n| summarize errCount = count() by ErrorCode, FailureReason, Category"
+        }
+      }
+    },
+    "image": "sc-200/342-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben eine Microsoft Sentinel-Arbeitsmappe, die die folgende KQL-Abfrage enthält.\n\nSie müssen eine Visualisierung erstellen, die die Zellen der Spalte errCount abhängig vom jeweils zurückgegebenen Wert einfärbt.\n\nWie konfigurieren Sie die Visualisierung? Wählen Sie in Feld 1 die Visualisierung (Visualization) und in Feld 2 den Spaltenrenderer (Column renderer) aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Graph",
+        "B": "Grid",
+        "C": "Text",
+        "D": "Big number",
+        "E": "Heatmap",
+        "F": "Text",
+        "G": "Thresholds"
+      },
+      "antwort": "B,E",
+      "erklärung": "Feld 1 (B) – Grid zeigt die Abfrageergebnisse als Tabelle an. Sie können die Darstellung für jede Spalte einzeln festlegen.\n\nFeld 2 (E) – Heatmap färbt jede Zelle in errCount anhand ihres Zahlenwerts ein. Die Abfrage zählt die Anmeldungen pro Kombination aus ErrorCode, FailureReason und Category. Die Farbskala macht hohe und niedrige Werte auf einen Blick erkennbar.\n\nThresholds wäre sinnvoll, wenn für bestimmte Wertebereiche feste Farben vorgegeben wären. Die Aufgabe nennt keine solchen Grenzwerte."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workbook that contains the following KQL query.\n\nYou need to create a visual that will change the color of the errCount column based on the value returned.\n\nHow should you configure the visual? To answer, select the appropriate options in the answer area. Select the visualization in Field 1 and the column renderer in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Graph",
+        "B": "Grid",
+        "C": "Text",
+        "D": "Big number",
+        "E": "Heatmap",
+        "F": "Text",
+        "G": "Thresholds"
+      },
+      "answer": "B,E",
+      "explanation": "Field 1 (B) – Grid displays the query results as a table and lets you configure each column individually.\n\nField 2 (E) – Heatmap colors each cell in errCount according to its numeric value. The query counts sign-ins for each combination of ErrorCode, FailureReason, and Category. The color scale makes high and low counts easy to compare.\n\nThresholds would be useful for assigning specific colors to predefined ranges. The question specifies no such cutoffs."
+    }
+  },
+  {
+    "id": 343,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "paragraphImages": {
+      "3": {
+        "src": "sc-200/343-connectors.png",
+        "alt": {
+          "de": "Microsoft Entra ID erfasst Überwachungsprotokolle und Microsoft Graph-Aktivitätsprotokolle. Microsoft 365 erfasst Aktivitäten aus Microsoft Exchange Online, Microsoft SharePoint Online und Microsoft Teams.",
+          "en": "Microsoft Entra ID collects audit logs and Microsoft Graph activity logs. Microsoft 365 collects activity from Microsoft Exchange Online, Microsoft SharePoint Online, and Microsoft Teams."
+        }
+      }
+    },
+    "image": "sc-200/343-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Defender XDR verwendet.\n\nSie haben einen Microsoft Sentinel-Arbeitsbereich.\n\nDie Microsoft Sentinel-Connectors sind wie in der folgenden Tabelle dargestellt konfiguriert.\n\nSie untersuchen in Microsoft Sentinel verdächtige Microsoft Graph-API-Aktivitäten im Zusammenhang mit Richtlinien für bedingten Zugriff. Sie müssen nach folgenden Aktivitäten suchen:\n\n• Herunterladen der Richtlinien für bedingten Zugriff mit PowerShell\n• Aktualisieren der Richtlinien für bedingten Zugriff im Microsoft Entra Admin Center\n\nWelche Tabellen sollten Sie für die jeweilige Aktivität abfragen? Wählen Sie in Feld 1 die Tabelle für Downloads und in Feld 2 die Tabellen für Aktualisierungen aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "AuditLogs",
+        "B": "MicrosoftGraphActivityLogs",
+        "C": "OfficeActivity",
+        "D": "AuditLogs und MicrosoftGraphActivityLogs",
+        "E": "AuditLogs und OfficeActivity",
+        "F": "OfficeActivity und MicrosoftGraphActivityLogs"
+      },
+      "antwort": "B,D",
+      "erklärung": "Feld 1 (B) – MicrosoftGraphActivityLogs. Beim Abruf der Richtlinien über Microsoft Graph sendet PowerShell GET-Anforderungen. In dieser Tabelle können Sie die Anforderungsmethode, die Zieladresse und den Antwortstatus prüfen. Ein reiner Lesezugriff löst keine Richtlinienänderung in AuditLogs aus.\n\nFeld 2 (D) – AuditLogs und MicrosoftGraphActivityLogs. In AuditLogs zeigt das Ereignis „Update Conditional Access policy“, wer die Richtlinie geändert hat und welche Eigenschaften betroffen waren. In MicrosoftGraphActivityLogs finden Sie die zugehörige PATCH-Anforderung an Microsoft Graph.\n\nOfficeActivity erfasst in dieser Konfiguration Aktivitäten aus Exchange Online, SharePoint Online und Teams. Die Richtlinien werden in Microsoft Entra ID verwaltet."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender XDR.\n\nYou have a Microsoft Sentinel workspace.\n\nMicrosoft Sentinel connectors are configured as shown in the following table.\n\nYou use Microsoft Sentinel to investigate suspicious Microsoft Graph API activity related to Conditional Access policies. You need to search for the following activities:\n\n• Downloads of the Conditional Access policies by using PowerShell\n• Updates to the Conditional Access policies by using the Microsoft Entra admin center\n\nWhich tables should you query for each activity? Select the table for downloads in Field 1 and the tables for updates in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "AuditLogs",
+        "B": "MicrosoftGraphActivityLogs",
+        "C": "OfficeActivity",
+        "D": "AuditLogs and MicrosoftGraphActivityLogs",
+        "E": "AuditLogs and OfficeActivity",
+        "F": "OfficeActivity and MicrosoftGraphActivityLogs"
+      },
+      "answer": "B,D",
+      "explanation": "Field 1 (B) – MicrosoftGraphActivityLogs. PowerShell sends GET requests to Microsoft Graph to retrieve the policies. This table records the request method, URI, and response status. Reading a policy does not generate a policy change event in AuditLogs.\n\nField 2 (D) – AuditLogs and MicrosoftGraphActivityLogs. The “Update Conditional Access policy” event in AuditLogs identifies who changed the policy and which properties changed. MicrosoftGraphActivityLogs records the corresponding PATCH request to Microsoft Graph.\n\nIn this configuration, OfficeActivity covers Exchange Online, SharePoint Online, and Teams. Conditional Access policies are managed in Microsoft Entra ID."
+    }
+  },
+  {
+    "id": 344,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/344-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich mit einer benutzerdefinierten Arbeitsmappe.\n\nSie benötigen eine Abfrage, die Sicherheitsereignisse zusammenfasst. Die Lösung muss folgende Anforderungen erfüllen:\n\n• Ermitteln Sie die Anzahl der Sicherheitsereignisse, die in den letzten sieben Tagen erfasst wurden.\n• Stellen Sie die Anzahl der Ereignisse pro Tag in einem Diagramm dar.\n\nWie vervollständigen Sie die Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\nSecurityEvent\n| summarize count() by [Feld 1]([Feld 2], 7d)\n| render timechart\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert. Die beiden Felder werden gemäß der Vorlage bewertet. Die feste Zeitangabe in der Vorlage ist fehlerhaft.",
+      "optionen": {
+        "A": "bin",
+        "B": "coalesce",
+        "C": "extract",
+        "D": "max_of",
+        "E": "Account",
+        "F": "EventID",
+        "G": "ProcessId",
+        "H": "TimeGenerated"
+      },
+      "antwort": "A,H",
+      "erklärung": "Feld 1 (A) – bin gruppiert Zeitstempel in gleich große Intervalle.\nFeld 2 (H) – TimeGenerated ist die einzige angebotene Zeitspalte. Sie gibt an, wann das Ereignis an der Quelle entstanden ist.\n\nFehler in der Vorlage: bin(TimeGenerated, 7d) bildet Siebentagesintervalle. Die Abfrage enthält weder eine Tagesgruppierung noch einen Filter für die letzten sieben Tage. Keine Kombination der angebotenen Optionen erfüllt beide Anforderungen vollständig.\n\nFür die Auswertung nach Erfassungszeit liefert ingestion_time() den ungefähren Zeitpunkt der Aufnahme in UTC. Der Filter begrenzt die Daten auf die letzten sieben Tage. bin(IngestedAt, 1d) gruppiert sie nach UTC-Kalendertag.\n\nSecurityEvent\n| extend IngestedAt = ingestion_time()\n| where IngestedAt >= ago(7d)\n| summarize EventCount = count() by Day = bin(IngestedAt, 1d)\n| order by Day asc\n| render timechart"
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that contains a custom workbook.\n\nYou need to query for a summary of security events. The solution must meet the following requirements:\n\n• Identify the number of security events ingested during the past week.\n• Display the count of events by day in a chart.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nSecurityEvent\n| summarize count() by [Field 1]([Field 2], 7d)\n| render timechart\n\nNOTE: Each correct selection is worth one point. The two fields are scored according to the original answer key. The fixed time interval in the template is incorrect.",
+      "options": {
+        "A": "bin",
+        "B": "coalesce",
+        "C": "extract",
+        "D": "max_of",
+        "E": "Account",
+        "F": "EventID",
+        "G": "ProcessId",
+        "H": "TimeGenerated"
+      },
+      "answer": "A,H",
+      "explanation": "Field 1 (A) – bin groups timestamps into equal intervals.\nField 2 (H) – TimeGenerated is the only timestamp offered. It represents when the event was generated at the source.\n\nThe original template has an error. bin(TimeGenerated, 7d) groups events into seven-day intervals. The query neither groups by day nor filters for the past seven days. No combination of the available options fully meets both requirements.\n\nFor counts by ingestion time, ingestion_time() returns the approximate UTC time of ingestion. The filter selects the last seven days, and bin(IngestedAt, 1d) groups the results by UTC calendar day.\n\nSecurityEvent\n| extend IngestedAt = ingestion_time()\n| where IngestedAt >= ago(7d)\n| summarize EventCount = count() by Day = bin(IngestedAt, 1d)\n| order by Day asc\n| render timechart"
+    }
+  },
+  {
+    "id": 345,
+    "type": "hotspot",
+    "optionGroups": [
+      "AB",
+      "CD",
+      "EF"
+    ],
+    "paragraphImages": {
+      "1": {
+        "src": "sc-200/345-resources.png",
+        "alt": {
+          "de": "In Microsoft Defender for Endpoint gehören Device1 mit dem angemeldeten Benutzer User1 und Device2 mit User2 zu DevGroup1. Device3 mit User3 gehört zu DevGroup2.",
+          "en": "In Microsoft Defender for Endpoint, Device1 (signed-in user User1) and Device2 (User2) belong to DevGroup1. Device3 (User3) belongs to DevGroup2."
+        }
+      }
+    },
+    "image": "sc-200/345-original.png",
+    "imageAlt": "Original answer area with Yes and No choices for each of the three statements.",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement mit den drei Benutzern User1, User2 und User3 sowie den in der folgenden Tabelle aufgeführten Ressourcen.\n\nDie benutzerdefinierte Erkennungsregel Rule1 in Microsoft Defender XDR ist wie folgt konfiguriert.\n• Geltungsbereich: DevGroup1\n• Dateihash: Hashwert von File1.exe\n• Geräteaktion: Untersuchungspaket sammeln\n• Benutzeraktion: Als kompromittiert markieren\n• Dateiaktion: Blockieren\n\nJeder Benutzer versucht, File1.exe auf seinem Gerät auszuführen.\n\nWählen Sie für jede Aussage im entsprechenden Feld „Ja“, wenn sie zutrifft, andernfalls „Nein“.\n\n1. File1.exe wird auf Device3 blockiert.\n2. User2 wird die Risikostufe „Mittel“ zugewiesen.\n3. Von Device1 wird ein Untersuchungspaket gesammelt.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein",
+        "C": "Ja",
+        "D": "Nein",
+        "E": "Ja",
+        "F": "Nein"
+      },
+      "antwort": "B,D,E",
+      "erklärung": "Feld 1 (B) – Nein. Rule1 gilt nur für DevGroup1. Die Dateisperre erfasst alle Kopien mit demselben Hashwert innerhalb dieser Gruppe. Device3 gehört zu DevGroup2 und liegt damit außerhalb des Geltungsbereichs von Rule1.\n\nFeld 2 (D) – Nein. User2 ist auf Device2 in DevGroup1 angemeldet. Die Aktion „Als kompromittiert markieren“ setzt das Benutzerrisiko in Microsoft Entra ID auf „Hoch“.\n\nFeld 3 (E) – Ja. Device1 gehört zu DevGroup1. Wenn Rule1 den Ausführungsversuch von File1.exe erkennt, sammelt Microsoft Defender for Endpoint die Untersuchungsdaten von Device1 in einer ZIP-Datei."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that contains three users named User1, User2, and User3 and the resources shown in the following table.\n\nYou have a Microsoft Defender XDR custom detection rule named Rule1 with the following configuration.\n• Scope: DevGroup1\n• File hash: Hash of File1.exe\n• Devices: Collect investigation package\n• Users: Mark as compromised\n• Files: Block\n\nEach user attempts to run File1.exe on their device.\n\nFor each statement, select Yes in the corresponding field if the statement is true. Otherwise, select No.\n\n1. File1.exe will be blocked on Device3.\n2. User2 will be marked with a risk level of medium.\n3. An investigation package will be collected from Device1.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Yes",
+        "B": "No",
+        "C": "Yes",
+        "D": "No",
+        "E": "Yes",
+        "F": "No"
+      },
+      "answer": "B,D,E",
+      "explanation": "Field 1 (B) – No. Rule1 applies only to DevGroup1. The file block covers all copies with the same hash within that group. Device3 belongs to DevGroup2 and is outside the scope of Rule1.\n\nField 2 (D) – No. User2 is signed in to Device2 in DevGroup1. The Mark user as compromised action sets the user's risk level in Microsoft Entra ID to high.\n\nField 3 (E) – Yes. Device1 belongs to DevGroup1. When Rule1 detects the attempt to run File1.exe, Microsoft Defender for Endpoint collects investigation data from Device1 in a ZIP file."
+    }
+  },
+  {
+    "id": 346,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/346-original.png",
+    "imageAlt": "KQL query with dropdowns for the table and the second HTTP status code.",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement mit einem Log Analytics-Arbeitsbereich namens Workspace1.\n\nSie konfigurieren die Weiterleitung der Azure-Aktivitätsprotokolle und der Microsoft Entra ID-Protokolle an Workspace1.\n\nSie müssen Workspace1 abfragen, um alle Anforderungen zu ermitteln, die aufgrund unzureichender Autorisierung fehlgeschlagen sind.\n\nWie vervollständigen Sie die KQL-Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\n[Feld 1]\n| where ResponseStatusCode == 403 or ResponseStatusCode == [Feld 2]\n| project AppId, UserId, ServicePrincipalId, ResponseStatusCode, RequestUri, RequestMethod\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "AuditLogs",
+        "B": "AzureActivity",
+        "C": "MicrosoftGraphActivityLogs",
+        "D": "401",
+        "E": "402",
+        "F": "403"
+      },
+      "antwort": "C,D",
+      "erklärung": "Feld 1 (C) – MicrosoftGraphActivityLogs. Diese Tabelle enthält die HTTP-Anforderungen an Microsoft Graph mit Statuscode, URI, Methode und den IDs der beteiligten Identitäten. Die Abfrage setzt voraus, dass die Microsoft Graph-Aktivitätsprotokolle an Workspace1 weitergeleitet werden. AuditLogs und AzureActivity enthalten die angegebene Kombination von Spalten nicht.\n\nFeld 2 (D) – 401. Microsoft berücksichtigt in seiner Beispielabfrage für fehlgeschlagene Zugriffe sowohl 401 als auch 403. Bei 401 fehlen gültige Anmeldedaten. Bei 403 wird der Zugriff verweigert, etwa wegen fehlender Berechtigungen. Der erste Vergleich erfasst bereits 403. Der Statuscode 402 betrifft Zahlungsanforderungen."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a Log Analytics workspace named Workspace1.\n\nYou configure Azure activity logs and Microsoft Entra ID logs to be forwarded to Workspace1.\n\nYou need to query Workspace1 to identify all the requests that failed due to insufficient authorization.\n\nHow should you complete the KQL query? To answer, select the appropriate options in the answer area.\n\n[Field 1]\n| where ResponseStatusCode == 403 or ResponseStatusCode == [Field 2]\n| project AppId, UserId, ServicePrincipalId, ResponseStatusCode, RequestUri, RequestMethod\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "AuditLogs",
+        "B": "AzureActivity",
+        "C": "MicrosoftGraphActivityLogs",
+        "D": "401",
+        "E": "402",
+        "F": "403"
+      },
+      "answer": "C,D",
+      "explanation": "Field 1 (C) – MicrosoftGraphActivityLogs. This table records HTTP requests to Microsoft Graph, including the response status code, request URI, method, and identity IDs. The query assumes that Microsoft Graph activity logs are forwarded to Workspace1. Neither AuditLogs nor AzureActivity provides the required combination of columns.\n\nField 2 (D) – 401. Microsoft's sample query for authorization failures includes both 401 and 403. A 401 response indicates missing or invalid authentication information. A 403 response indicates that access was denied, for example because of insufficient permissions. The first comparison already covers 403. A 402 response concerns payment requirements."
+    }
+  },
+  {
+    "id": 347,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/347-original.png",
+    "imageAlt": "KQL query with dropdowns for the table and the function applied to AccountSid.",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Defender XDR verwendet.\n\nIhr Netzwerk enthält eine lokale Domäne der Active Directory-Domänendienste (AD DS), die mit einem Microsoft Entra-Mandanten synchronisiert wird.\n\nSie müssen LDAP-Anforderungen identifizieren, mit denen AD DS-Benutzer Objekte in AD DS auflisten.\n\nWie vervollständigen Sie die KQL-Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\n[Feld 1]\n| where [Feld 2](AccountSid)\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "IdentityDirectoryEvents",
+        "B": "IdentityInfo",
+        "C": "IdentityQueryEvents",
+        "D": "contains",
+        "E": "has",
+        "F": "isnotempty"
+      },
+      "antwort": "C,F",
+      "erklärung": "Feld 1 (C) – IdentityQueryEvents. Diese Tabelle erfasst Abfragen zu Active Directory-Objekten, darunter LDAP-Suchanfragen zu Benutzern, Gruppen und Geräten. IdentityDirectoryEvents erfasst Verzeichnisereignisse wie Kontoänderungen. IdentityInfo enthält Informationen zu Identitäten.\n\nFeld 2 (F) – isnotempty(AccountSid). Die Funktion behält Ereignisse mit einer ausgefüllten Sicherheits-ID (SID) des abfragenden Kontos. Die Operatoren contains und has benötigen jeweils zusätzlich einen Suchwert.\n\nGrenze der Vorlage: Eine vorhandene SID allein belegt weder ein Benutzerkonto noch eine LDAP-Auflistung. Mit | where Protocol =~ \"LDAP\" lässt sich das Protokoll eingrenzen. Prüfen Sie außerdem den Kontotyp und die Abfrageart in QueryType, etwa EnumerateUsers für die Auflistung von Benutzern."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender XDR.\n\nYour network contains an on-premises Active Directory Domain Services (AD DS) domain that syncs with a Microsoft Entra tenant.\n\nYou need to identify LDAP requests by AD DS users to enumerate AD DS objects.\n\nHow should you complete the KQL query? To answer, select the appropriate options in the answer area.\n\n[Field 1]\n| where [Field 2](AccountSid)\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "IdentityDirectoryEvents",
+        "B": "IdentityInfo",
+        "C": "IdentityQueryEvents",
+        "D": "contains",
+        "E": "has",
+        "F": "isnotempty"
+      },
+      "answer": "C,F",
+      "explanation": "Field 1 (C) – IdentityQueryEvents. This table records queries against Active Directory objects, including LDAP searches for users, groups, and devices. IdentityDirectoryEvents records directory events such as account changes. IdentityInfo provides identity details.\n\nField 2 (F) – isnotempty(AccountSid). This function keeps events with a recorded security identifier (SID) for the querying account. The contains and has operators each require an additional search value.\n\nTemplate limitation: A populated SID alone does not establish that a user account performed LDAP enumeration. Add | where Protocol =~ \"LDAP\" to restrict the protocol. Also verify the account type and inspect QueryType for the operation, such as EnumerateUsers for user enumeration."
+    }
+  },
+  {
+    "id": 348,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "paragraphImages": {
+      "1": {
+        "src": "sc-200/348-resources.png",
+        "alt": {
+          "de": "Server1 ist ein lokaler Server, der bereits mit Azure Arc verbunden ist. VM1 ist ein virtueller Azure-Computer mit SQL Server. Auf beiden laufen Windows Server 2022 und Microsoft SQL Server 2022.",
+          "en": "Server1 is an on-premises server already onboarded to Azure Arc. VM1 runs SQL Server on an Azure virtual machine. Both run Windows Server 2022 and Microsoft SQL Server 2022."
+        }
+      }
+    },
+    "image": "sc-200/348-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über die in der folgenden Tabelle aufgeführten Ressourcen.\n\nSie haben ein Azure-Abonnement, das Microsoft Defender for Cloud verwendet.\n\nSie müssen VM1 und Server1 mit Defender for Cloud schützen. Die Lösung muss folgende Anforderungen erfüllen:\n\n• Erweiterten Bedrohungsschutz (Advanced Threat Protection) und Sicherheitsrisikobewertung unterstützen\n• Jede SQL Server 2022-Instanz als virtuellen SQL-Computer registrieren\n• Den Implementierungs- und Verwaltungsaufwand minimieren\n\nWas sollten Sie auf den beiden Servern bereitstellen? Wählen Sie in Feld 1 die Option für VM1 und in Feld 2 die Option für Server1 aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert. Die Vorgabe zur Registrierung ist für Server1 technisch ungenau. Die Bewertung folgt der abgebildeten Lösung.",
+      "optionen": {
+        "A": "Eine Azure-VM-Erweiterung",
+        "B": "Den Azure Monitor-Agent und eine Azure-VM-Erweiterung",
+        "C": "Den Log Analytics-Agent und eine Azure-VM-Erweiterung",
+        "D": "Eine Azure-VM-Erweiterung",
+        "E": "Den Azure Monitor-Agent und eine Azure-VM-Erweiterung",
+        "F": "Den Log Analytics-Agent und eine Azure-VM-Erweiterung"
+      },
+      "antwort": "B,E",
+      "erklärung": "Feld 1 – VM1 (B). Die Vorlage sieht den Azure Monitor-Agent (AMA) und eine Erweiterung vor. Die SQL IaaS Agent-Erweiterung registriert VM1 in Azure als virtuellen SQL-Computer.\n\nFeld 2 – Server1 (E). Auch hier sieht die Vorlage den AMA und eine Erweiterung vor. Da Server1 bereits mit Azure Arc verbunden ist, registriert die Azure-Erweiterung für SQL Server die Instanz als SQL Server mit Azure Arc. Keine der Optionen kann den lokalen Server als virtuellen SQL-Computer in Azure registrieren.\n\nFür beide Server minimiert die automatische Bereitstellung des Plans „Defender for SQL Servers on Machines“ den Verwaltungsaufwand. Sie richtet die erforderlichen Komponenten für Bedrohungsschutz und Sicherheitsrisikobewertung ein, darunter die Defender for SQL-Erweiterung. Die abgebildete Lösung bezieht sich auf die AMA-basierte Bereitstellung. Der ältere Log Analytics-Agent ist für eine neue Bereitstellung nicht vorgesehen."
+    },
+    "en": {
+      "question": "You have the resources shown in the following table.\n\nYou have an Azure subscription that uses Microsoft Defender for Cloud.\n\nYou need to use Defender for Cloud to protect VM1 and Server1. The solution must meet the following requirements:\n\n• Support Advanced Threat Protection and vulnerability assessment.\n• Register each SQL Server 2022 instance as a SQL virtual machine.\n• Minimize implementation and administrative effort.\n\nWhat should you deploy to each server? Select the option for VM1 in Field 1 and for Server1 in Field 2.\n\nNOTE: Each correct selection is worth one point. The registration requirement is technically inaccurate for Server1. Scoring follows the pictured answer key.",
+      "options": {
+        "A": "An Azure virtual machine extension",
+        "B": "The Azure Monitor Agent and an Azure virtual machine extension",
+        "C": "The Log Analytics agent and an Azure virtual machine extension",
+        "D": "An Azure virtual machine extension",
+        "E": "The Azure Monitor Agent and an Azure virtual machine extension",
+        "F": "The Log Analytics agent and an Azure virtual machine extension"
+      },
+      "answer": "B,E",
+      "explanation": "Field 1 – VM1 (B). The answer key specifies Azure Monitor Agent (AMA) and an extension. Registering VM1 with the SQL IaaS Agent extension creates a SQL virtual machine resource in Azure.\n\nField 2 – Server1 (E). The answer key also specifies AMA and an extension here. Server1 is already connected to Azure Arc, so the Azure Extension for SQL Server registers the instance as SQL Server enabled by Azure Arc. None of the options can register this on-premises server as an Azure SQL virtual machine.\n\nFor both servers, enabling automatic provisioning under the Defender for SQL Servers on Machines plan minimizes administrative effort. It configures the components needed for threat protection and vulnerability assessment, including the Defender for SQL extension. The pictured solution assumes AMA-based provisioning. The legacy Log Analytics agent is unsuitable for a new deployment."
+    }
+  },
+  {
+    "id": 349,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/349-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie müssen in einem Microsoft Sentinel-Arbeitsbereich eine KQL-Abfrage erstellen. Die Abfrage soll für jedes Konto den neuesten Datensatz aus SecurityEvent zurückgeben, sofern dieser Datensatz den EventID-Wert 4624 hat.\n\nWie vervollständigen Sie die Abfrage? Wählen Sie für jedes Feld die passende Abfragezeile aus.\n\nSecurityEvent\n[Feld 1]\n[Feld 2]\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "| summarize arg_max(TimeGenerated, *) by Account",
+        "B": "| summarize make_list(Account) by EventID",
+        "C": "| summarize make_set(Account) by EventID",
+        "D": "| where EventID == 4624",
+        "E": "| summarize arg_max(TimeGenerated, *) by Account",
+        "F": "| summarize make_list(Account) by EventID",
+        "G": "| summarize make_set(Account) by EventID",
+        "H": "| where EventID == 4624"
+      },
+      "antwort": "A,H",
+      "erklärung": "Feld 1 (A) – summarize arg_max(TimeGenerated, *) by Account wählt für jedes Konto den Datensatz mit dem neuesten Zeitstempel im Abfragezeitraum aus. Der Stern (*) gibt alle Spalten dieses Datensatzes zurück.\n\nFeld 2 (H) – where EventID == 4624 behält nur die Konten, deren neuester Datensatz die Ereignis-ID 4624 hat.\n\nDie Reihenfolge ist entscheidend. Hat ein Konto zuerst ein Ereignis mit der ID 4624 und danach eines mit der ID 4634, muss es aus dem Ergebnis herausfallen. Ein vorangestellter Filter würde das neuere Ereignis verwerfen und das Konto fälschlich einschließen."
+    },
+    "en": {
+      "question": "You need to build a KQL query in a Microsoft Sentinel workspace. The query must return the latest SecurityEvent record for each account whose latest record has an EventID value of 4624.\n\nHow should you complete the query? Select the appropriate query line for each field.\n\nSecurityEvent\n[Field 1]\n[Field 2]\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "| summarize arg_max(TimeGenerated, *) by Account",
+        "B": "| summarize make_list(Account) by EventID",
+        "C": "| summarize make_set(Account) by EventID",
+        "D": "| where EventID == 4624",
+        "E": "| summarize arg_max(TimeGenerated, *) by Account",
+        "F": "| summarize make_list(Account) by EventID",
+        "G": "| summarize make_set(Account) by EventID",
+        "H": "| where EventID == 4624"
+      },
+      "answer": "A,H",
+      "explanation": "Field 1 (A) – summarize arg_max(TimeGenerated, *) by Account selects the record with the latest timestamp for each account in the query time range. The wildcard (*) returns all columns from that record.\n\nField 2 (H) – where EventID == 4624 keeps only accounts whose latest record has event ID 4624.\n\nThe order matters. If an account has an event with ID 4624 followed by one with ID 4634, the query must exclude that account. Filtering first would discard the newer event and incorrectly include the account."
+    }
+  },
+  {
+    "id": 350,
+    "type": "hotspot",
+    "optionGroups": [
+      "AB",
+      "CD",
+      "EF"
+    ],
+    "image": "sc-200/350-original.png",
+    "imageAlt": "Original answer area with full file hashes and Yes or No choices for Host1, Host2 and Host3.",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement mit den folgenden Hosts und Gerätegruppen.\n• Host1 – Windows 11 – DG1\n• Host2 – Windows 11 – DG2\n• Host3 – macOS – DG1\n\nIn Microsoft Defender for Endpoint sind folgende Dateiindikatoren konfiguriert. Die Hashwerte sind gekürzt. Die Ablaufdaten gelten in UTC.\n\n• ID1 – SHA-256 b94d27b9…e2efcde9 – Blockieren und bereinigen – DG2 – 15.09.2026\n• ID2 – SHA-256 b94d27b9…e2efcde9 – Zulassen – DG1 – kein Ablaufdatum\n• ID3 – SHA-1 2aae6c35…91ee846ed – Ausführung blockieren – DG1 und DG2 – 01.01.2026\n• ID4 – SHA-256 88d4266f…6f031589 – Ausführung blockieren – DG1 – kein Ablaufdatum\n\nID1 und ID2 beziehen sich auf dieselbe Datei wie ID3.\n\nGehen Sie für die Bewertung davon aus, dass alle vier Indikatoren noch aktiv sind und die Voraussetzungen für Dateiindikatoren auf den Hosts erfüllt sind. Wählen Sie für jede zutreffende Aussage „Ja“, andernfalls „Nein“.\n\n1. Host1 blockiert die Ausführung der Datei mit dem SHA-1-Hash 2aae6c35…91ee846ed.\n2. Host2 blockiert und bereinigt die Datei mit dem SHA-256-Hash 88d4266f…6f031589.\n3. Host3 blockiert die Ausführung der Datei mit dem SHA-256-Hash 88d4266f…6f031589.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein",
+        "C": "Ja",
+        "D": "Nein",
+        "E": "Ja",
+        "F": "Nein"
+      },
+      "antwort": "A,D,E",
+      "erklärung": "Feld 1 (A) – Ja. Für Host1 in DG1 gelten ID2 und ID3. Defender prüft bei Dateiindikatoren eine Blockieraktion vor einer Zulassungsaktion. Solange ID3 aktiv ist, blockiert dieser Indikator die Ausführung. Die Vorrangregel für den stärkeren Hash gilt laut der Dokumentation zu Dateiindikatoren bei gleicher Art der Durchsetzung und gleichem Ziel.\n\nFeld 2 (D) – Nein. Der angegebene SHA-256-Hash gehört zu ID4. ID4 gilt nur für DG1. Host2 gehört zu DG2. ID1 würde auf Host2 eine andere Datei blockieren und bereinigen.\n\nFeld 3 (E) – Ja. Host3 gehört zu DG1. ID4 blockiert dort die Ausführung. Unter macOS setzt dies unter anderem einen unterstützten Dateityp, aktiven Echtzeitschutz und aktivierte Dateihashberechnung voraus.\n\nZeitbezug: Nach Ablauf von ID3 am 1. Januar 2026 bleibt für diese Datei auf Host1 nur ID2 aktiv. Dann lautet die erste Antwort „Nein“."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that contains the following hosts and device groups.\n• Host1 – Windows 11 – DG1\n• Host2 – Windows 11 – DG2\n• Host3 – macOS – DG1\n\nMicrosoft Defender for Endpoint has the following file indicators. Hashes are abbreviated. Expiration dates are in UTC.\n\n• ID1 – SHA-256 b94d27b9…e2efcde9 – Block and remediate – DG2 – Sep 15, 2026\n• ID2 – SHA-256 b94d27b9…e2efcde9 – Allow – DG1 – No expiration\n• ID3 – SHA-1 2aae6c35…91ee846ed – Block execution – DG1 and DG2 – Jan 1, 2026\n• ID4 – SHA-256 88d4266f…6f031589 – Block execution – DG1 – No expiration\n\nID1 and ID2 reference the same file as ID3.\n\nFor this question, assume that all four indicators are still active and that the hosts meet the file indicator prerequisites. For each statement, select Yes if the statement is true. Otherwise, select No.\n\n1. Host1 will block the execution of the file with the SHA-1 hash 2aae6c35…91ee846ed.\n2. Host2 will block and remediate the file with the SHA-256 hash 88d4266f…6f031589.\n3. Host3 will block the execution of the file with the SHA-256 hash 88d4266f…6f031589.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Yes",
+        "B": "No",
+        "C": "Yes",
+        "D": "No",
+        "E": "Yes",
+        "F": "No"
+      },
+      "answer": "A,D,E",
+      "explanation": "Field 1 (A) – Yes. Both ID2 and ID3 apply to Host1 in DG1. Defender evaluates a file indicator block action before a file indicator allow action. While ID3 is active, it blocks execution. The file indicator documentation specifies that the stronger hash takes precedence for policies with the same enforcement type and target.\n\nField 2 (D) – No. The specified SHA-256 hash belongs to ID4, which applies only to DG1. Host2 belongs to DG2. ID1 would block and remediate a different file on Host2.\n\nField 3 (E) – Yes. Host3 belongs to DG1, where ID4 blocks execution. On macOS, this requires a supported file type, active real-time protection, and enabled file hash computation.\n\nTiming: After ID3 expires on January 1, 2026, only ID2 remains active for this file on Host1. The first answer then changes to No."
+    }
+  },
+  {
+    "id": 351,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/351-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Speicherkonto, auf das während der Entwicklung einer Anwendung mehrere Azure-Funktions-Apps zugreifen werden.\n\nSie müssen die Warnungen von Microsoft Defender for Cloud für dieses Speicherkonto ausblenden.\n\nWelchen Entitätstyp und welches Feld sollten Sie in einer Unterdrückungsregel verwenden? Wählen Sie in Feld 1 den Entitätstyp und in Feld 2 das Feld für die Bedingung aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "IP-Adresse",
+        "B": "Azure-Ressource",
+        "C": "Host",
+        "D": "Benutzerkonto",
+        "E": "Name",
+        "F": "Ressourcen-ID",
+        "G": "Adresse",
+        "H": "Befehlszeile"
+      },
+      "antwort": "B,F",
+      "erklärung": "Feld 1 (B) – Azure-Ressource. Das Speicherkonto ist die gemeinsame Zielressource aller Funktions-Apps. Eine Bedingung für eine IP-Adresse, einen Host oder ein Benutzerkonto würde die Regel an eine mögliche Zugriffsquelle binden.\n\nFeld 2 (F) – Ressourcen-ID. Die vollständige Azure-Ressourcen-ID (ResourceId) identifiziert das Speicherkonto eindeutig. Damit gilt die Regel für dieses Konto unabhängig davon, welche Funktions-App darauf zugreift.\n\nDefender for Cloud setzt passende Warnungen auf „Verworfen“ (Dismissed). Sie verschwinden aus der Ansicht für aktive Warnungen und bleiben in der Warnungsliste abrufbar."
+    },
+    "en": {
+      "question": "You have an Azure Storage account that will be accessed by multiple Azure Functions apps during the development of an application.\n\nYou need to hide Microsoft Defender for Cloud alerts for the storage account.\n\nWhich entity type and field should you use in a suppression rule? Select the entity type in Field 1 and the field for the condition in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "IP address",
+        "B": "Azure Resource",
+        "C": "Host",
+        "D": "User account",
+        "E": "Name",
+        "F": "Resource Id",
+        "G": "Address",
+        "H": "Command line"
+      },
+      "answer": "B,F",
+      "explanation": "Field 1 (B) – Azure Resource. The storage account is the common target of all the function apps. An IP address, host, or user account condition would tie the rule to a possible source of access.\n\nField 2 (F) – Resource Id. The full Azure resource ID (ResourceId) uniquely identifies the storage account. This scopes the rule to that account regardless of which function app accesses it.\n\nDefender for Cloud sets matching alerts to Dismissed. They disappear from active alert views and remain available in the security alerts list."
+    }
+  },
+  {
+    "id": 352,
+    "type": "hotspot",
+    "optionGroups": [
+      "AB",
+      "CD",
+      "EF"
+    ],
+    "paragraphImages": {
+      "1": {
+        "src": "sc-200/352-query.png",
+        "alt": {
+          "de": "AuditLogs\n| where TimeGenerated > ago(7d)\n| where OperationName == \"Add user\"\n| project AddedTime = TimeGenerated, user = tostring(TargetResources[0].userPrincipalName)\n| join (AzureActivity\n| where OperationName == \"Create role assignment\"\n| project OperationName, RoleAssignmentTime = TimeGenerated, user = Caller) on user\n| project-away user1",
+          "en": "AuditLogs\n| where TimeGenerated > ago(7d)\n| where OperationName == \"Add user\"\n| project AddedTime = TimeGenerated, user = tostring(TargetResources[0].userPrincipalName)\n| join (AzureActivity\n| where OperationName == \"Create role assignment\"\n| project OperationName, RoleAssignmentTime = TimeGenerated, user = Caller) on user\n| project-away user1"
+        }
+      }
+    },
+    "image": "sc-200/352-original.png",
+    "imageAlt": "Original answer area with Yes and No choices for User2, User3 and User5.",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement mit den beiden Benutzern User1 und User2. Sie verwenden die in der Abbildung gezeigte Hunting-Abfrage.\n\nDie Benutzer führen folgende Aktionen aus:\n\n• User1 weist User2 die Rolle „Globaler Administrator“ (Global Administrator) zu.\n• User1 erstellt das Benutzerkonto User3 und weist ihm eine Microsoft Teams-Lizenz zu.\n• User2 erstellt das Benutzerkonto User4 und weist ihm die Rolle „Sicherheitsleseberechtigter“ (Security Reader) zu.\n• User2 erstellt das Benutzerkonto User5 und weist ihm die Rolle „Sicherheitsoperator“ (Security Operator) zu.\n\nWählen Sie für jede Aussage im entsprechenden Feld „Ja“, wenn sie zutrifft, andernfalls „Nein“.\n\n1. Die Abfrage erkennt die Rollenzuweisung an User2.\n2. Die Abfrage erkennt die Erstellung von User3.\n3. Die Abfrage erkennt die Erstellung von User5.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein",
+        "C": "Ja",
+        "D": "Nein",
+        "E": "Ja",
+        "F": "Nein"
+      },
+      "antwort": "B,D,F",
+      "erklärung": "Der join vergleicht den Benutzerprinzipalnamen des neu erstellten Kontos aus AuditLogs mit Caller aus AzureActivity. Caller bezeichnet das Konto, das die Azure-Rollenzuweisung ausführt. Nur bei einer Übereinstimmung erscheint die Zeile im Ergebnis.\n\nFeld 1 (B) – Nein. User2 existiert bereits. Die Zuweisung der Microsoft Entra-Rolle „Globaler Administrator“ ist eine Verzeichnisaktivität. Die rechte Seite der Abfrage sucht in AzureActivity nach Azure-Rollenzuweisungen.\n\nFeld 2 (D) – Nein. Die Erstellung von User3 erfüllt den Filter „Add user“. Die Teams-Lizenz wird von User1 zugewiesen. User3 führt selbst keine Rollenzuweisung aus.\n\nFeld 3 (F) – Nein. User5 erhält die Rolle „Sicherheitsoperator“. User2 führt die Zuweisung aus. Damit fehlt auch für User5 ein passender Caller."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that contains two users named User1 and User2. You have the hunting query shown in the following exhibit.\n\nThe users perform the following actions:\n\n• User1 assigns User2 the Global Administrator role.\n• User1 creates a new user named User3 and assigns the user a Microsoft Teams license.\n• User2 creates a new user named User4 and assigns the user the Security Reader role.\n• User2 creates a new user named User5 and assigns the user the Security Operator role.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\n1. The query will identify the role assignment of User2.\n2. The query will identify the creation of User3.\n3. The query will identify the creation of User5.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Yes",
+        "B": "No",
+        "C": "Yes",
+        "D": "No",
+        "E": "Yes",
+        "F": "No"
+      },
+      "answer": "B,D,F",
+      "explanation": "The join compares the user principal name of the newly created account in AuditLogs with Caller in AzureActivity. Caller identifies the account that performs the Azure role assignment. Only matching rows appear in the result.\n\nField 1 (B) – No. User2 already exists. Assigning the Microsoft Entra Global Administrator role is a directory activity. The right side of the query looks for Azure role assignments in AzureActivity.\n\nField 2 (D) – No. Creating User3 matches the Add user filter. User1 assigns the Teams license. User3 does not perform a role assignment.\n\nField 3 (F) – No. User5 receives the Security Operator role. User2 performs the assignment, so User5 has no matching Caller entry."
+    }
+  },
+  {
+    "id": 353,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/353-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über einen Microsoft Sentinel-Arbeitsbereich.\n\nSie planen, Daten aus Microsoft SharePoint Online und OneDrive zu visualisieren. Die KQL-Abfrage für die Visualisierung muss folgende Anforderungen erfüllen:\n\n• Beide Workloads in einem einzigen Schritt auswählen.\n• Zwei Parameter namens Operations und Users einbeziehen.\n• Zeilen mit leeren Website-URLs aus dem Ergebnis ausschließen.\n\nWie vervollständigen Sie die Abfrage? Wählen Sie für jedes Feld die passende Abfragezeile aus.\n\nOfficeActivity\n[Feld 1]\n| where OfficeWorkload in ('OneDrive', 'SharePoint')\n[Feld 2]\n| where UserId in ({Users})\n| project Site_Url, UserId, Operation, TimeGenerated\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "| where Operation in ((Operations))",
+        "B": "| where Operation in ({Operations})",
+        "C": "| where (\"{Operations}\" == \"All\" or {Operations})",
+        "D": "| where \"{Operations:lable}\" == \"All\" or Operation in ({Operations})",
+        "E": "| project Site_Url",
+        "F": "| where Operation != \"\"",
+        "G": "| where Site_Url != \"\"",
+        "H": "| where Site_Url =~ \"\""
+      },
+      "antwort": "B,G",
+      "erklärung": "Feld 1 (B) – Operation in ({Operations}) prüft, ob die protokollierte Aktion zu den ausgewählten Werten des Arbeitsmappenparameters Operations gehört. Bei der Mehrfachauswahl setzt die Arbeitsmappe die Werte als Liste ein. Der Filter auf OfficeWorkload wählt OneDrive und SharePoint in einem Schritt aus.\n\nFeld 2 (G) – where Site_Url != \"\" schließt Zeilen mit leerer Website-URL aus. Die im Bild markierte Zeile project Site_Url wählt nur die URL-Spalte aus. Sie lässt leere Werte stehen und entfernt die übrigen benötigten Spalten.\n\nIm Bild verdeckt das Auswahlmenü einen Teil der Abfrage. Für diese Fassung wurden der Filter UserId in ({Users}) und die abschließende Spaltenauswahl ergänzt. Beide Parameter verwenden die standardmäßige Mehrfachauswahl der Arbeitsmappe."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace.\n\nYou plan to visualize data from Microsoft SharePoint Online and OneDrive sites.\n\nYou need to create a KQL query for the visual. The solution must meet the following requirements:\n\n• Select all workloads as a single operation.\n• Include two parameters named Operations and Users.\n• In the results, exclude empty values for the site URLs.\n\nHow should you complete the query? Select the appropriate query line for each field.\n\nOfficeActivity\n[Field 1]\n| where OfficeWorkload in ('OneDrive', 'SharePoint')\n[Field 2]\n| where UserId in ({Users})\n| project Site_Url, UserId, Operation, TimeGenerated\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "| where Operation in ((Operations))",
+        "B": "| where Operation in ({Operations})",
+        "C": "| where (\"{Operations}\" == \"All\" or {Operations})",
+        "D": "| where \"{Operations:lable}\" == \"All\" or Operation in ({Operations})",
+        "E": "| project Site_Url",
+        "F": "| where Operation != \"\"",
+        "G": "| where Site_Url != \"\"",
+        "H": "| where Site_Url =~ \"\""
+      },
+      "answer": "B,G",
+      "explanation": "Field 1 (B) – Operation in ({Operations}) checks whether the recorded action matches a value selected in the Operations workbook parameter. A multi-select parameter expands to a list of values. The OfficeWorkload filter selects OneDrive and SharePoint in a single operation.\n\nField 2 (G) – where Site_Url != \"\" excludes rows with empty site URLs. The highlighted line in the image, project Site_Url, selects only the URL column. It retains empty values and removes the other required columns.\n\nThe dropdown obscures part of the original query. This version supplies the UserId in ({Users}) filter and the final column projection. Both parameters use the default workbook multi-select formatting."
+    }
+  },
+  {
+    "id": 354,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/354-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement mit 50 virtuellen Computern (VMs).\n\nSie planen die Bereitstellung von Microsoft Defender for Cloud.\n\nSie müssen die agentenlose Überprüfung für 40 VMs aktivieren. Die Lösung muss Momentaufnahmen der VM-Datenträger erstellen und diese außerhalb der laufenden VMs analysieren (Out-of-Band-Analyse).\n\nWas sollten Sie tun? Wählen Sie in Feld 1 den Defender-Plan und in Feld 2 die Methode zum Ausschließen bestimmter VMs aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Defender CSPM",
+        "B": "Resource Manager",
+        "C": "Storage",
+        "D": "Eine Rollenzuweisung für die rollenbasierte Zugriffssteuerung (RBAC)",
+        "E": "Eine Azure Policy-Zuweisung",
+        "F": "Tags (Tagging)"
+      },
+      "antwort": "A,F",
+      "erklärung": "Feld 1 (A) – Defender CSPM. Dieser Plan aktiviert standardmäßig die agentenlose Überprüfung aller unterstützten VMs im Abonnement. Defender for Cloud erstellt Momentaufnahmen der Betriebssystem- und Datendatenträger und analysiert sie in einer isolierten Umgebung. Auch Defender for Servers Plan 2 unterstützt diese Funktion, steht aber hier nicht zur Auswahl.\n\nFeld 2 (F) – Tags. Weisen Sie den 10 auszuschließenden VMs ein gemeinsames Tag zu. Tragen Sie dessen Namen und Wert in der Konfiguration der agentenlosen Überprüfung als Ausschluss ein. So bleiben 40 der 50 VMs im Scanumfang. Eine RBAC-Zuweisung regelt Berechtigungen. Azure Policy kann Tags zuweisen, den Ausschluss steuert jedoch das konfigurierte Tag."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains 50 virtual machines.\n\nYou plan to deploy Microsoft Defender for Cloud.\n\nYou need to enable agentless scanning for 40 virtual machines. The solution must create disk snapshots of the virtual machines and perform out-of-band analysis of the snapshots.\n\nWhat should you do? Select the Defender plan in Field 1 and the method for excluding specific virtual machines in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Defender CSPM",
+        "B": "Resource Manager",
+        "C": "Storage",
+        "D": "A role-based access control (RBAC) assignment",
+        "E": "An Azure Policy assignment",
+        "F": "Tagging"
+      },
+      "answer": "A,F",
+      "explanation": "Field 1 (A) – Defender CSPM. This plan enables agentless scanning by default for all supported VMs in the subscription. Defender for Cloud takes snapshots of the OS and data disks and analyzes them in an isolated environment. Defender for Servers Plan 2 also supports this feature but is absent from the choices.\n\nField 2 (F) – Tagging. Assign a common tag to the 10 VMs to exclude. Enter its name and value as an exclusion in the agentless scanning configuration. This leaves 40 of the 50 VMs in scope. An RBAC assignment controls permissions. Azure Policy can assign tags, but the configured tag determines which VMs the scanner skips."
+    }
+  },
+  {
+    "id": 355,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/355-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement, das Microsoft Defender for Endpoint Plan 2 verwendet und ein Windows-Gerät namens Device1 enthält.\n\nSie haben eine Live-Response-Sitzung auf Device1 gestartet.\n\nSie müssen die 250 MB große Datei File1.exe aus der Live-Response-Bibliothek auf Device1 übertragen. Die Übertragung soll im Hintergrund erfolgen.\n\nWie vervollständigen Sie den Live-Response-Befehl? Wählen Sie für jedes Feld die passende Option aus.\n\n[Feld 1] File1.exe [Feld 2]\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "collect",
+        "B": "getfile",
+        "C": "library",
+        "D": "putfile",
+        "E": "$",
+        "F": "&",
+        "G": ">",
+        "H": "<"
+      },
+      "antwort": "D,F",
+      "erklärung": "Feld 1 (D) – putfile überträgt File1.exe aus der Live-Response-Bibliothek auf Device1. Das im Bild markierte getfile ruft eine Datei vom untersuchten Gerät ab. Die Datei liegt mit 250 MB genau am regulären Größenlimit der Bibliothek und unter dem Windows-Limit von 300 MB für putfile.\n\nFeld 2 (F) – Das Zeichen & am Ende eines länger laufenden Befehls steht für die Hintergrundverarbeitung. Hier soll nur die Übertragung im Hintergrund erfolgen. Die Datei wird dabei nicht ausgeführt.\n\nUnter den angebotenen Optionen ergibt sich putfile File1.exe &. Microsoft nennt für die Hintergrundverarbeitung run und getfile als Beispiele. Die Dokumentation bestätigt diese Kombination mit putfile nicht ausdrücklich."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender for Endpoint Plan 2 and contains a Windows device named Device1.\n\nYou initiated a live response session on Device1.\n\nYou need to transfer a 250-MB file named File1.exe from the live response library to Device1. The transfer must run in the background.\n\nHow should you complete the live response command? Select the appropriate option for each field.\n\n[Field 1] File1.exe [Field 2]\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "collect",
+        "B": "getfile",
+        "C": "library",
+        "D": "putfile",
+        "E": "$",
+        "F": "&",
+        "G": ">",
+        "H": "<"
+      },
+      "answer": "D,F",
+      "explanation": "Field 1 (D) – putfile transfers File1.exe from the live response library to Device1. The highlighted getfile command in the image retrieves a file from the device under investigation. The 250-MB file is exactly at the standard library limit and below the 300-MB limit for putfile on Windows.\n\nField 2 (F) – A trailing & requests background processing for a long-running command. The background operation here is the transfer. It does not execute the file.\n\nThe best match among the options is putfile File1.exe &. Microsoft gives run and getfile as examples of background commands. The documentation does not explicitly confirm this combination with putfile."
+    }
+  },
+  {
+    "id": 356,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCDE",
+      "FGHIJ"
+    ],
+    "paragraphImages": {
+      "2": {
+        "src": "sc-200/356-devices.png",
+        "alt": {
+          "de": "Device1 läuft unter Windows Server 2022 und ist in Microsoft Defender for Endpoint integriert und wird darüber verwaltet. Device2 läuft unter Linux und wurde von Microsoft Defender for Endpoint erkannt, wird aber nicht verwaltet.",
+          "en": "Device1 runs Windows Server 2022 and is onboarded to and managed by Microsoft Defender for Endpoint. Device2 runs Linux and was discovered by Microsoft Defender for Endpoint but is unmanaged."
+        }
+      }
+    },
+    "image": "sc-200/356-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Defender for Endpoint verwendet.\n\nSie haben die in der folgenden Tabelle aufgeführten lokalen Geräte.\n\nSie erstellen einen Plan für die Reaktion auf Sicherheitsvorfälle bei Geräten, die mit Schadsoftware infiziert sind. Die empfohlenen Maßnahmen müssen folgende Anforderungen erfüllen:\n\n• Verhindern, dass die Schadsoftware mit verwalteten Geräten kommuniziert und diese infiziert.\n• Die Möglichkeit, verwaltete Geräte zu steuern, darf nicht beeinträchtigt werden.\n\nWelche Maßnahmen sollten Sie für die einzelnen Geräte verwenden? Wählen Sie in Feld 1 die Antwort für Device1 und in Feld 2 die Antwort für Device2 aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Nur Gerät isolieren",
+        "B": "Nur automatisierte Untersuchung starten",
+        "C": "Nur Gerät eindämmen",
+        "D": "Nur Gerät isolieren und automatisierte Untersuchung starten",
+        "E": "Gerät isolieren, automatisierte Untersuchung starten und Gerät eindämmen",
+        "F": "Nur Gerät isolieren",
+        "G": "Nur automatisierte Untersuchung starten",
+        "H": "Nur Gerät eindämmen",
+        "I": "Nur Gerät isolieren und automatisierte Untersuchung starten",
+        "J": "Gerät isolieren, automatisierte Untersuchung starten und Gerät eindämmen"
+      },
+      "antwort": "A,H",
+      "erklärung": "Feld 1 (A) – Nur Gerät isolieren (Isolate device). Device1 ist ein verwalteter Windows Server 2022. Die Isolation trennt ihn vom übrigen Netzwerk und erhält die Verbindung zum Defender for Endpoint-Dienst. So lässt sich das Gerät weiterhin über Defender steuern. Eine automatisierte Untersuchung kann die Bereinigung unterstützen, ist für die Netzwerksperre aber nicht erforderlich.\n\nFeld 2 (H) – Nur Gerät eindämmen (Contain device). Defender hat Device2 erkannt, verwaltet es aber nicht. Daher kann Defender das Linux-Gerät nicht direkt isolieren. Stattdessen blockieren unterstützte, in Defender eingebundene Geräte wie Device1 den ein- und ausgehenden Datenverkehr mit Device2.\n\nDie Markierungen im Originalbild berücksichtigen den Verwaltungsstatus der Geräte nicht."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender for Endpoint.\n\nYou have the on-premises devices shown in the following table.\n\nYou are preparing an incident response plan for devices infected by malware. You need to recommend response actions that meet the following requirements:\n\n• Block malware from communicating with and infecting managed devices.\n• Do NOT affect the ability to control managed devices.\n\nWhich actions should you use for each device? Select the answer for Device1 in Field 1 and for Device2 in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Isolate device only",
+        "B": "Initiate Automated Investigation only",
+        "C": "Contain device only",
+        "D": "Isolate device and Initiate Automated Investigation only",
+        "E": "Isolate device, Initiate Automated Investigation, and Contain device",
+        "F": "Isolate device only",
+        "G": "Initiate Automated Investigation only",
+        "H": "Contain device only",
+        "I": "Isolate device and Initiate Automated Investigation only",
+        "J": "Isolate device, Initiate Automated Investigation, and Contain device"
+      },
+      "answer": "A,H",
+      "explanation": "Field 1 (A) – Isolate device only. Device1 is a managed Windows Server 2022 device. Isolation disconnects it from the rest of the network while retaining connectivity to the Defender for Endpoint service. Administrators can still control it through Defender. An automated investigation can help with remediation but is unnecessary for the network block.\n\nField 2 (H) – Contain device only. Defender discovered Device2, but the Linux device is unmanaged. Defender therefore cannot isolate it directly. Instead, supported onboarded devices such as Device1 block incoming and outgoing communication with Device2.\n\nThe selections in the original image overlook the management state of the two devices."
+    }
+  },
+  {
+    "id": 357,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/357-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "In Ihrem lokalen Rechenzentrum betreiben Sie eine benutzerdefinierte Webanwendung namens App1. App1 verwendet die Authentifizierung über Active Directory-Domänendienste (AD DS) und ist über den Microsoft Entra-Anwendungsproxy erreichbar.\n\nSie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Defender XDR verwendet.\n\nSie erhalten eine Warnung, dass ein Benutzer streng vertrauliche Dokumente heruntergeladen hat.\n\nUm das Risiko zu verringern, müssen Sie eine mehrstufige Authentifizierung (MFA) verlangen, wenn Benutzer in App1 den Download eines Dokuments mit der Vertraulichkeitsbezeichnung „Highly Confidential“ starten.\n\nWas sollten Sie tun? Wählen Sie in Feld 1 den Dienst für die MFA-Anforderung und in Feld 2 das Produkt für die Sitzungsrichtlinie aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Bedingter Zugriff (Conditional Access)",
+        "B": "Microsoft Entra Domain Services",
+        "C": "Microsoft Entra ID Protection",
+        "D": "Microsoft Defender for Cloud Apps",
+        "E": "Microsoft Defender for Identity",
+        "F": "Microsoft Defender for Office 365"
+      },
+      "antwort": "A,D",
+      "erklärung": "Feld 1 (A) – Bedingter Zugriff. Erstellen Sie in Microsoft Entra ID einen Authentifizierungskontext und verlangen Sie dafür per Richtlinie für bedingten Zugriff MFA. Leiten Sie die Sitzungen von App1 über Conditional Access App Control. So kann die Richtlinie beim Download erneut geprüft werden.\n\nFeld 2 (D) – Microsoft Defender for Cloud Apps. Erstellen Sie für App1 eine Sitzungsrichtlinie mit der Steuerung „Control file download (with inspection)“. Filtern Sie nach der Vertraulichkeitsbezeichnung „Highly Confidential“ und wählen Sie „Require step-up authentication“ mit dem MFA-Authentifizierungskontext aus.\n\nDie Markierungen im Bild sind fehlerhaft. Microsoft Entra ID Protection bewertet Identitätsrisiken. Die Sitzungsrichtlinie für App1 wird in Defender for Cloud Apps eingerichtet.\n\nVoraussetzung für die dokumentierte Anwendungsproxy-Integration ist die eingeschränkte Kerberos-Delegierung (KCD). Die Aufgabe nennt nur die AD DS-Authentifizierung."
+    },
+    "en": {
+      "question": "You have an on-premises datacenter that contains a custom web app named App1. App1 uses Active Directory Domain Services (AD DS) authentication and is accessible by using Microsoft Entra application proxy.\n\nYou have a Microsoft 365 E5 subscription that uses Microsoft Defender XDR.\n\nYou receive an alert that a user downloaded highly confidential documents.\n\nYou need to remediate the risk associated with the alert by requiring multi-factor authentication (MFA) when users use App1 to initiate the download of documents that have a Highly Confidential sensitivity label applied.\n\nWhat should you do? Select the service to require MFA for App1 in Field 1 and the product to implement a session policy in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Conditional Access",
+        "B": "Microsoft Entra Domain Services",
+        "C": "Microsoft Entra ID Protection",
+        "D": "Microsoft Defender for Cloud Apps",
+        "E": "Microsoft Defender for Identity",
+        "F": "Microsoft Defender for Office 365"
+      },
+      "answer": "A,D",
+      "explanation": "Field 1 (A) – Conditional Access. Create an authentication context in Microsoft Entra ID and require MFA for that context through a Conditional Access policy. Route App1 sessions through Conditional Access App Control so the policy can be reevaluated at download time.\n\nField 2 (D) – Microsoft Defender for Cloud Apps. Create a session policy for App1 and select Control file download (with inspection). Filter by the Highly Confidential sensitivity label and select Require step-up authentication with the MFA authentication context.\n\nThe selections in the image are incorrect. Microsoft Entra ID Protection evaluates identity risks. Defender for Cloud Apps manages the session policy for App1.\n\nThe documented application proxy integration requires Kerberos constrained delegation (KCD). The scenario specifies only AD DS authentication."
+    }
+  },
+  {
+    "id": 358,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEFG"
+    ],
+    "paragraphImages": {
+      "2": {
+        "src": "sc-200/358-incident.png",
+        "alt": {
+          "de": "Klassische Microsoft Sentinel-Ansicht des Incidents 203443 „Authentication Methods Changed for Privileged Account“. Die Warnung mit hohem Schweregrad enthält zwei Entitäten, ein Benutzerkonto und die IP-Adresse 192.168.65.82. Sichtbare Registerkarten sind Timeline, Similar incidents, Alerts, Bookmarks, Entities und Comments.",
+          "en": "Classic Microsoft Sentinel view of incident 203443, Authentication Methods Changed for Privileged Account. The high-severity alert contains two entities, a user account and IP address 192.168.65.82. Visible tabs include Timeline, Similar incidents, Alerts, Bookmarks, Entities, and Comments."
+        }
+      }
+    },
+    "image": "sc-200/358-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über einen Microsoft Sentinel-Arbeitsbereich.\n\nMicrosoft Sentinel generiert den in der folgenden Abbildung gezeigten Incident.\n\nVervollständigen Sie die beiden Aussagen anhand der abgebildeten klassischen Ansicht. Wählen Sie für jedes Feld die passende Option aus.\n\n1. Um eine grafische Übersicht der mit der Warnung verbundenen Entitäten anzuzeigen, wählen Sie [Feld 1].\n2. Um die während der Untersuchung dokumentierten Aktivitäten anzuzeigen, wählen Sie [Feld 2].\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Warnungen (Alerts)",
+        "B": "Entitäten (Entities)",
+        "C": "Untersuchen (Investigate)",
+        "D": "Warnungen (Alerts)",
+        "E": "Lesezeichen (Bookmarks)",
+        "F": "Kommentare (Comments)",
+        "G": "Status"
+      },
+      "antwort": "C,F",
+      "erklärung": "Feld 1 (C) – Untersuchen (Investigate) öffnet den Untersuchungsgraphen. Er zeigt, wie das Benutzerkonto und die IP-Adresse mit der Warnung verbunden sind. Die Registerkarte Entities listet die Entitäten auf.\n\nFeld 2 (F) – Kommentare (Comments) zeigt in der abgebildeten klassischen Ansicht die Untersuchungsschritte, die Analysten als Kommentare festgehalten haben. Die Registerkarte erfasst nicht automatisch jede Aktion.\n\nIn der neueren Incident-Ansicht im Azure-Portal finden Sie protokollierte Aktionen und Kommentare zusammen im Aktivitätsprotokoll (Activity log). Diese Option steht in der Vorlage nicht zur Auswahl."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace.\n\nA Microsoft Sentinel incident is generated as shown in the following exhibit.\n\nUse the drop-down menus to complete each statement based on the classic view shown in the exhibit.\n\n1. A map of the entities connected to the alert can be viewed by selecting [Field 1].\n2. A list of the activities documented during the investigation can be viewed by selecting [Field 2].\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Alerts",
+        "B": "Entities",
+        "C": "Investigate",
+        "D": "Alerts",
+        "E": "Bookmarks",
+        "F": "Comments",
+        "G": "Status"
+      },
+      "answer": "C,F",
+      "explanation": "Field 1 (C) – Investigate opens the investigation graph. It shows how the user account and IP address are connected to the alert. The Entities tab lists the entities.\n\nField 2 (F) – Comments shows the investigation steps that analysts recorded in comments in the classic view shown. This tab does not automatically capture every action.\n\nIn the newer incident view in the Azure portal, the Activity log shows recorded actions and comments together. That option is absent from the choices in the exhibit."
+    }
+  },
+  {
+    "id": 359,
+    "image": "sc-200/359-rules.png",
+    "imageAfterParagraph": 2,
+    "imageAlt": "Rule1, Rule2, Rule3, Rule4 – Service: Defender for Cloud – Severity: High – Action: Create incident.",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement mit einem Benutzer namens User1 und einem Microsoft Sentinel-Arbeitsbereich namens WS1. WS1 verwendet Microsoft Defender for Cloud.\n\nDie Microsoft-Sicherheitsanalyseregeln sind in der folgenden Tabelle aufgeführt.\n\nUser1 führt eine Aktion aus, die mit Rule1, Rule2, Rule3 und Rule4 übereinstimmt. Wie viele Incidents werden in WS1 erstellt?",
+      "optionen": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "antwort": "D",
+      "erklärung": "D – 4 Incidents. Alle vier Regeln reagieren auf dieselbe Warnung von Defender for Cloud mit dem Schweregrad „Hoch“. Jede Regel führt die Aktion „Create incident“ aus. Da sich die Filter überschneiden, erstellt jede der vier Regeln einen eigenen Incident in WS1.\n\nBei mehreren Microsoft-Sicherheitsanalyseregeln für denselben Dienst lassen sich doppelte Incidents durch gegenseitig ausschließende Filter vermeiden. Die Frage setzt die klassische Incident-Erstellung in Microsoft Sentinel voraus. Bei aktivierter Defender XDR-Incidentintegration übernimmt Defender XDR die Korrelation der Warnungen."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a user named User1 and a Microsoft Sentinel workspace named WS1. WS1 uses Microsoft Defender for Cloud.\n\nYou have the Microsoft security analytics rules shown in the following table.\n\nUser1 performs an action that matches Rule1, Rule2, Rule3, and Rule4. How many incidents will be created in WS1?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "D – 4 incidents. All four rules match the same high-severity Defender for Cloud alert. Each rule performs the Create incident action. Because the filters overlap, each of the four rules creates a separate incident in WS1.\n\nMutually exclusive filters prevent duplicate incidents when multiple Microsoft security analytics rules apply to the same service. This question assumes classic Microsoft Sentinel incident creation. When Defender XDR incident integration is enabled, Defender XDR correlates alerts into incidents."
+    }
+  },
+  {
+    "id": 360,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/360-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement, das Microsoft Sentinel verwendet und einen Benutzer namens User1 enthält.\n\nSie müssen sicherstellen, dass User1 die Analyse des Benutzer- und Entitätsverhaltens (User and Entity Behavior Analytics, UEBA) für den Microsoft Entra-Mandanten aktivieren kann. Die Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche Rollen sollten Sie User1 zuweisen? Wählen Sie in Feld 1 die Microsoft Entra-Rolle und in Feld 2 die Azure-Rolle aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert. Die Vorlage bietet nur ein Auswahlfeld für Azure-Rollen. Die vollständigen Voraussetzungen finden Sie in der Erklärung.",
+      "optionen": {
+        "A": "Global Administrator",
+        "B": "Identity Governance Administrator",
+        "C": "Security Administrator",
+        "D": "Security Operator",
+        "E": "Microsoft Sentinel Automation Contributor",
+        "F": "Microsoft Sentinel Contributor",
+        "G": "Security Admin",
+        "H": "Security Assessment Contributor"
+      },
+      "antwort": "C,F",
+      "erklärung": "Feld 1 (C) – Security Administrator. Für die Aktivierung von UEBA benötigt User1 diese Rolle im Microsoft Entra-Mandanten oder gleichwertige Berechtigungen. Die Rolle Global Administrator würde weitergehende Rechte gewähren.\n\nFeld 2 (F) – Microsoft Sentinel Contributor. Weisen Sie diese Rolle auf Ebene des Microsoft Sentinel-Arbeitsbereichs zu.\n\nZusätzliche Voraussetzung: Für die von Microsoft dokumentierte Variante mit den geringsten Rechten benötigt User1 außerdem die Azure-Rolle Log Analytics Contributor auf Ebene der Ressourcengruppe des Arbeitsbereichs. Diese Rolle fehlt in der Auswahlliste. Die beiden ausgewählten Rollen allein reichen daher nicht aus."
+    },
+    "en": {
+      "question": "You have an Azure subscription that uses Microsoft Sentinel and contains a user named User1.\n\nYou need to ensure that User1 can enable User and Entity Behavior Analytics (UEBA) for entity behavior in the Microsoft Entra tenant. The solution must use the principle of least privilege.\n\nWhich roles should you assign to User1? Select the Microsoft Entra role in Field 1 and the Azure role in Field 2.\n\nNOTE: Each correct selection is worth one point. The original answer area provides only one field for Azure roles. See the explanation for the full prerequisites.",
+      "options": {
+        "A": "Global Administrator",
+        "B": "Identity Governance Administrator",
+        "C": "Security Administrator",
+        "D": "Security Operator",
+        "E": "Microsoft Sentinel Automation Contributor",
+        "F": "Microsoft Sentinel Contributor",
+        "G": "Security Admin",
+        "H": "Security Assessment Contributor"
+      },
+      "answer": "C,F",
+      "explanation": "Field 1 (C) – Security Administrator. To enable UEBA, User1 needs this role in the Microsoft Entra tenant or equivalent permissions. Global Administrator would grant more privileges than required.\n\nField 2 (F) – Microsoft Sentinel Contributor. Assign this role at the Microsoft Sentinel workspace scope.\n\nAdditional requirement: Microsoft's least-privilege configuration also requires the Log Analytics Contributor Azure role at the scope of the resource group containing the workspace. This role is missing from the choices. The two selected roles alone are therefore insufficient."
+    }
+  },
+  {
+    "id": 361,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/361-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie betreiben lokale Server mit Windows Server.\n\nIhr Microsoft Sentinel-Arbeitsbereich SW1 erfasst über den Datenconnector „Windows Security Events via AMA“ Einträge aus dem Windows-Sicherheitsprotokoll der Server.\n\nSie möchten die Erfassung auf die Ereignis-IDs 4624 und 4625 beschränken.\n\nSie müssen die Syntax des Connector-Filters mit einem PowerShell-Skript überprüfen.\n\nWie vervollständigen Sie das Skript? Wählen Sie für jedes Feld die passende Option aus.\n\n$events = '[Feld 1]'\nGet-WinEvent -LogName 'Security' [Feld 2] $events\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert. Die erste Auswahlliste wurde für den lokalen PowerShell-Test korrigiert.",
+      "optionen": {
+        "A": "@{Log=\"Security\";EventType=\"System\";EventID=\"4624\";EventID=\"4625\"}",
+        "B": "<Security><System><EventID>4624</EventID><EventID>4625</EventID></System></Security>",
+        "C": "*[System[(EventID=4624 or EventID=4625)]]",
+        "D": "-FilterHashtable",
+        "E": "-FilterXml",
+        "F": "-FilterXPath"
+      },
+      "antwort": "C,F",
+      "erklärung": "Feld 1 (C) – Der XPath-Ausdruck *[System[(EventID=4624 or EventID=4625)]] wählt Ereignisse aus, deren EventID im Abschnitt System entweder 4624 oder 4625 ist.\n\nFeld 2 (F) – Mit -FilterXPath übergeben Sie den Ausdruck an Get-WinEvent. Der Parameter -LogName 'Security' legt das Protokoll fest.\n\nIm Originalbild enthält Option C zusätzlich das Präfix Security!. Die Datensammlungsregel des Azure Monitor-Agents verwendet die vollständige Schreibweise Security!*[System[(EventID=4624 or EventID=4625)]]. Für den lokalen PowerShell-Test muss das Präfix entfallen, weil der Protokollname separat angegeben wird."
+    },
+    "en": {
+      "question": "You have on-premises servers that run Windows Server.\n\nYou have a Microsoft Sentinel workspace named SW1. SW1 collects Windows Security log entries from the servers by using the Windows Security Events via AMA data connector.\n\nYou plan to limit the scope of collected events to event IDs 4624 and 4625 only.\n\nYou need to use a PowerShell script to validate the syntax of the filter applied to the connector.\n\nHow should you complete the script? Select the appropriate option for each field.\n\n$events = '[Field 1]'\nGet-WinEvent -LogName 'Security' [Field 2] $events\n\nNOTE: Each correct selection is worth one point. The first dropdown has been corrected for the local PowerShell test.",
+      "options": {
+        "A": "@{Log=\"Security\";EventType=\"System\";EventID=\"4624\";EventID=\"4625\"}",
+        "B": "<Security><System><EventID>4624</EventID><EventID>4625</EventID></System></Security>",
+        "C": "*[System[(EventID=4624 or EventID=4625)]]",
+        "D": "-FilterHashtable",
+        "E": "-FilterXml",
+        "F": "-FilterXPath"
+      },
+      "answer": "C,F",
+      "explanation": "Field 1 (C) – The XPath expression *[System[(EventID=4624 or EventID=4625)]] matches events whose System section contains an EventID of either 4624 or 4625.\n\nField 2 (F) – Use -FilterXPath to pass the expression to Get-WinEvent. The -LogName 'Security' parameter specifies the event log.\n\nIn the original image, option C includes the Security! prefix. The Azure Monitor Agent data collection rule uses the full entry Security!*[System[(EventID=4624 or EventID=4625)]]. Omit the prefix when testing locally in PowerShell because the command specifies the log name separately."
+    }
+  },
+  {
+    "id": 362,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/362-original.png",
+    "imageAlt": "ASIM parser choices and two empty answer fields for calling all ProcessCreate parsers and standardizing fields to the Process schema.",
+    "de": {
+      "frage": "Sie verfügen über einen Microsoft Sentinel-Arbeitsbereich mit den folgenden Parsern des Advanced Security Information Model (ASIM):\n\n• _Im_ProcessCreate\n• imProcessCreate\n\nSie erstellen einen neuen quellenspezifischen Parser namens vimProcessCreate.\n\nWelchen Parser müssen Sie für die jeweilige Anforderung ändern? Wählen Sie für jedes Feld einen Parser aus. Jeder Parser kann einmal, mehrmals oder gar nicht verwendet werden.\n\nFeld 1 – Alle ProcessCreate-Parser aufrufen.\nFeld 2 – Die Felder an das ASIM-Prozessschema anpassen.\n\nHinweis: Jede richtige Zuordnung ist einen Punkt wert.",
+      "optionen": {
+        "A": "_Im_ProcessCreate",
+        "B": "imProcessCreate",
+        "C": "vimProcessCreate",
+        "D": "_Im_ProcessCreate",
+        "E": "imProcessCreate",
+        "F": "vimProcessCreate"
+      },
+      "antwort": "B,F",
+      "erklärung": "Feld 1 (B) – imProcessCreate ist der im Arbeitsbereich bereitgestellte, vereinheitlichende Parser für Prozesserstellungsereignisse. Ergänzen Sie hier den Aufruf von vimProcessCreate, damit die Abfrage auch die neue Quelle einbezieht. Der integrierte Parser _Im_ProcessCreate lässt sich nicht direkt bearbeiten.\n\nFeld 2 (F) – vimProcessCreate verarbeitet die Ereignisse der neuen Quelle. In diesem quellenspezifischen Parser ordnen Sie die ursprünglichen Felder den Feldern des ASIM-Prozessschemas zu und passen Namen, Datentypen und Werte an das Schema an."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that contains the following Advanced Security Information Model (ASIM) parsers:\n\n• _Im_ProcessCreate\n• imProcessCreate\n\nYou create a new source-specific parser named vimProcessCreate.\n\nWhich parser should you modify to meet each requirement? Select a parser for each field. Each parser may be used once, more than once, or not at all.\n\nField 1 – Call all the ProcessCreate parsers.\nField 2 – Standardize fields to the Process schema.\n\nNOTE: Each correct match is worth one point.",
+      "options": {
+        "A": "_Im_ProcessCreate",
+        "B": "imProcessCreate",
+        "C": "vimProcessCreate",
+        "D": "_Im_ProcessCreate",
+        "E": "imProcessCreate",
+        "F": "vimProcessCreate"
+      },
+      "answer": "B,F",
+      "explanation": "Field 1 (B) – imProcessCreate is the workspace-deployed unifying parser for process creation events. Add a call to vimProcessCreate here so that queries also include the new source. The built-in _Im_ProcessCreate parser cannot be edited directly.\n\nField 2 (F) – vimProcessCreate handles events from the new source. Use this source-specific parser to map the original fields to the ASIM Process schema and normalize their names, data types, and values."
+    }
+  },
+  {
+    "id": 363,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/363-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement.\n\nSie müssen alle Sicherheitsprinzipale identifizieren, die Anforderungen zum Ändern oder Löschen von Gruppen gesendet haben.\n\nWie vervollständigen Sie die KQL-Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\nMicrosoftGraphActivityLogs\n| where [Feld 1] contains '/group'\n| where RequestMethod != [Feld 2]\n| project AppId, UserId, ServicePrincipalId\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "RequestUri",
+        "B": "Scopes",
+        "C": "Type",
+        "D": "\"GET\"",
+        "E": "\"POST\"",
+        "F": "\"PUT\""
+      },
+      "antwort": "A,D",
+      "erklärung": "Feld 1 (A) – RequestUri enthält die Zieladresse der Microsoft Graph-Anforderung. Der Ausdruck contains '/group' erfasst auch Pfade wie /groups/{id}. Scopes enthält die Berechtigungsbereiche des Tokens, Type den Tabellennamen.\n\nFeld 2 (D) – RequestMethod != \"GET\" schließt Leseanforderungen per GET aus. Die Ergebnisspalten AppId, UserId und ServicePrincipalId zeigen die verfügbaren Kennungen der beteiligten Anwendung, des Benutzers und des Dienstprinzipals.\n\nDie Vorlage erfasst auch weitere Vorgänge, etwa POST /groups zum Erstellen einer Gruppe. Um gezielt Änderungen und Löschungen am Gruppenobjekt zu finden, grenzen Sie den Pfad auf /groups/{id} ein und verwenden Sie den Filter | where RequestMethod in (\"PATCH\", \"DELETE\"). Da nach gesendeten Anforderungen gefragt ist, zählen auch fehlgeschlagene Versuche."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription.\n\nYou need to identify all the security principals that submitted requests to change or delete groups.\n\nHow should you complete the KQL query? Select the appropriate option for each field.\n\nMicrosoftGraphActivityLogs\n| where [Field 1] contains '/group'\n| where RequestMethod != [Field 2]\n| project AppId, UserId, ServicePrincipalId\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "RequestUri",
+        "B": "Scopes",
+        "C": "Type",
+        "D": "\"GET\"",
+        "E": "\"POST\"",
+        "F": "\"PUT\""
+      },
+      "answer": "A,D",
+      "explanation": "Field 1 (A) – RequestUri contains the target URI of the Microsoft Graph request. The expression contains '/group' matches paths such as /groups/{id}. Scopes contains the token scopes, and Type contains the table name.\n\nField 2 (D) – RequestMethod != \"GET\" excludes GET requests that read data. The projected columns show the available identifiers for the application, user, and service principal involved in each request.\n\nThe template also captures other operations, such as POST /groups to create a group. To target updates and deletions of group objects specifically, restrict the path to /groups/{id} and use | where RequestMethod in (\"PATCH\", \"DELETE\"). The question asks for submitted requests, so failed attempts also count."
+    }
+  },
+  {
+    "id": 364,
+    "paragraphImages": {
+      "5": {
+        "src": "sc-200/364-a.png",
+        "alt": {
+          "de": "(c:c)(Project1)(date=(2023-02-01)..date=(2023-02-10))",
+          "en": "(c:c)(Project1)(date=(2023-02-01)..date=(2023-02-10))"
+        }
+      },
+      "6": {
+        "src": "sc-200/364-b.png",
+        "alt": {
+          "de": "Project1(c:c)(date=2023-02-01..2023-02-10)",
+          "en": "Project1(c:c)(date=2023-02-01..2023-02-10)"
+        }
+      },
+      "7": {
+        "src": "sc-200/364-c.png",
+        "alt": {
+          "de": "AuditLogs\n| where Timestamp > ago(10d)\n| where FileName contains \"Project1\"",
+          "en": "AuditLogs\n| where Timestamp > ago(10d)\n| where FileName contains \"Project1\""
+        }
+      },
+      "8": {
+        "src": "sc-200/364-d.png",
+        "alt": {
+          "de": "AuditLogs\n| where Timestamp between (datetime(2023-02-01)..datetime(2023-02-10))\n| where FileName contains \"Project1\"",
+          "en": "AuditLogs\n| where Timestamp between (datetime(2023-02-01)..datetime(2023-02-10))\n| where FileName contains \"Project1\""
+        }
+      }
+    },
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement, das Microsoft Purview und Microsoft Teams verwendet.\n\nSie haben ein Team namens Team1 mit einem Projekt namens Project1.\n\nSie müssen die Dateien von Project1 ermitteln, die zwischen dem 1. und dem 10. Februar 2023 auf der Teamwebsite von Team1 gespeichert waren.\n\nWelche KQL-Abfrage sollten Sie verwenden?\n\nA.\n\nB.\n\nC.\n\nD.",
+      "optionen": {
+        "A": "Option A",
+        "B": "Option B",
+        "C": "Option C",
+        "D": "Option D"
+      },
+      "antwort": "B",
+      "erklärung": "B – Project1(c:c)(date=2023-02-01..2023-02-10)\n\nOption B entspricht der Darstellung im Bedingungs-Generator von Microsoft Purview eDiscovery. Links von (c:c) steht das Suchwort Project1, rechts die Datumsbedingung für den 1. bis einschließlich 10. Februar 2023. Wählen Sie die SharePoint-Website von Team1 als Datenquelle aus.\n\nBei manueller Eingabe in Keyword Query Language (KeyQL) entfällt (c:c). Für denselben Änderungszeitraum verwenden Sie:\n\nProject1 AND LastModifiedTime>=2023-02-01 AND LastModifiedTime<2023-02-11\n\nBei Dokumenten bezieht sich Date auf die letzte Änderung. Damit lässt sich nicht lückenlos ermitteln, welche Dateien im Zeitraum auf der Website vorhanden waren. Beispielsweise fehlt eine schon im Januar gespeicherte Datei, die im Februar unverändert blieb.\n\nOption A setzt den Suchbegriff hinter die Trennmarkierung und teilt den Datumsbereich falsch auf. C und D verwenden Kusto-Abfragen für AuditLogs. Diese Tabelle enthält Verzeichnisaktivitäten und bietet keine Spalten namens Timestamp und FileName."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Purview and Microsoft Teams.\n\nYou have a team named Team1 that has a project named Project1.\n\nYou need to identify any Project1 files that were stored on the team site of Team1 between February 1, 2023, and February 10, 2023.\n\nWhich KQL query should you run?\n\nA.\n\nB.\n\nC.\n\nD.",
+      "options": {
+        "A": "Option A",
+        "B": "Option B",
+        "C": "Option C",
+        "D": "Option D"
+      },
+      "answer": "B",
+      "explanation": "B – Project1(c:c)(date=2023-02-01..2023-02-10)\n\nOption B matches the query representation used by the Microsoft Purview eDiscovery condition builder. Project1 is the keyword before (c:c), and the date condition after it covers February 1 through February 10, 2023, inclusive. Select the SharePoint site for Team1 as the data source.\n\nWhen entering a Keyword Query Language (KeyQL) query manually, omit (c:c). For the same modification window, use:\n\nProject1 AND LastModifiedTime>=2023-02-01 AND LastModifiedTime<2023-02-11\n\nFor documents, Date refers to the last modification. This search cannot establish every file that was present on the site during the period. For example, it misses a file stored in January that remained unchanged in February.\n\nOption A places the keyword after the separator and splits the date range incorrectly. C and D use Kusto queries against AuditLogs. That table records directory activities and has no Timestamp or FileName columns."
+    }
+  },
+  {
+    "id": 365,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCDEFG",
+      "HIJKLMN"
+    ],
+    "image": "sc-200/365-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement, das Microsoft Defender XDR verwendet und ein Windows-Gerät namens Device1 enthält.\n\nIn einer Live-Response-Sitzung untersuchen Sie auf Device1 einen verdächtigen Prozess namens Proc1.\n\nWelchen Live-Response-Befehl sollten Sie für die jeweilige Aktion verwenden? Wählen Sie für jedes Feld den passenden Befehl aus.\n\nFeld 1 – Proc1 beenden.\nFeld 2 – Proc1 zur weiteren Prüfung übermitteln.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "analyze",
+        "B": "getfile",
+        "C": "library",
+        "D": "processes",
+        "E": "putfile",
+        "F": "registry",
+        "G": "remediate",
+        "H": "analyze",
+        "I": "getfile",
+        "J": "library",
+        "K": "processes",
+        "L": "putfile",
+        "M": "registry",
+        "N": "remediate"
+      },
+      "antwort": "G,H",
+      "erklärung": "Feld 1 (G) – remediate. Bei einem Prozess beendet Defender den Prozess und löscht die zugehörige ausführbare Datei. Mit processes können Sie laufende Prozesse und ihre Prozess-IDs anzeigen.\n\nFeld 2 (H) – analyze. Auf Windows können Sie den Prozess anhand seiner Prozess-ID (PID) zur Analyse übermitteln. Defender bewertet ihn mit mehreren Analysemodulen. Der Befehl getfile lädt dagegen eine Datei vom Gerät herunter.\n\nDie Felder ordnen den Aktionen Befehle zu. Wenn Sie den laufenden Prozess anhand seiner PID analysieren möchten, starten Sie die Analyse vor der Bereinigung."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR and contains a Windows device named Device1.\n\nYou investigate a suspicious process named Proc1 on Device1 by using a live response session.\n\nWhich live response command should you run for each action? Select the appropriate command for each field.\n\nField 1 – Stop Proc1.\nField 2 – Send Proc1 for further review.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "analyze",
+        "B": "getfile",
+        "C": "library",
+        "D": "processes",
+        "E": "putfile",
+        "F": "registry",
+        "G": "remediate",
+        "H": "analyze",
+        "I": "getfile",
+        "J": "library",
+        "K": "processes",
+        "L": "putfile",
+        "M": "registry",
+        "N": "remediate"
+      },
+      "answer": "G,H",
+      "explanation": "Field 1 (G) – remediate. For a process, Defender stops the process and deletes its executable image file. The processes command lists running processes and their process IDs.\n\nField 2 (H) – analyze. On Windows, you can submit the process for analysis by its process ID (PID). Defender uses multiple analysis engines to reach a verdict. The getfile command downloads a file from the device.\n\nThe fields match commands to actions. To analyze the running process by PID, start the analysis before remediation."
+    }
+  },
+  {
+    "id": 366,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/366-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement mit einem Log Analytics-Arbeitsbereich namens Workspace1.\n\nSie konfigurieren die Weiterleitung der Azure-Aktivitätsprotokolle und der Microsoft Entra ID-Protokolle an Workspace1.\n\nSie müssen ermitteln, welche Azure-Ressourcen von Benutzern mit erhöhtem Risiko abgefragt oder geändert wurden.\n\nWie vervollständigen Sie die KQL-Abfrage? Wählen Sie für jedes Feld die passende Option aus. Die Optionen für Feld 2 enthalten bereits die Klammern für tostring.\n\n[Feld 1]\n| join AADRiskyUsers on $left.UserId == $right.Id\n| extend resourcePath = replace_string(replace_string(replace_regex(tostring[Feld 2], @'(\\/)+', '/'), 'v1.0/', ''), 'beta/', '')\n| summarize RequestCount=dcount(RequestId) by UserId, RiskState, resourcePath, RequestMethod, ResponseStatusCode\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "AzureActivity",
+        "B": "MicrosoftGraphActivityLogs",
+        "C": "UserRiskEvents",
+        "D": "(parse_path(SourceSystem))",
+        "E": "(parse_url(RequestUri).Path)",
+        "F": "(parse_xml(ATContent))"
+      },
+      "antwort": "B,E",
+      "erklärung": "Feld 1 (B) – MicrosoftGraphActivityLogs erfasst HTTP-Anforderungen an Microsoft Graph. Der join verknüpft die UserId des Anfordernden mit der Id in AADRiskyUsers. Beide Protokollkategorien müssen in Workspace1 verfügbar sein.\n\nFeld 2 (E) – tostring(parse_url(RequestUri).Path) extrahiert den Ressourcenpfad aus der Anforderungs-URL und wandelt ihn in Text um. Die Ersetzungsfunktionen vereinheitlichen Schrägstriche und entfernen die Versionsangaben v1.0/ und beta/.\n\nDie Markierungen im Bild sind fehlerhaft. Die Abfrage untersucht Zugriffe über Microsoft Graph. Sie liefert keine vollständige Übersicht über alle Azure-Ressourcen. Der Standard-Join innerunique behält pro UserId nur eine Zeile der linken Tabelle. Sollen alle passenden Anforderungen berücksichtigt werden, verwenden Sie join kind=inner."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a Log Analytics workspace named Workspace1.\n\nYou configure Azure activity logs and Microsoft Entra ID logs to be forwarded to Workspace1.\n\nYou need to identify which Azure resources have been queried or modified by risky users.\n\nHow should you complete the KQL query? Select the appropriate option for each field. The options for Field 2 include the parentheses for tostring.\n\n[Field 1]\n| join AADRiskyUsers on $left.UserId == $right.Id\n| extend resourcePath = replace_string(replace_string(replace_regex(tostring[Field 2], @'(\\/)+', '/'), 'v1.0/', ''), 'beta/', '')\n| summarize RequestCount=dcount(RequestId) by UserId, RiskState, resourcePath, RequestMethod, ResponseStatusCode\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "AzureActivity",
+        "B": "MicrosoftGraphActivityLogs",
+        "C": "UserRiskEvents",
+        "D": "(parse_path(SourceSystem))",
+        "E": "(parse_url(RequestUri).Path)",
+        "F": "(parse_xml(ATContent))"
+      },
+      "answer": "B,E",
+      "explanation": "Field 1 (B) – MicrosoftGraphActivityLogs records HTTP requests to Microsoft Graph. The join matches the caller's UserId with Id in AADRiskyUsers. Both log categories must be available in Workspace1.\n\nField 2 (E) – tostring(parse_url(RequestUri).Path) extracts the resource path from the request URL and converts it to a string. The replacement functions normalize repeated slashes and remove the v1.0/ and beta/ version prefixes.\n\nThe selections in the image are incorrect. This query covers requests made through Microsoft Graph. It cannot provide a complete inventory of access to all Azure resources. The default innerunique join keeps only one left-side row per UserId. To retain all matching requests, use join kind=inner."
+    }
+  },
+  {
+    "id": 367,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/367-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Defender for Endpoint verwendet und ein Windows-Gerät namens Device1 enthält.\n\nSie untersuchen eine verdächtige ausführbare Datei, die auf Device1 erkannt wurde.\n\nWelche Bereiche sollten Sie nach Auswahl des Erkennungsereignisses auf der Gerätezeitachse für die jeweilige Aufgabe prüfen?\n\nFeld 1 – Den Pfad der ausführbaren Datei (Image file path) ermitteln.\nFeld 2 – Ermitteln, wann die Datei erstmals auf Device1 erkannt wurde.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Aktionstyp (Action type)",
+        "B": "Entitäten (Entities)",
+        "C": "Ereignisentitätsgraph (Event entities graph)",
+        "D": "Aktionstyp (Action type)",
+        "E": "Entitäten (Entities)",
+        "F": "Ereignisentitätsgraph (Event entities graph)"
+      },
+      "antwort": "C,E",
+      "erklärung": "Feld 1 (C) – Event entities graph. Wenn das Ereignis Prozessdaten enthält, zeigt der Graph den Prozessbaum. Klappen Sie den zugehörigen Prozess auf und prüfen Sie in den Prozessdetails den Pfad der ausführbaren Datei. Action type beschreibt die Art des Ereignisses.\n\nFeld 2 (E) – Entities. Öffnen Sie über die Dateientität die Dateiseite. Wählen Sie unter „Observed in organization“ den Bereich „Devices“ und suchen Sie Device1. „First seen“ für dieses Gerät zeigt die erste aufgezeichnete Beobachtung. Der Zeitstempel eines einzelnen Prozessstarts und die erste Beobachtung in der gesamten Organisation können davon abweichen.\n\nDie Zuordnung weicht von den Markierungen im Bild ab. Microsoft dokumentiert den Prozessbaum und die gerätespezifische Dateihistorie. Welche Felder der Graph anzeigt, hängt von den verfügbaren Ereignisdaten ab."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender for Endpoint and contains a Windows device named Device1.\n\nYou need to investigate a suspicious executable file detected on Device1.\n\nAfter selecting the detection event on the device timeline, what should you review for each requirement?\n\nField 1 – Identify the image file path of the file.\nField 2 – Identify when the file was first detected on Device1.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Action type",
+        "B": "Entities",
+        "C": "Event entities graph",
+        "D": "Action type",
+        "E": "Entities",
+        "F": "Event entities graph"
+      },
+      "answer": "C,E",
+      "explanation": "Field 1 (C) – Event entities graph. When process data is available, the graph shows the process tree. Expand the relevant process and check its details for the executable image path. Action type describes the kind of event.\n\nField 2 (E) – Entities. Open the file page from the file entity. Under Observed in organization, go to Devices and locate Device1. First seen for that device identifies the earliest recorded observation there. An individual process start time and the first observation across the organization can differ from this time.\n\nThis mapping differs from the selections in the image. Microsoft documents the process tree and per-device file history. The fields shown in the graph depend on the available event data."
+    }
+  },
+  {
+    "id": 368,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/368-original.png",
+    "imageRole": "solution",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement, das Microsoft Defender for Cloud verwendet und eine Azure-Logik-App namens app1 enthält.\n\nSie müssen sicherstellen, dass app1 gestartet wird, wenn Defender for Cloud eine bestimmte Sicherheitswarnung generiert.\n\nWie vervollständigen Sie den folgenden Auszug aus der Azure Resource Manager-Vorlage (ARM)? Wählen Sie in Feld 1 den Ressourcentyp und in Feld 2 das fehlende Pfadsegment aus.\n\n{\n  \"resources\": [\n    {\n      \"type\": \"[Feld 1]\",\n      \"apiVersion\": \"2019-01-01-preview\",\n      \"name\": \"[parameters('name')]\",\n      \"location\": \"[resourceGroup().location]\",\n      \"properties\": {\n        \"isEnabled\": true,\n        \"actions\": [\n          {\n            \"actionType\": \"LogicApp\",\n            \"logicAppResourceId\": \"[resourceId('Microsoft.Logic/workflows', parameters('app1'))]\",\n            \"uri\": \"[listCallbackUrl(resourceId(parameters('subscriptionId'), parameters('resourceGroupName'), 'Microsoft.Logic/workflows/[Feld 2]', parameters('app1'), 'manual'), '2019-05-01').value]\"\n          }\n        ]\n      }\n    }\n  ]\n}\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Microsoft.Automation/automationAccounts",
+        "B": "Microsoft.Logic/workflows",
+        "C": "Microsoft.Security/automations",
+        "D": "actions",
+        "E": "contents",
+        "F": "triggers"
+      },
+      "antwort": "C,F",
+      "erklärung": "Feld 1 (C) – Microsoft.Security/automations definiert die Workflowautomatisierung in Defender for Cloud. Die vorhandene Logik-App app1 wird in der Aktion über ihre Ressourcen-ID vom Typ Microsoft.Logic/workflows referenziert.\n\nFeld 2 (F) – triggers vervollständigt den Ressourcentyp Microsoft.Logic/workflows/triggers. Mit listCallbackUrl ruft die Vorlage die Rückruf-URL des Triggers namens manual ab. Über diese URL startet die Automation app1.\n\nDer Ausschnitt zeigt nur die Aktion. In der vollständigen Vorlage legen Sie unter properties.sources die Ereignisquelle Alerts fest und grenzen die gewünschte Warnung über ruleSets ein."
+    },
+    "en": {
+      "question": "You have an Azure subscription that uses Microsoft Defender for Cloud and contains an Azure logic app named app1.\n\nYou need to ensure that app1 launches when a specific Defender for Cloud security alert is generated.\n\nHow should you complete the following excerpt from the Azure Resource Manager (ARM) template? Select the resource type in Field 1 and the missing path segment in Field 2.\n\n{\n  \"resources\": [\n    {\n      \"type\": \"[Field 1]\",\n      \"apiVersion\": \"2019-01-01-preview\",\n      \"name\": \"[parameters('name')]\",\n      \"location\": \"[resourceGroup().location]\",\n      \"properties\": {\n        \"isEnabled\": true,\n        \"actions\": [\n          {\n            \"actionType\": \"LogicApp\",\n            \"logicAppResourceId\": \"[resourceId('Microsoft.Logic/workflows', parameters('app1'))]\",\n            \"uri\": \"[listCallbackUrl(resourceId(parameters('subscriptionId'), parameters('resourceGroupName'), 'Microsoft.Logic/workflows/[Field 2]', parameters('app1'), 'manual'), '2019-05-01').value]\"\n          }\n        ]\n      }\n    }\n  ]\n}\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Microsoft.Automation/automationAccounts",
+        "B": "Microsoft.Logic/workflows",
+        "C": "Microsoft.Security/automations",
+        "D": "actions",
+        "E": "contents",
+        "F": "triggers"
+      },
+      "answer": "C,F",
+      "explanation": "Field 1 (C) – Microsoft.Security/automations defines the workflow automation in Defender for Cloud. The action references the existing logic app, app1, by its Microsoft.Logic/workflows resource ID.\n\nField 2 (F) – triggers completes the resource type Microsoft.Logic/workflows/triggers. The template uses listCallbackUrl to retrieve the callback URL of the trigger named manual. The automation invokes this URL to start app1.\n\nThe excerpt shows only the action. In the full template, set eventSource to Alerts under properties.sources and use ruleSets to match the specific alert."
+    }
+  },
+  {
+    "id": 369,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/369-original.png",
+    "imageAlt": "SecurityEvent query with dropdowns for the KQL operator and join kind used to match accounts with events 4624 and 4634.",
+    "de": {
+      "frage": "Sie verfügen über einen Microsoft Sentinel-Arbeitsbereich mit einer benutzerdefinierten Arbeitsmappe namens Workbook1.\n\nSie müssen in Workbook1 eine Visualisierung erstellen, die die Anzahl erfolgreicher Anmeldungen pro Konto anzeigt. Berücksichtigen Sie nur Konten, für die sowohl die Ereignis-ID 4624 als auch die Ereignis-ID 4634 vorliegt.\n\nWie vervollständigen Sie die KQL-Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\nSecurityEvent\n| where EventID == 4624\n| summarize LogOnCount=count() by EventID, Account\n| project LogOnCount, Account\n| [Feld 1] kind = [Feld 2] (\n    SecurityEvent\n    | where EventID == 4634\n    | summarize LogOffCount=count() by EventID, Account\n    | project LogOffCount, Account\n) on Account\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "join",
+        "B": "project",
+        "C": "summarize",
+        "D": "union",
+        "E": "full",
+        "F": "inner",
+        "G": "left",
+        "H": "right"
+      },
+      "antwort": "A,F",
+      "erklärung": "Feld 1 (A) – join verknüpft die beiden Teilergebnisse über die gemeinsame Spalte Account. Die linke Seite zählt erfolgreiche Anmeldungen (4624) als LogOnCount. Die rechte Seite zählt beendete Anmeldesitzungen (4634) als LogOffCount.\n\nFeld 2 (F) – inner liefert nur Konten, die auf beiden Seiten vorkommen. Bei drei Anmeldungen und einer Abmeldung zeigt die Visualisierung für dieses Konto den Wert 3 an. Ein Konto ohne Abmeldung entfällt.\n\nDie Abfrage vergleicht Konten, keine einzelnen Sitzungen. Im Abfragetext stehen die Ereignis-IDs ohne Anführungszeichen, da SecurityEvent.EventID den Datentyp int hat."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that contains a custom workbook named Workbook1.\n\nYou need to create a visual in Workbook1 that displays the logon count for each account that has both event ID 4624 and event ID 4634.\n\nHow should you complete the KQL query? Select the appropriate option for each field.\n\nSecurityEvent\n| where EventID == 4624\n| summarize LogOnCount=count() by EventID, Account\n| project LogOnCount, Account\n| [Field 1] kind = [Field 2] (\n    SecurityEvent\n    | where EventID == 4634\n    | summarize LogOffCount=count() by EventID, Account\n    | project LogOffCount, Account\n) on Account\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "join",
+        "B": "project",
+        "C": "summarize",
+        "D": "union",
+        "E": "full",
+        "F": "inner",
+        "G": "left",
+        "H": "right"
+      },
+      "answer": "A,F",
+      "explanation": "Field 1 (A) – join combines the two result sets using the shared Account column. The left side counts successful logons (4624) as LogOnCount. The right side counts terminated logon sessions (4634) as LogOffCount.\n\nField 2 (F) – inner returns only accounts present on both sides. For an account with three logons and one logoff, the visual displays 3. An account with no logoff is excluded.\n\nThe join operates at the account level. Individual sessions are not paired. The query text uses unquoted event IDs because SecurityEvent.EventID has the int data type."
+    }
+  },
+  {
+    "id": 370,
+    "type": "hotspot",
+    "optionGroups": [
+      "AB",
+      "CD",
+      "EF"
+    ],
+    "paragraphImages": {
+      "1": {
+        "src": "sc-200/370-files.png",
+        "alt": {
+          "de": "Dateien auf Site1 und ihre Autoren: File1.docx von User1, File2.docx von User2 und File3.xlsx von User3.",
+          "en": "Files on Site1 and their authors: File1.docx by User1, File2.docx by User2, and File3.xlsx by User3."
+        }
+      },
+      "2": {
+        "src": "sc-200/370-queries.png",
+        "alt": {
+          "de": "Search1: Author:\"User1\" FileExtension:xlsx\nSearch2: Author:\"User*\" and FileExtension:*\nSearch3: Author:(\"User1..3\")",
+          "en": "Search1: Author:\"User1\" FileExtension:xlsx\nSearch2: Author:\"User*\" and FileExtension:*\nSearch3: Author:(\"User1..3\")"
+        }
+      }
+    },
+    "image": "sc-200/370-original.png",
+    "imageAlt": "Original answer area with Yes and No choices for Search1, Search2, and Search3.",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement, das Microsoft Purview verwendet und eine Microsoft SharePoint Online-Website namens Site1 enthält. Auf Site1 befinden sich die in der folgenden Tabelle aufgeführten Dateien.\n\nIn Microsoft Purview erstellen Sie die in der folgenden Tabelle gezeigten Abfragen für die Inhaltssuche.\n\nWählen Sie für jede Aussage im entsprechenden Feld „Ja“, wenn sie zutrifft, andernfalls „Nein“.\n\n1. Search1 gibt File3 zurück.\n2. Search2 gibt File1 zurück.\n3. Search3 gibt File2 zurück.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein",
+        "C": "Ja",
+        "D": "Nein",
+        "E": "Ja",
+        "F": "Nein"
+      },
+      "antwort": "A,C,F",
+      "erklärung": "Feld 1 (A) – Ja. In der Purview-Inhaltssuche wirkt das Leerzeichen zwischen Author:\"User1\" und FileExtension:xlsx wie OR. File3.xlsx erfüllt die Bedingung für die Dateierweiterung, obwohl User3 die Datei erstellt hat.\n\nFeld 2 (C) – Ja. Purview erkennt nur das großgeschriebene AND als logischen Operator. Das kleingeschriebene and erzwingt deshalb keine Verknüpfung beider Bedingungen mit AND. FileExtension:* trifft auf Dateien mit einer vorhandenen Erweiterung zu. File1.docx hat die Erweiterung docx und wird damit gefunden.\n\nFeld 3 (F) – Nein. Author:(\"User1..3\") erzeugt keine Liste von Benutzernamen. Der Bereichsoperator .. gilt für Zahlen und Datumswerte. Um alle drei Autoren ausdrücklich einzuschließen, verwenden Sie Author:\"User1\" OR Author:\"User2\" OR Author:\"User3\"."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Purview and contains a Microsoft SharePoint Online site named Site1. Site1 contains the files shown in the following table.\n\nFrom Microsoft Purview, you create the content search queries shown in the following table.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.\n\n1. Search1 will return File3.\n2. Search2 will return File1.\n3. Search3 will return File2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Yes",
+        "B": "No",
+        "C": "Yes",
+        "D": "No",
+        "E": "Yes",
+        "F": "No"
+      },
+      "answer": "A,C,F",
+      "explanation": "Field 1 (A) – Yes. In Purview content search, the space between Author:\"User1\" and FileExtension:xlsx acts as OR. File3.xlsx matches the file extension condition even though User3 authored it.\n\nField 2 (C) – Yes. Purview recognizes only uppercase AND as a Boolean operator. The lowercase word “and” leaves the implicit OR behavior in place. FileExtension:* matches files with a populated extension. File1.docx qualifies because its extension is docx.\n\nField 3 (F) – No. Author:(\"User1..3\") does not expand into a list of user names. The range operator .. applies to numbers and dates. To include all three authors explicitly, use Author:\"User1\" OR Author:\"User2\" OR Author:\"User3\"."
+    }
+  },
+  {
+    "id": 371,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCDE",
+      "FGHIJ"
+    ],
+    "image": "sc-200/371-original.png",
+    "imageAlt": "Five table choices and two empty answer fields for viewing entity data and assessing rule quality.",
+    "de": {
+      "frage": "Sie verfügen über einen Microsoft Sentinel-Arbeitsbereich namens SW1.\n\nIn SW1 aktivieren Sie die Analyse des Benutzer- und Entitätsverhaltens (User and Entity Behavior Analytics, UEBA).\n\nWelche Tabelle sollten Sie für die jeweilige Aufgabe mit KQL abfragen? Wählen Sie für jedes Feld eine Tabelle aus. Jede Tabelle kann einmal, mehrmals oder gar nicht verwendet werden.\n\nFeld 1 – Entitätsdaten mit eigenen Feldern für die jeweiligen Entitätstypen anzeigen.\nFeld 2 – Die Qualität einer Anomalieregel anhand ihrer Ergebnisse beurteilen.\n\nHinweis: Jede richtige Zuordnung ist einen Punkt wert.",
+      "optionen": {
+        "A": "Anomalies",
+        "B": "AuditLogs",
+        "C": "AzureDiagnostics",
+        "D": "BehaviorAnalytics",
+        "E": "CommonSecurityLog",
+        "F": "Anomalies",
+        "G": "AuditLogs",
+        "H": "AzureDiagnostics",
+        "I": "BehaviorAnalytics",
+        "J": "CommonSecurityLog"
+      },
+      "antwort": "D,F",
+      "erklärung": "Feld 1 (D) – BehaviorAnalytics enthält die von UEBA angereicherten Aktivitäten. Die Felder UserName, SourceDevice und SourceIPAddress geben beispielsweise an, welcher Benutzer die Aktivität von welchem Gerät und welcher IP-Adresse aus gestartet hat. UsersInsights und DevicesInsights liefern zusätzlichen Kontext zu Benutzern und Geräten.\n\nFeld 2 (F) – Anomalies enthält die von Anomalieregeln erkannten Auffälligkeiten. Filtern Sie nach der RuleId der zu prüfenden Regel und betrachten Sie eine Stichprobe der letzten 24 Stunden. So können Sie beurteilen, ob die Ergebnisse tatsächlich auf ungewöhnliches Verhalten hinweisen oder die Regel angepasst werden sollte."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace named SW1.\n\nIn SW1, you enable User and Entity Behavior Analytics (UEBA).\n\nWhich table should you query in KQL for each task? Select a table for each field. Each table may be used once, more than once, or not at all.\n\nField 1 – View entity data with fields for each type of entity.\nField 2 – Assess the quality of an anomaly rule by analyzing how well it performs.\n\nNOTE: Each correct match is worth one point.",
+      "options": {
+        "A": "Anomalies",
+        "B": "AuditLogs",
+        "C": "AzureDiagnostics",
+        "D": "BehaviorAnalytics",
+        "E": "CommonSecurityLog",
+        "F": "Anomalies",
+        "G": "AuditLogs",
+        "H": "AzureDiagnostics",
+        "I": "BehaviorAnalytics",
+        "J": "CommonSecurityLog"
+      },
+      "answer": "D,F",
+      "explanation": "Field 1 (D) – BehaviorAnalytics stores activity records enriched by UEBA. For example, UserName, SourceDevice, and SourceIPAddress identify the user, device, and IP address that initiated an activity. UsersInsights and DevicesInsights provide additional context about users and devices.\n\nField 2 (F) – Anomalies stores the anomalies generated by detection rules. Filter by the rule's RuleId and review a sample from the last 24 hours. This helps you assess whether the results indicate unusual behavior or the rule needs tuning."
     }
   }
 ]

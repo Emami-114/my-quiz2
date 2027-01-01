@@ -1,272 +1,439 @@
 [
+ 
+  
   {
-    "id": 338,
-    "de": {
-      "frage": "Sie verfügen über ein Azure-Abonnement, das Microsoft Defender for Cloud verwendet. Sie müssen die Ansicht der Sicherheitswarnungen (security alerts) so filtern, dass die folgenden Warnungen angezeigt werden:\n\n• Unusual user accessed a key vault\n• Log on from an unusual location\n• Impossible travel activity\n\nWelchen Schweregrad (severity) sollten Sie verwenden?",
-      "optionen": {
-        "A": "Informativ (Informational)",
-        "B": "Niedrig (Low)",
-        "C": "Mittel (Medium)",
-        "D": "Hoch (High)"
-      },
-      "antwort": "C",
-      "erklärung": "C – Laut der offiziellen Microsoft-Learn-Referenztabelle für Sicherheitswarnungen in Microsoft Defender for Cloud („Reference table for all security alerts“) sind alle drei genannten verhaltens- bzw. anomaliebasierten Warnungen standardmäßig mit dem Schweregrad **Medium (Mittel)** klassifiziert:\n• „Unusual user accessed a key vault“ (Defender for Key Vault, `KV_UserAnomaly`): Medium\n• „Log on from an unusual location“ (Defender for SQL, z. B. `SQL.DB_GeoAnomaly`): Medium\n• „Impossible travel activity“ (Defender for Cloud Apps / Defender for Cloud): Medium\n\n(Hinweis: Der fehlerhafte Text „uses resource type for Cloud“ in der Vorlage wurde zu „uses Microsoft Defender for Cloud“ korrigiert.)\n\nWarum die anderen Optionen falsch sind:\n• A (Informational), B (Low), D (High): Entsprechen nicht dem dokumentierten Standardschweregrad „Medium“ dieser drei Anomaliewarnungen (High ist typischerweise bestätigten/kritischen Angriffen vorbehalten, Low/Informational risikoärmeren oder rein informativen Ereignissen)."
-    },
-    "en": {
-      "question": "You have an Azure subscription that uses Microsoft Defender for Cloud. You need to filter the security alerts view to show the following alerts:\n\n• Unusual user accessed a key vault\n• Log on from an unusual location\n• Impossible travel activity\n\nWhich severity should you use?",
-      "options": {
-        "A": "Informational",
-        "B": "Low",
-        "C": "Medium",
-        "D": "High"
-      },
-      "answer": "C",
-      "explanation": "C – According to the official Microsoft Learn security alerts reference for Microsoft Defender for Cloud (\"Reference table for all security alerts\"), all three behavioral/anomaly alerts are classified by default with **Medium** severity:\n• \"Unusual user accessed a key vault\" (Defender for Key Vault, KV_UserAnomaly): Medium\n• \"Log on from an unusual location\" (Defender for SQL, e.g., SQL.DB_GeoAnomaly): Medium\n• \"Impossible travel activity\" (Defender for Cloud Apps / Defender for Cloud): Medium\n\n(Note: Garbled source text \"uses resource type for Cloud\" was normalized to \"uses Microsoft Defender for Cloud\".)\n\nWhy the other options are incorrect:\n• A (Informational), B (Low), D (High): Do not match the documented default Medium severity of these three anomaly alerts (High is typically reserved for confirmed/high-confidence active threats, while Low and Informational cover lower-risk or purely informational events)."
-    }
-  },
-  {
-    "id": 339,
-    "image": "sc-200/339-new.png",
-    "imageAfterParagraph": 1,
-    "imageAlt": "<code segment>\nSkillGroups:\n- Format: <target>\nSkills:",
-    "de": {
-      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Copilot for Security verwendet. Sie planen, den folgenden Code auszuführen, um ein benutzerdefiniertes Plug-in für Copilot for Security zu erstellen.\n\nSie müssen ein Format angeben und den Codeabschnitt vervollständigen. Welches Format sollten Sie für die Variable <target> verwenden?",
-      "optionen": {
-        "A": "API",
-        "B": "GPT",
-        "C": "KQL",
-        "D": "SQL"
-      },
-      "antwort": "A",
-      "erklärung": "A – API ist die erwartete Antwort im Lösungsschlüssel dieser Übungsfrage. Der Ausschnitt allein ist mehrdeutig. Microsoft Learn zeigt die Felder SkillGroups, Format und Skills auch für GPT und KQL.\n\nEntscheidend ist die Aufgabe des Plug-ins. Ein Verweis auf eine OpenAPI-Spezifikation (OpenApiSpecUrl) spricht für API. Eine Promptvorlage mit ModelName spricht für GPT. Eine Abfrage mit Target: Sentinel spricht für KQL. SQL ist kein unterstütztes SkillGroups-Format. Im Bild fehlt der Hinweis, der API eindeutig machen würde."
-    },
-    "en": {
-      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Copilot for Security. You plan to run the following code to create a custom Copilot for Security plugin.\n\nYou need to specify a format and complete the code segment. Which format should you use for the <target> variable?",
-      "options": {
-        "A": "API",
-        "B": "GPT",
-        "C": "KQL",
-        "D": "SQL"
-      },
-      "answer": "A",
-      "explanation": "A – API is the expected answer in the practice key. The snippet alone is ambiguous. Microsoft Learn also shows SkillGroups, Format, and Skills in both GPT and KQL examples.\n\nThe plugin's purpose determines the format. A reference to an OpenAPI specification (OpenApiSpecUrl) indicates API. A prompt template with ModelName indicates GPT. A query with Target: Sentinel indicates KQL. SQL is not a supported SkillGroups format. The image lacks a clue that would uniquely identify API."
-    }
-  },
-  {
-    "id": 340,
-    "type": "hotspot",
-    "optionGroups": [
-      "ABC",
-      "DEFG"
-    ],
-    "image": "sc-200/340-original.png",
-    "imageRole": "solution",
-    "de": {
-      "frage": "Sie verfügen über ein Microsoft 365-Abonnement mit Microsoft Defender for Endpoint Plan 2. Zum Abonnement gehört ein Windows-Gerät namens Device1.\n\nIm Rahmen einer Untersuchung wurden auf Device1 aufgrund benutzerdefinierter Indikatoren 20 Dateien unter Quarantäne gestellt.\n\nSie müssen die 20 Dateien aus der Quarantäne freigeben.\n\nWie vervollständigen Sie den Befehl? Wählen Sie für jedes Feld die passende Option aus.\n\n[Feld 1] [Feld 2] -Name EUS:Win32/CustomEnterpriseBlock -All\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
-      "optionen": {
-        "A": "MpCmdRun.exe",
-        "B": "MsMpEng.exe",
-        "C": "Start-MpRollback",
-        "D": "-GetFiles",
-        "E": "-RemoveDefinitions",
-        "F": "-ResetPlatform",
-        "G": "-Restore"
-      },
-      "antwort": "A,G",
-      "erklärung": "MpCmdRun.exe -Restore -Name EUS:Win32/CustomEnterpriseBlock -All\n\nFeld 1 (A) – MpCmdRun.exe ist das Befehlszeilentool von Microsoft Defender Antivirus.\n\nFeld 2 (G) – Mit -Restore stellen Sie Dateien aus der Quarantäne wieder her. -Name gibt den Erkennungsnamen für benutzerdefinierte Blockierungen an. Ohne -All wird nur die zuletzt unter diesem Namen isolierte Datei wiederhergestellt.\n\nMit -All werden alle passenden Dateien der letzten 30 Tage auf Device1 wiederhergestellt. Das können auch mehr als die 20 Dateien der Untersuchung sein."
-    },
-    "en": {
-      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender for Endpoint Plan 2 and contains a Windows device named Device1.\n\nTwenty files on Device1 are quarantined by custom indicators as part of an investigation.\n\nYou need to release the 20 files from quarantine.\n\nHow should you complete the command? To answer, select the appropriate options in the answer area.\n\n[Field 1] [Field 2] -Name EUS:Win32/CustomEnterpriseBlock -All\n\nNOTE: Each correct selection is worth one point.",
-      "options": {
-        "A": "MpCmdRun.exe",
-        "B": "MsMpEng.exe",
-        "C": "Start-MpRollback",
-        "D": "-GetFiles",
-        "E": "-RemoveDefinitions",
-        "F": "-ResetPlatform",
-        "G": "-Restore"
-      },
-      "answer": "A,G",
-      "explanation": "MpCmdRun.exe -Restore -Name EUS:Win32/CustomEnterpriseBlock -All\n\nField 1 (A) – MpCmdRun.exe is the Microsoft Defender Antivirus command-line tool.\n\nField 2 (G) – Use -Restore to recover quarantined files. -Name specifies the threat name for custom blocks. Without -All, only the most recently quarantined file with that name is restored.\n\nWith -All, Defender restores all matching files quarantined on Device1 in the last 30 days. This can include files beyond the 20 in the investigation."
-    }
-  },
-  {
-    "id": 341,
-    "type": "hotspot",
-    "optionGroups": [
-      "ABC",
-      "DEFG"
-    ],
-    "paragraphImages": {
-      "1": {
-        "src": "sc-200/341-resources.png",
-        "alt": {
-          "de": "WS1 ist ein Microsoft Sentinel-Arbeitsbereich in RG1 mit der geplanten Abfrageregel Rule1. LApp1 ist eine Azure-Logik-App in RG2 mit einem Microsoft Sentinel-Incidenttrigger.",
-          "en": "WS1 is a Microsoft Sentinel workspace in RG1 containing scheduled query rule Rule1. LApp1 is an Azure logic app in RG2 with a Microsoft Sentinel incident trigger."
-        }
-      }
-    },
-    "image": "sc-200/341-original.png",
-    "imageRole": "solution",
-    "de": {
-      "frage": "Sie verfügen über ein Azure-Abonnement namens Sub1, das die in der folgenden Tabelle aufgeführten Ressourcen enthält.\n\nSie planen, Rule1 so zu konfigurieren, dass LApp1 ausgelöst wird, wenn ein Incident erstellt wird.\n\nEmpfehlen Sie eine Rolle für die rollenbasierte Zugriffssteuerung (RBAC), die Sie WS1 zuweisen sollten, und den passenden Geltungsbereich für die Zuweisung. Die Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche Kombination empfehlen Sie? Wählen Sie in Feld 1 die Rolle und in Feld 2 den Geltungsbereich aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
-      "optionen": {
-        "A": "Logic App Operator",
-        "B": "Microsoft Sentinel Automation Contributor",
-        "C": "Microsoft Sentinel Playbook Operator",
-        "D": "LApp1",
-        "E": "RG1",
-        "F": "RG2",
-        "G": "Sub1"
-      },
-      "antwort": "B,F",
-      "erklärung": "Feld 1 (B) – Microsoft Sentinel Automation Contributor. Damit eine Automatisierungsregel das Playbook bei einem neuen Incident starten kann, benötigt das Microsoft Sentinel-Dienstkonto diese Rolle. Microsoft Sentinel Playbook Operator ist für die manuelle Ausführung durch Benutzer vorgesehen.\n\nFeld 2 (F) – RG2. Microsoft Sentinel benötigt die Berechtigung für die Ressourcengruppe des Playbooks LApp1. RG1 enthält den Arbeitsbereich WS1. Eine Zuweisung für das gesamte Abonnement Sub1 würde mehr Zugriff gewähren als erforderlich."
-    },
-    "en": {
-      "question": "You have an Azure subscription named Sub1 that contains the resources shown in the following table.\n\nYou plan to configure Rule1 to trigger LApp1 when an incident is generated.\n\nYou need to recommend the role-based access control (RBAC) role that you should assign to WS1 and the scope at which you should assign the role. The solution must follow the principle of least privilege.\n\nWhat should you recommend? Select the role in Field 1 and the scope in Field 2.\n\nNOTE: Each correct selection is worth one point.",
-      "options": {
-        "A": "Logic App Operator",
-        "B": "Microsoft Sentinel Automation Contributor",
-        "C": "Microsoft Sentinel Playbook Operator",
-        "D": "LApp1",
-        "E": "RG1",
-        "F": "RG2",
-        "G": "Sub1"
-      },
-      "answer": "B,F",
-      "explanation": "Field 1 (B) – Microsoft Sentinel Automation Contributor. The Microsoft Sentinel service account needs this role so that an automation rule can run the playbook when an incident is created. Microsoft Sentinel Playbook Operator is intended for users who run playbooks manually.\n\nField 2 (F) – RG2. Microsoft Sentinel requires permission on the resource group that contains the playbook, LApp1. RG1 contains the workspace, WS1. Assigning the role across the entire subscription, Sub1, would grant more access than required."
-    }
-  },
-  {
-    "id": 342,
-    "type": "hotspot",
-    "optionGroups": [
-      "ABC",
-      "DEFG"
-    ],
-    "paragraphImages": {
-      "1": {
-        "src": "sc-200/342-query.png",
-        "alt": {
-          "de": "let nonInteractive = AADNonInteractiveUserSignInLogs\n| extend Status = parse_json(Status);\nunion SigninLogs,nonInteractive\n| extend ErrorCode = tostring(Status.errorCode)\n| extend FailureReason = tostring(Status.failureReason)\n| summarize errCount = count() by ErrorCode, FailureReason, Category",
-          "en": "let nonInteractive = AADNonInteractiveUserSignInLogs\n| extend Status = parse_json(Status);\nunion SigninLogs,nonInteractive\n| extend ErrorCode = tostring(Status.errorCode)\n| extend FailureReason = tostring(Status.failureReason)\n| summarize errCount = count() by ErrorCode, FailureReason, Category"
-        }
-      }
-    },
-    "image": "sc-200/342-original.png",
-    "imageRole": "solution",
-    "de": {
-      "frage": "Sie haben eine Microsoft Sentinel-Arbeitsmappe, die die folgende KQL-Abfrage enthält.\n\nSie müssen eine Visualisierung erstellen, die die Zellen der Spalte errCount abhängig vom jeweils zurückgegebenen Wert einfärbt.\n\nWie konfigurieren Sie die Visualisierung? Wählen Sie in Feld 1 die Visualisierung (Visualization) und in Feld 2 den Spaltenrenderer (Column renderer) aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
-      "optionen": {
-        "A": "Graph",
-        "B": "Grid",
-        "C": "Text",
-        "D": "Big number",
-        "E": "Heatmap",
-        "F": "Text",
-        "G": "Thresholds"
-      },
-      "antwort": "B,E",
-      "erklärung": "Feld 1 (B) – Grid zeigt die Abfrageergebnisse als Tabelle an. Sie können die Darstellung für jede Spalte einzeln festlegen.\n\nFeld 2 (E) – Heatmap färbt jede Zelle in errCount anhand ihres Zahlenwerts ein. Die Abfrage zählt die Anmeldungen pro Kombination aus ErrorCode, FailureReason und Category. Die Farbskala macht hohe und niedrige Werte auf einen Blick erkennbar.\n\nThresholds wäre sinnvoll, wenn für bestimmte Wertebereiche feste Farben vorgegeben wären. Die Aufgabe nennt keine solchen Grenzwerte."
-    },
-    "en": {
-      "question": "You have a Microsoft Sentinel workbook that contains the following KQL query.\n\nYou need to create a visual that will change the color of the errCount column based on the value returned.\n\nHow should you configure the visual? To answer, select the appropriate options in the answer area. Select the visualization in Field 1 and the column renderer in Field 2.\n\nNOTE: Each correct selection is worth one point.",
-      "options": {
-        "A": "Graph",
-        "B": "Grid",
-        "C": "Text",
-        "D": "Big number",
-        "E": "Heatmap",
-        "F": "Text",
-        "G": "Thresholds"
-      },
-      "answer": "B,E",
-      "explanation": "Field 1 (B) – Grid displays the query results as a table and lets you configure each column individually.\n\nField 2 (E) – Heatmap colors each cell in errCount according to its numeric value. The query counts sign-ins for each combination of ErrorCode, FailureReason, and Category. The color scale makes high and low counts easy to compare.\n\nThresholds would be useful for assigning specific colors to predefined ranges. The question specifies no such cutoffs."
-    }
-  },
-  {
-    "id": 343,
+    "id": 372,
     "type": "hotspot",
     "optionGroups": [
       "ABC",
       "DEF"
     ],
-    "paragraphImages": {
-      "3": {
-        "src": "sc-200/343-connectors.png",
-        "alt": {
-          "de": "Microsoft Entra ID erfasst Überwachungsprotokolle und Microsoft Graph-Aktivitätsprotokolle. Microsoft 365 erfasst Aktivitäten aus Microsoft Exchange Online, Microsoft SharePoint Online und Microsoft Teams.",
-          "en": "Microsoft Entra ID collects audit logs and Microsoft Graph activity logs. Microsoft 365 collects activity from Microsoft Exchange Online, Microsoft SharePoint Online, and Microsoft Teams."
-        }
-      }
-    },
-    "image": "sc-200/343-original.png",
+    "image": "sc-200/372-original.png",
     "imageRole": "solution",
+    "imageAlt": "The answer area shows jobs selected to identify the command ID and fg selected to interact with the job for File1.exe.",
     "de": {
-      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Defender XDR verwendet.\n\nSie haben einen Microsoft Sentinel-Arbeitsbereich.\n\nDie Microsoft Sentinel-Connectors sind wie in der folgenden Tabelle dargestellt konfiguriert.\n\nSie untersuchen in Microsoft Sentinel verdächtige Microsoft Graph-API-Aktivitäten im Zusammenhang mit Richtlinien für bedingten Zugriff. Sie müssen nach folgenden Aktivitäten suchen:\n\n• Herunterladen der Richtlinien für bedingten Zugriff mit PowerShell\n• Aktualisieren der Richtlinien für bedingten Zugriff im Microsoft Entra Admin Center\n\nWelche Tabellen sollten Sie für die jeweilige Aktivität abfragen? Wählen Sie in Feld 1 die Tabelle für Downloads und in Feld 2 die Tabellen für Aktualisierungen aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement, das Microsoft Defender for Endpoint Plan 2 verwendet und ein Windows-Gerät namens Device1 enthält.\n\nSie starten auf Device1 eine Live-Response-Sitzung und führen die ausführbare Datei File1.exe als Hintergrundauftrag aus.\n\nWelchen Live-Response-Befehl sollten Sie für die jeweilige Aktion verwenden? Wählen Sie für jedes Feld den passenden Befehl aus.\n\nFeld 1 – Die Befehls-ID des Auftrags für File1.exe ermitteln.\nFeld 2 – Mit dem Auftrag für File1.exe interagieren.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
       "optionen": {
-        "A": "AuditLogs",
-        "B": "MicrosoftGraphActivityLogs",
-        "C": "OfficeActivity",
-        "D": "AuditLogs und MicrosoftGraphActivityLogs",
-        "E": "AuditLogs und OfficeActivity",
-        "F": "OfficeActivity und MicrosoftGraphActivityLogs"
+        "A": "fileinfo",
+        "B": "jobs",
+        "C": "processes",
+        "D": "connect",
+        "E": "fg",
+        "F": "undo"
       },
-      "antwort": "B,D",
-      "erklärung": "Feld 1 (B) – MicrosoftGraphActivityLogs. Beim Abruf der Richtlinien über Microsoft Graph sendet PowerShell GET-Anforderungen. In dieser Tabelle können Sie die Anforderungsmethode, die Zieladresse und den Antwortstatus prüfen. Ein reiner Lesezugriff löst keine Richtlinienänderung in AuditLogs aus.\n\nFeld 2 (D) – AuditLogs und MicrosoftGraphActivityLogs. In AuditLogs zeigt das Ereignis „Update Conditional Access policy“, wer die Richtlinie geändert hat und welche Eigenschaften betroffen waren. In MicrosoftGraphActivityLogs finden Sie die zugehörige PATCH-Anforderung an Microsoft Graph.\n\nOfficeActivity erfasst in dieser Konfiguration Aktivitäten aus Exchange Online, SharePoint Online und Teams. Die Richtlinien werden in Microsoft Entra ID verwaltet."
+      "antwort": "B,E",
+      "erklärung": "Feld 1 (B) – jobs zeigt die laufenden Aufträge der Live-Response-Sitzung mit ihrer Befehls-ID und ihrem Status an. Suchen Sie den Eintrag für File1.exe und lesen Sie die Befehls-ID ab.\n\nFeld 2 (E) – Mit fg <Befehls-ID> holen Sie den Auftrag in den Vordergrund und können mit ihm interagieren. Hat der Auftrag beispielsweise die ID 42, geben Sie fg 42 ein. Die von processes angezeigte Windows-Prozess-ID (PID) ist dafür ungeeignet."
     },
     "en": {
-      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender XDR.\n\nYou have a Microsoft Sentinel workspace.\n\nMicrosoft Sentinel connectors are configured as shown in the following table.\n\nYou use Microsoft Sentinel to investigate suspicious Microsoft Graph API activity related to Conditional Access policies. You need to search for the following activities:\n\n• Downloads of the Conditional Access policies by using PowerShell\n• Updates to the Conditional Access policies by using the Microsoft Entra admin center\n\nWhich tables should you query for each activity? Select the table for downloads in Field 1 and the tables for updates in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender for Endpoint Plan 2 and contains a Windows device named Device1.\n\nYou initiate a live response session on Device1 and launch an executable file named File1.exe as a background job.\n\nWhich live response command should you run for each action? Select the appropriate command for each field.\n\nField 1 – Identify the command ID of the job for File1.exe.\nField 2 – Interact with the job for File1.exe.\n\nNOTE: Each correct selection is worth one point.",
       "options": {
-        "A": "AuditLogs",
-        "B": "MicrosoftGraphActivityLogs",
-        "C": "OfficeActivity",
-        "D": "AuditLogs and MicrosoftGraphActivityLogs",
-        "E": "AuditLogs and OfficeActivity",
-        "F": "OfficeActivity and MicrosoftGraphActivityLogs"
+        "A": "fileinfo",
+        "B": "jobs",
+        "C": "processes",
+        "D": "connect",
+        "E": "fg",
+        "F": "undo"
       },
-      "answer": "B,D",
-      "explanation": "Field 1 (B) – MicrosoftGraphActivityLogs. PowerShell sends GET requests to Microsoft Graph to retrieve the policies. This table records the request method, URI, and response status. Reading a policy does not generate a policy change event in AuditLogs.\n\nField 2 (D) – AuditLogs and MicrosoftGraphActivityLogs. The “Update Conditional Access policy” event in AuditLogs identifies who changed the policy and which properties changed. MicrosoftGraphActivityLogs records the corresponding PATCH request to Microsoft Graph.\n\nIn this configuration, OfficeActivity covers Exchange Online, SharePoint Online, and Teams. Conditional Access policies are managed in Microsoft Entra ID."
+      "answer": "B,E",
+      "explanation": "Field 1 (B) – jobs lists the running jobs in the live response session along with their command IDs and status. Find the entry for File1.exe and note its command ID.\n\nField 2 (E) – Use fg <command ID> to bring the job to the foreground so you can interact with it. For example, if the job has command ID 42, enter fg 42. The Windows process ID (PID) shown by processes cannot be used with fg."
     }
   },
   {
-    "id": 344,
+    "id": 373,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/373-original.png",
+    "imageRole": "solution",
+    "imageAlt": "The original answer area shows inputs: on the first line and categories: 'secrets' indented below it.",
+    "de": {
+      "frage": "Diese Frage bezieht sich auf die frühere Version der Microsoft Security DevOps-Erweiterung mit CredScan.\n\nSie verfügen über ein Azure-Abonnement namens Sub1 und eine Azure DevOps-Organisation namens AzDO1. AzDO1 verwendet Microsoft Defender for Cloud und enthält ein Projekt mit einer YAML-Pipeline namens Pipeline1.\n\nPipeline1 übermittelt bereits Informationen zu erkannten Sicherheitsrisiken in Open-Source-Software an Defender for Cloud. Sie möchten auch die Ergebnisse der Suche nach offengelegten Geheimnissen (Secret Scanning) an Defender for Cloud übermitteln.\n\nWie ergänzen Sie den folgenden YAML-Ausschnitt in Pipeline1? Wählen Sie für jedes Feld die passende Option aus.\n\n- task: MicrosoftSecurityDevOps@1\n  [Feld 1]\n    [Feld 2] 'secrets'\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "categories:",
+        "B": "inputs:",
+        "C": "outputs:",
+        "D": "categories:",
+        "E": "inputs:",
+        "F": "outputs:"
+      },
+      "antwort": "B,D",
+      "erklärung": "Feld 1 (B) – Der Abschnitt inputs: enthält die Eingabeparameter der Aufgabe MicrosoftSecurityDevOps@1.\n\nFeld 2 (D) – Der eingerückte Parameter categories: legt fest, welche Prüfungen ausgeführt werden. In der abgebildeten Konfiguration wählt categories: 'secrets' die Suche nach offengelegten Geheimnissen aus.\n\nAktueller Stand – Microsoft hat CredScan in der Azure DevOps-Erweiterung am 20. September 2023 als veraltet eingestuft. Die aktuelle Dokumentation führt 'secrets' nicht mehr als Kategorie auf. Für neue Konfigurationen aktivieren Sie GitHub Secret Protection for Azure DevOps für das Repository."
+    },
+    "en": {
+      "question": "This question refers to the earlier version of the Microsoft Security DevOps extension that included CredScan.\n\nYou have an Azure subscription named Sub1 and an Azure DevOps organization named AzDO1. AzDO1 uses Microsoft Defender for Cloud and contains a project that has a YAML pipeline named Pipeline1.\n\nPipeline1 sends details of discovered open source software vulnerabilities to Defender for Cloud. You need to configure Pipeline1 to also send the results of secret scanning to Defender for Cloud.\n\nHow should you complete the following YAML snippet in Pipeline1? Select the appropriate option for each field.\n\n- task: MicrosoftSecurityDevOps@1\n  [Field 1]\n    [Field 2] 'secrets'\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "categories:",
+        "B": "inputs:",
+        "C": "outputs:",
+        "D": "categories:",
+        "E": "inputs:",
+        "F": "outputs:"
+      },
+      "answer": "B,D",
+      "explanation": "Field 1 (B) – The inputs: section contains the parameters for the MicrosoftSecurityDevOps@1 task.\n\nField 2 (D) – The indented categories: parameter selects which checks to run. In the configuration shown, categories: 'secrets' selects secret scanning.\n\nCurrent guidance – Microsoft deprecated CredScan in the Azure DevOps extension on September 20, 2023. The current documentation no longer lists 'secrets' as a category. For new configurations, enable GitHub Secret Protection for Azure DevOps on the repository."
+    }
+  },
+  {
+    "id": 374,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/374-original.png",
+    "imageRole": "solution",
+    "imageAlt": "Original KQL answer area with inner and IdentityInfo selected. The original query includes event 4625 and uses SubjectUserSid.",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement mit den folgenden Ressourcen:\n\n• Eine virtuelle Maschine namens VM1, auf der Windows Server ausgeführt wird.\n• Ein Microsoft Sentinel-Arbeitsbereich namens Sentinel1, in dem die Analyse des Benutzer- und Entitätsverhaltens (UEBA) aktiviert ist.\n\nEine geplante Analyseregel namens Rule1 überwacht Anmeldeversuche auf VM1. Sie müssen Rule1 so anpassen, dass sie erkennt, wenn sich ein Benutzer aus einer anderen Abteilung als der IT-Abteilung Ihres Unternehmens erfolgreich an VM1 anmeldet.\n\nDie Lösung soll UEBA-Daten nutzen, eine möglichst hohe Abfrageleistung erzielen und möglichst wenige Fehlalarme auslösen.\n\nWie vervollständigen Sie die Regeldefinition? Wählen Sie für jedes Feld die passende Option aus.\n\nSecurityEvent\n| where EventID == 4624 and Computer == \"VM1\"\n| join kind=[Feld 1] (\n    [Feld 2]\n    | summarize arg_max(TimeGenerated, AccountSID, Department) by AccountObjectId\n    | where isnotempty(AccountSID) and isnotempty(Department) and Department !~ \"IT\"\n    | project AccountSID, Department\n) on $left.TargetUserSid == $right.AccountSID\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert. Die vorgegebenen Teile der Abfrage wurden gegenüber dem Originalbild korrigiert.",
+      "optionen": {
+        "A": "anti",
+        "B": "fullouter",
+        "C": "inner",
+        "D": "BehaviorAnalytics",
+        "E": "IdentityInfo",
+        "F": "SigninLogs"
+      },
+      "antwort": "C,E",
+      "erklärung": "Feld 1 (C) – inner liefert nur Anmeldungen, deren Benutzer-SID mit einem der gefilterten Konten übereinstimmt. anti würde gerade diese Treffer ausschließen. fullouter würde auch Konten ohne Anmeldung und Anmeldungen ohne passende Identität liefern.\n\nFeld 2 (E) – IdentityInfo enthält die von UEBA synchronisierten Kontodaten einschließlich AccountSID und Department. arg_max wählt pro Konto den neuesten verfügbaren Eintrag aus. Erst danach wird die Abteilung geprüft. So löst ein früherer Eintrag aus einer anderen Abteilung nach einem Wechsel in die IT keinen Fehlalarm aus. Die Filter und die Spaltenauswahl reduzieren die Datenmenge vor dem Join.\n\nKorrektur zum Originalbild – Ereignis 4624 erfasst erfolgreiche Anmeldungen, 4625 fehlgeschlagene Versuche. Bei 4624 bezeichnet TargetUserSid das angemeldete Konto. SubjectUserSid kann beispielsweise der SID des Systemkontos entsprechen, das die Anmeldung ausgelöst hat. Eine leere Abteilungsangabe reicht für einen Treffer nicht aus. Der Vergleich mit „IT“ ignoriert die Groß- und Kleinschreibung."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains the following resources:\n\n• A virtual machine named VM1 that runs Windows Server.\n• A Microsoft Sentinel workspace named Sentinel1 that has User and Entity Behavior Analytics (UEBA) enabled.\n\nYou have a scheduled query rule named Rule1 that tracks sign-in attempts to VM1. You need to update Rule1 to detect when a user from outside your company's IT department successfully signs in to VM1.\n\nThe solution must use UEBA results, maximize query performance, and minimize false positives.\n\nHow should you complete the rule definition? Select the appropriate option for each field.\n\nSecurityEvent\n| where EventID == 4624 and Computer == \"VM1\"\n| join kind=[Field 1] (\n    [Field 2]\n    | summarize arg_max(TimeGenerated, AccountSID, Department) by AccountObjectId\n    | where isnotempty(AccountSID) and isnotempty(Department) and Department !~ \"IT\"\n    | project AccountSID, Department\n) on $left.TargetUserSid == $right.AccountSID\n\nNOTE: Each correct selection is worth one point. The fixed parts of the original query have been corrected.",
+      "options": {
+        "A": "anti",
+        "B": "fullouter",
+        "C": "inner",
+        "D": "BehaviorAnalytics",
+        "E": "IdentityInfo",
+        "F": "SigninLogs"
+      },
+      "answer": "C,E",
+      "explanation": "Field 1 (C) – inner returns only sign-ins whose user SID matches an account in the filtered set. An anti join would exclude those matches. A fullouter join would also return accounts without sign-ins and sign-ins without matching identities.\n\nField 2 (E) – IdentityInfo contains the account data synchronized by UEBA, including AccountSID and Department. arg_max selects the latest available record for each account before the department filter runs. This prevents a previous department assignment from triggering an alert after a user transfers to IT. Filtering rows and selecting only the required columns reduces the data processed by the join.\n\nCorrection to the original image – Event 4624 records a successful sign-in, while 4625 records a failed attempt. For event 4624, TargetUserSid identifies the account that signed in. SubjectUserSid can identify the system account that initiated the sign-in. The query excludes accounts with an unknown department and compares the department to IT without regard to case."
+    }
+  },
+  {
+    "id": 375,
     "type": "hotspot",
     "optionGroups": [
       "ABCD",
       "EFGH"
     ],
-    "image": "sc-200/344-original.png",
+    "image": "sc-200/375-original.png",
     "imageRole": "solution",
+    "imageAlt": "The original answer area displays DeviceId in both dropdowns. The Microsoft Learn example uses ReportId in both fields.",
     "de": {
-      "frage": "Sie haben einen Microsoft Sentinel-Arbeitsbereich mit einer benutzerdefinierten Arbeitsmappe.\n\nSie benötigen eine Abfrage, die Sicherheitsereignisse zusammenfasst. Die Lösung muss folgende Anforderungen erfüllen:\n\n• Ermitteln Sie die Anzahl der Sicherheitsereignisse, die in den letzten sieben Tagen erfasst wurden.\n• Stellen Sie die Anzahl der Ereignisse pro Tag in einem Diagramm dar.\n\nWie vervollständigen Sie die Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\nSecurityEvent\n| summarize count() by [Feld 1]([Feld 2], 7d)\n| render timechart\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert. Die beiden Felder werden gemäß der Vorlage bewertet. Die feste Zeitangabe in der Vorlage ist fehlerhaft.",
+      "frage": "Sie verfügen über ein Microsoft 365-Abonnement, das Microsoft Defender XDR verwendet.\n\nSie müssen eine benutzerdefinierte Erkennungsregel erstellen, die Geräte identifiziert, für die in den letzten 24 Stunden mehr als fünf Antiviruserkennungen erfasst wurden.\n\nWie vervollständigen Sie die KQL-Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\nDeviceEvents\n| where ingestion_time() > ago(1d)\n| where ActionType == \"AntivirusDetection\"\n| summarize (Timestamp, [Feld 1]) = arg_max(Timestamp, [Feld 2]), count() by DeviceId\n| where count_ > 5\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
       "optionen": {
-        "A": "bin",
-        "B": "coalesce",
-        "C": "extract",
-        "D": "max_of",
-        "E": "Account",
-        "F": "EventID",
-        "G": "ProcessId",
+        "A": "DeviceId",
+        "B": "InitiatingProcessAccountObjectId",
+        "C": "ReportId",
+        "D": "TimeGenerated",
+        "E": "DeviceId",
+        "F": "InitiatingProcessAccountObjectId",
+        "G": "ReportId",
         "H": "TimeGenerated"
       },
-      "antwort": "A,H",
-      "erklärung": "Feld 1 (A) – bin gruppiert Zeitstempel in gleich große Intervalle.\nFeld 2 (H) – TimeGenerated ist die einzige angebotene Zeitspalte. Sie gibt an, wann das Ereignis an der Quelle entstanden ist.\n\nFehler in der Vorlage: bin(TimeGenerated, 7d) bildet Siebentagesintervalle. Die Abfrage enthält weder eine Tagesgruppierung noch einen Filter für die letzten sieben Tage. Keine Kombination der angebotenen Optionen erfüllt beide Anforderungen vollständig.\n\nFür die Auswertung nach Erfassungszeit liefert ingestion_time() den ungefähren Zeitpunkt der Aufnahme in UTC. Der Filter begrenzt die Daten auf die letzten sieben Tage. bin(IngestedAt, 1d) gruppiert sie nach UTC-Kalendertag.\n\nSecurityEvent\n| extend IngestedAt = ingestion_time()\n| where IngestedAt >= ago(7d)\n| summarize EventCount = count() by Day = bin(IngestedAt, 1d)\n| order by Day asc\n| render timechart"
+      "antwort": "C,G",
+      "erklärung": "Feld 1 (C) – ReportId ist der Name der zweiten Ergebnisspalte neben Timestamp. DeviceId ist durch die Gruppierung nach Gerät bereits im Ergebnis enthalten.\n\nFeld 2 (G) – arg_max(Timestamp, ReportId) wählt für jedes Gerät das Ereignis mit dem neuesten Zeitstempel aus und gibt die zugehörige ReportId zurück. So stammen beide Werte aus demselben Ereignis.\n\nDer Zeitfilter berücksichtigt Ereignisse, die in den letzten 24 Stunden eingegangen sind. count() zählt die Antiviruserkennungen pro Gerät. Bei genau fünf Erkennungen entfällt das Gerät, ab sechs erscheint es im Ergebnis.\n\nIm Originalbild ist zweimal DeviceId ausgewählt. Die Beispielabfrage von Microsoft Learn verwendet in beiden Feldern ReportId."
     },
     "en": {
-      "question": "You have a Microsoft Sentinel workspace that contains a custom workbook.\n\nYou need to query for a summary of security events. The solution must meet the following requirements:\n\n• Identify the number of security events ingested during the past week.\n• Display the count of events by day in a chart.\n\nHow should you complete the query? To answer, select the appropriate options in the answer area.\n\nSecurityEvent\n| summarize count() by [Field 1]([Field 2], 7d)\n| render timechart\n\nNOTE: Each correct selection is worth one point. The two fields are scored according to the original answer key. The fixed time interval in the template is incorrect.",
+      "question": "You have a Microsoft 365 subscription that uses Microsoft Defender XDR.\n\nYou need to create a custom detection rule that will identify devices that had more than five antivirus detections within the last 24 hours.\n\nHow should you complete the KQL query? Select the appropriate option for each field.\n\nDeviceEvents\n| where ingestion_time() > ago(1d)\n| where ActionType == \"AntivirusDetection\"\n| summarize (Timestamp, [Field 1]) = arg_max(Timestamp, [Field 2]), count() by DeviceId\n| where count_ > 5\n\nNOTE: Each correct selection is worth one point.",
       "options": {
-        "A": "bin",
-        "B": "coalesce",
-        "C": "extract",
-        "D": "max_of",
-        "E": "Account",
-        "F": "EventID",
-        "G": "ProcessId",
+        "A": "DeviceId",
+        "B": "InitiatingProcessAccountObjectId",
+        "C": "ReportId",
+        "D": "TimeGenerated",
+        "E": "DeviceId",
+        "F": "InitiatingProcessAccountObjectId",
+        "G": "ReportId",
         "H": "TimeGenerated"
       },
-      "answer": "A,H",
-      "explanation": "Field 1 (A) – bin groups timestamps into equal intervals.\nField 2 (H) – TimeGenerated is the only timestamp offered. It represents when the event was generated at the source.\n\nThe original template has an error. bin(TimeGenerated, 7d) groups events into seven-day intervals. The query neither groups by day nor filters for the past seven days. No combination of the available options fully meets both requirements.\n\nFor counts by ingestion time, ingestion_time() returns the approximate UTC time of ingestion. The filter selects the last seven days, and bin(IngestedAt, 1d) groups the results by UTC calendar day.\n\nSecurityEvent\n| extend IngestedAt = ingestion_time()\n| where IngestedAt >= ago(7d)\n| summarize EventCount = count() by Day = bin(IngestedAt, 1d)\n| order by Day asc\n| render timechart"
+      "answer": "C,G",
+      "explanation": "Field 1 (C) – ReportId names the second output column alongside Timestamp. Grouping by DeviceId already includes the device identifier in the results.\n\nField 2 (G) – arg_max(Timestamp, ReportId) selects the event with the latest timestamp for each device and returns its ReportId. This keeps both values tied to the same event.\n\nThe time filter includes events ingested in the last 24 hours. count() counts antivirus detections per device. A device with exactly five detections is excluded. A device with six or more is included.\n\nThe original image shows DeviceId selected twice. The Microsoft Learn example uses ReportId in both fields."
+    }
+  },
+  {
+    "id": 376,
+    "type": "hotspot",
+    "optionGroups": [
+      "AB",
+      "CD",
+      "EF"
+    ],
+    "paragraphImages": {
+      "1": {
+        "src": "sc-200/376-tables.png",
+        "alt": {
+          "de": "Table1 hat den Tabellenplan Basic. Für die interaktive Aufbewahrung und die Gesamtaufbewahrung gilt jeweils der Standardwert. Table2 hat den Plan Analytics, die standardmäßige interaktive Aufbewahrung und eine Gesamtaufbewahrung von 365 Tagen.",
+          "en": "Table1 uses the Basic plan with default interactive and total retention. Table2 uses the Analytics plan with default interactive retention and 365 days of total retention."
+        }
+      },
+      "2": {
+        "src": "sc-200/376-queries.png",
+        "alt": {
+          "de": "Query1: Table1 | where TimeGenerated >= ago(15) | summarize count()\nQuery2: Table2 | where TimeGenerated >= ago(120) | summarize count()\nQuery3: Table1 | where TimeGenerated >= ago(45)",
+          "en": "Query1: Table1 | where TimeGenerated >= ago(15) | summarize count()\nQuery2: Table2 | where TimeGenerated >= ago(120) | summarize count()\nQuery3: Table1 | where TimeGenerated >= ago(45)"
+        }
+      }
+    },
+    "image": "sc-200/376-original.png",
+    "imageAlt": "Original answer area with unselected Yes and No options for the three statements about Query1, Query2, and Query3.",
+    "de": {
+      "frage": "Sie verfügen über einen Microsoft Sentinel-Arbeitsbereich mit einer standardmäßigen Datenaufbewahrung von 30 Tagen. Er enthält die beiden benutzerdefinierten Tabellen mit den folgenden Einstellungen.\n\nIn den letzten 365 Tagen wurden in jede Tabelle täglich zwei Datensätze aufgenommen. Sie erstellen die folgenden KQL-Abfragen für die Verwendung in Analyseregeln.\n\nDie Zahlen in ago() stehen im Bild für Tage. Beurteilen Sie für jede Aussage, ob die genannte Änderung für die direkte Verwendung der Tabelle in einer Analyseregel erforderlich ist. Wählen Sie „Ja“ oder „Nein“.\n\n1. Damit Query1 den Wert 30 zurückgibt, müssen Sie den Tabellenplan von Table1 auf Analytics ändern.\n2. Damit Query2 den Wert 240 zurückgibt, müssen Sie die Gesamtaufbewahrung von Table2 auf 120 Tage ändern.\n3. Damit Query3 90 Zeilen zurückgibt, müssen Sie die Gesamtaufbewahrung von Table1 auf 45 Tage ändern.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Ja",
+        "B": "Nein",
+        "C": "Ja",
+        "D": "Nein",
+        "E": "Ja",
+        "F": "Nein"
+      },
+      "antwort": "A,D,F",
+      "erklärung": "Aussage 1 (A) – Ja. Eine Sentinel-Analyseregel kann Table1 nur im Plan Analytics direkt abfragen. Eine interaktive Abfrage in Log Analytics könnte die 30 Datensätze aus 15 Tagen auch im Plan Basic zählen. Für die Regel ist der Planwechsel erforderlich, reicht allein aber nicht aus.\n\nAussage 2 (D) – Nein. Table2 bewahrt die Daten bereits 365 Tage auf. Eine Verkürzung auf 120 Tage würde die interaktive Aufbewahrung von 30 Tagen unverändert lassen. Um alle 240 Datensätze direkt in Log Analytics zu zählen, verlängern Sie die interaktive Aufbewahrung auf mindestens 120 Tage.\n\nAussage 3 (F) – Nein. Die direkte Abfrage von Table1 im Plan Basic ist auf 30 Tage begrenzt. Eine Gesamtaufbewahrung von 45 Tagen allein macht die 90 Zeilen für die Regel nicht verfügbar. Für die direkte Abfrage benötigen Sie den Plan Analytics und mindestens 45 Tage interaktive Aufbewahrung. Bereits gelöschte Daten lassen sich dadurch nicht wiederherstellen.\n\nGrenzen der Vorlage – In KQL lauten die Zeitangaben ago(15d), ago(120d) und ago(45d). Geplante Sentinel-Regeln erlauben höchstens 14 Tage Rückblick und benötigen TimeGenerated im Ergebnis. Query1 und Query2 geben mit summarize count() nur die Anzahl zurück. Die dargestellten Abfragen sind daher keine direkt einsetzbaren geplanten Regeln."
+    },
+    "en": {
+      "question": "You have a Microsoft Sentinel workspace that has a default data retention period of 30 days. The workspace contains two custom tables with the following settings.\n\nEach table ingested two records per day during the past 365 days. You build the following KQL statements for use in analytics rules.\n\nThe numbers in ago() in the image represent days. For each statement, decide whether the specified change is required to use the table directly in an analytics rule. Select Yes or No.\n\n1. For Query1 to return a value of 30, you must change the table plan of Table1 to Analytics.\n2. For Query2 to return a value of 240, you must change the total retention period of Table2 to 120 days.\n3. For Query3 to return 90 rows, you must change the total retention period of Table1 to 45 days.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Yes",
+        "B": "No",
+        "C": "Yes",
+        "D": "No",
+        "E": "Yes",
+        "F": "No"
+      },
+      "answer": "A,D,F",
+      "explanation": "Statement 1 (A) – Yes. A Sentinel analytics rule can query Table1 directly only on the Analytics plan. An interactive Log Analytics query could count the 30 records from 15 days on the Basic plan. The rule requires a plan change, but that change alone is insufficient.\n\nStatement 2 (D) – No. Table2 already retains data for 365 days. Reducing total retention to 120 days would leave interactive retention at 30 days. To count all 240 records directly in Log Analytics, extend interactive retention to at least 120 days.\n\nStatement 3 (F) – No. Direct queries against Table1 on the Basic plan are limited to 30 days. Setting total retention to 45 days alone would not make the 90 rows available to the rule. Direct access requires the Analytics plan and at least 45 days of interactive retention. These changes cannot recover data already deleted.\n\nLimitations of the example – The KQL time expressions should be ago(15d), ago(120d), and ago(45d). Scheduled Sentinel rules allow a maximum lookback of 14 days and require TimeGenerated in the results. Query1 and Query2 return only the count after summarize count(). The queries shown therefore need further changes before they can run as scheduled rules."
+    }
+  },
+  {
+    "id": 377,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCD",
+      "EFGH"
+    ],
+    "image": "sc-200/377-original.png",
+    "imageRole": "solution",
+    "imageAlt": "The original answer area shows distinct DeviceId before the join and project Timestamp, DeviceId, ReportId after the time filter.",
+    "de": {
+      "frage": "Sie verfügen über ein Microsoft 365 E5-Abonnement, das Microsoft Defender for Endpoint verwendet.\n\nSie müssen eine Erkennungsregel erstellen, die folgende Anforderungen erfüllt:\n\n• Die Regel wird ausgelöst, wenn ein Gerät mit kritischen Softwareschwachstellen innerhalb der letzten Stunde aktiv war.\n• Die Regel begrenzt die Anzahl doppelter Ergebnisse.\n\nWie vervollständigen Sie die KQL-Abfrage? Wählen Sie für jedes Feld die passende Option aus.\n\nDeviceTvmSoftwareVulnerabilities\n| where VulnerabilitySeverityLevel == 'Critical'\n[Feld 1]\n| join kind=inner DeviceInfo on DeviceId\n| where Timestamp between (now(-1h)..now())\n[Feld 2]\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "| distinct CveId",
+        "B": "| distinct DeviceId",
+        "C": "| project-away CveId",
+        "D": "| project-keep DeviceId",
+        "E": "| distinct DeviceId",
+        "F": "| distinct DeviceId, ReportId",
+        "G": "| project Timestamp, DeviceId, ReportId",
+        "H": "| summarize count() by DeviceId, ReportId"
+      },
+      "antwort": "B,G",
+      "erklärung": "Feld 1 (B) – Mit distinct DeviceId geht jedes Gerät nur einmal in die linke Seite des Joins ein, auch wenn es mehrere kritische Schwachstellen hat. project-keep DeviceId würde die Spaltenauswahl einschränken, aber doppelte Zeilen beibehalten.\n\nFeld 2 (G) – Der Zeitfilter berücksichtigt nur DeviceInfo-Einträge aus der letzten Stunde. Mit project Timestamp, DeviceId, ReportId erhält die benutzerdefinierte Erkennungsregel den Zeitstempel, die Geräte-ID und die Berichts-ID des jeweiligen Ereignisses. Bei allen anderen Optionen für Feld 2 fehlt der Zeitstempel.\n\nLiegen für ein Gerät mehrere DeviceInfo-Einträge aus der letzten Stunde vor, kann es weiterhin mehrfach im Ergebnis erscheinen. Die Abfrage begrenzt Duplikate, die durch mehrere Schwachstellen entstehen."
+    },
+    "en": {
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender for Endpoint.\n\nYou need to create a detection rule that meets the following requirements:\n\n• The rule is triggered when a device that has critical software vulnerabilities was active during the last hour.\n• The rule limits the number of duplicate results.\n\nHow should you complete the KQL query? Select the appropriate option for each field.\n\nDeviceTvmSoftwareVulnerabilities\n| where VulnerabilitySeverityLevel == 'Critical'\n[Field 1]\n| join kind=inner DeviceInfo on DeviceId\n| where Timestamp between (now(-1h)..now())\n[Field 2]\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "| distinct CveId",
+        "B": "| distinct DeviceId",
+        "C": "| project-away CveId",
+        "D": "| project-keep DeviceId",
+        "E": "| distinct DeviceId",
+        "F": "| distinct DeviceId, ReportId",
+        "G": "| project Timestamp, DeviceId, ReportId",
+        "H": "| summarize count() by DeviceId, ReportId"
+      },
+      "answer": "B,G",
+      "explanation": "Field 1 (B) – distinct DeviceId keeps one row per device on the left side of the join, even if a device has several critical vulnerabilities. Using project-keep DeviceId would limit the columns but preserve duplicate rows.\n\nField 2 (G) – The time filter selects DeviceInfo records from the last hour. The project Timestamp, DeviceId, ReportId operator returns the timestamp, device ID, and report ID of each matching event for the custom detection rule. Every other option for Field 2 omits the timestamp.\n\nA device can still appear more than once if it has several DeviceInfo records in the last hour. The query limits duplicates caused by multiple vulnerabilities on the same device."
+    }
+  },
+  {
+    "id": 378,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/378-original.png",
+    "imageRole": "solution",
+    "imageAlt": "Original dropdowns for the Microsoft Entra role and the role for WS1. The least-privilege choices are Security Administrator and Microsoft Sentinel Contributor.",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement mit einem Benutzer namens User1 und einem Microsoft Sentinel-Arbeitsbereich namens WS1.\n\nSie müssen sicherstellen, dass User1 die Analyse des Benutzer- und Entitätsverhaltens (UEBA) für WS1 aktivieren kann. Die Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche Rollen sollten Sie User1 zuweisen? Wählen Sie in Feld 1 die Microsoft Entra-Rolle und in Feld 2 die Rolle für den Arbeitsbereich WS1 aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert. Gehen Sie davon aus, dass User1 auf der Ressourcengruppe von WS1 bereits die Rolle Log Analytics Contributor besitzt.",
+      "optionen": {
+        "A": "Global Administrator",
+        "B": "Security Administrator",
+        "C": "Security Operator",
+        "D": "Contributor",
+        "E": "Microsoft Sentinel Automation Contributor",
+        "F": "Microsoft Sentinel Contributor"
+      },
+      "antwort": "B,F",
+      "erklärung": "Feld 1 (B) – Security Administrator gewährt im Microsoft Entra-Mandanten die für die Aktivierung von UEBA erforderlichen Berechtigungen. Security Operator reicht dafür nicht aus. Global Administrator würde zu weitreichende Rechte gewähren.\n\nFeld 2 (F) – Weisen Sie User1 die Rolle Microsoft Sentinel Contributor direkt für WS1 zu. Die allgemeine Rolle Contributor gewährt umfassendere Rechte und ist für die alternative Konfiguration erst ab der Ressourcengruppe vorgesehen. Microsoft Sentinel Automation Contributor dient dem Sentinel-Dienst zur Einbindung von Playbooks in Automatisierungsregeln.\n\nFür die von Microsoft empfohlene Kombination mit den geringsten Rechten ist zusätzlich Log Analytics Contributor auf der Ressourcengruppe von WS1 erforderlich. Da das Originalbild dafür kein Feld enthält, setzt diese Variante die Zuweisung voraus."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains a user named User1 and a Microsoft Sentinel workspace named WS1.\n\nYou need to ensure that User1 can enable User and Entity Behavior Analytics (UEBA) for WS1. The solution must follow the principle of least privilege.\n\nWhich roles should you assign to User1? Select the Microsoft Entra role in Field 1 and the role for the WS1 workspace in Field 2.\n\nNOTE: Each correct selection is worth one point. Assume that User1 already has the Log Analytics Contributor role on the resource group that contains WS1.",
+      "options": {
+        "A": "Global Administrator",
+        "B": "Security Administrator",
+        "C": "Security Operator",
+        "D": "Contributor",
+        "E": "Microsoft Sentinel Automation Contributor",
+        "F": "Microsoft Sentinel Contributor"
+      },
+      "answer": "B,F",
+      "explanation": "Field 1 (B) – Security Administrator provides the Microsoft Entra tenant permissions required to enable UEBA. Security Operator is insufficient. Global Administrator grants more privileges than necessary.\n\nField 2 (F) – Assign Microsoft Sentinel Contributor to User1 directly on WS1. The general Contributor role grants broader permissions and requires at least resource group scope for the alternative configuration. Microsoft Sentinel Automation Contributor is intended for the Sentinel service to add playbooks to automation rules.\n\nMicrosoft's least-privilege configuration also requires Log Analytics Contributor on the resource group containing WS1. The original answer area has no field for this assignment, so this version assumes it is already in place."
+    }
+  },
+  {
+    "id": 379,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/379-original.png",
+    "imageRole": "solution",
+    "imageAlt": "Original answer area with Add an environment selected in Defender for Cloud and Install an extension selected in AzDO1.",
+    "de": {
+      "frage": "Diese Frage bezieht sich auf die frühere Integration von CredScan in Azure Pipelines.\n\nSie verfügen über ein Azure-Abonnement namens Sub1, das Microsoft Defender for Cloud verwendet, und eine Azure DevOps-Organisation namens AzDO1.\n\nSie müssen Sub1 und AzDO1 miteinander verbinden. Die Lösung muss folgende Anforderungen erfüllen:\n\n• In Pipelines offengelegte Geheimnisse mithilfe von Defender for Cloud erkennen.\n• Den Verwaltungsaufwand minimieren.\n\nWelche Aktion sollten Sie jeweils ausführen? Wählen Sie in Feld 1 die Aktion in Defender for Cloud und in Feld 2 die Aktion in AzDO1 aus.",
+      "optionen": {
+        "A": "Eine Umgebung hinzufügen.",
+        "B": "Die Workflowautomatisierung konfigurieren.",
+        "C": "Einen Plan aktivieren.",
+        "D": "OAuth konfigurieren.",
+        "E": "Sicherheitsrichtlinien konfigurieren.",
+        "F": "Eine Erweiterung installieren."
+      },
+      "antwort": "A,F",
+      "erklärung": "Feld 1 (A) – Fügen Sie in den Umgebungseinstellungen von Defender for Cloud eine Azure DevOps-Umgebung hinzu. Wählen Sie Sub1 für den Konnektor aus und autorisieren Sie den Zugriff auf AzDO1.\n\nFeld 2 (F) – Bei der früheren Lösung installierten Sie die Erweiterung Microsoft Security DevOps in AzDO1. Anschließend konnten Sie CredScan über die zugehörige Pipelineaufgabe ausführen. OAuth ermöglicht den Zugriff auf die Organisation und führt selbst keine Scans durch.\n\nAktueller Stand – Microsoft hat CredScan in dieser Erweiterung am 20. September 2023 als veraltet eingestuft. Für die Suche nach Geheimnissen in eingecheckten Dateien wie Pipeline-YAML können Sie GitHub Secret Protection for Azure DevOps zentral für AzDO1 aktivieren. Defender for Cloud zeigt die Ergebnisse der verbundenen Repositorys an. Die Repositoryprüfung erfasst keine Geheimnisse, die ausschließlich in Laufzeitprotokollen erscheinen."
+    },
+    "en": {
+      "question": "This question refers to the former CredScan integration with Azure Pipelines.\n\nYou have an Azure subscription named Sub1 that uses Microsoft Defender for Cloud. You have an Azure DevOps organization named AzDO1.\n\nYou need to integrate Sub1 and AzDO1. The solution must meet the following requirements:\n\n• Detect secrets exposed in pipelines by using Defender for Cloud.\n• Minimize administrative effort.\n\nWhich action should you perform in each environment? Select the action in Defender for Cloud in Field 1 and the action in AzDO1 in Field 2.",
+      "options": {
+        "A": "Add an environment.",
+        "B": "Configure workflow automation.",
+        "C": "Enable a plan.",
+        "D": "Configure OAuth.",
+        "E": "Configure security policies.",
+        "F": "Install an extension."
+      },
+      "answer": "A,F",
+      "explanation": "Field 1 (A) – In Defender for Cloud, open Environment settings and add an Azure DevOps environment. Select Sub1 for the connector and authorize access to AzDO1.\n\nField 2 (F) – The earlier integration used the Microsoft Security DevOps extension installed in AzDO1. Its pipeline task could then run CredScan. OAuth authorizes access to the organization and does not perform secret scanning.\n\nCurrent guidance – Microsoft deprecated CredScan in this extension on September 20, 2023. To detect secrets in committed files such as pipeline YAML, you can enable GitHub Secret Protection for Azure DevOps centrally for AzDO1. Defender for Cloud displays findings from connected repositories. Repository scanning does not cover secrets that appear only in runtime logs."
+    }
+  },
+  {
+    "id": 380,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABC",
+      "DEF"
+    ],
+    "image": "sc-200/380-original.png",
+    "imageRole": "solution",
+    "imageAlt": "The original answer area shows Microsoft Security Code Analysis (MSCA) and Steps selected. The documented Defender for Cloud pipeline integration used Microsoft Security DevOps and Steps.",
+    "de": {
+      "frage": "Diese Frage bezieht sich auf die frühere Integration von CredScan in Azure Pipelines.\n\nSie verfügen über eine Azure DevOps-Organisation, die Microsoft Defender for DevOps verwendet. Die Organisation enthält ein Azure DevOps-Repository namens Repo1 und eine Pipeline namens Pipeline1 in Azure Pipelines. Pipeline1 erstellt aus dem in Repo1 gespeicherten Code einen Build und stellt ihn bereit.\n\nSie müssen sicherstellen, dass Microsoft Defender for Cloud den Code in Repo1 bei jeder Ausführung von Pipeline1 auf offengelegte Geheimnisse prüfen kann.\n\nWas sollten Sie in der Organisation installieren und in welchem Abschnitt der YAML-Datei von Pipeline1 sollten Sie die Scanaufgabe hinzufügen? Wählen Sie in Feld 1 die Erweiterung und in Feld 2 den YAML-Abschnitt aus.\n\nHinweis: Jede richtige Auswahl ist einen Punkt wert.",
+      "optionen": {
+        "A": "Secure DevOps Kit for Azure (AzSK)",
+        "B": "Die Erweiterung Microsoft Security Code Analysis (MSCA)",
+        "C": "Die Erweiterung Microsoft Security DevOps",
+        "D": "Inputs",
+        "E": "Jobs",
+        "F": "Steps"
+      },
+      "antwort": "C,F",
+      "erklärung": "Feld 1 (C) – Die Erweiterung Microsoft Security DevOps stellte die Pipelineaufgabe MicrosoftSecurityDevOps@1 bereit. Diese konnte früher CredScan ausführen. Im Originalbild ist Microsoft Security Code Analysis (MSCA) markiert. Microsoft hat den Betrieb von MSCA am 26. Februar 2024 eingestellt.\n\nFeld 2 (F) – Fügen Sie die Aufgabe unter steps: im Job ein, der den Code aus Repo1 auscheckt. Der Abschnitt jobs: definiert die Jobs, während inputs: die Parameter einer Aufgabe enthält.\n\nAktueller Stand – Microsoft hat CredScan in der Microsoft Security DevOps-Erweiterung am 20. September 2023 als veraltet eingestuft. Heute können Sie GitHub Secret Protection for Azure DevOps für Repo1 aktivieren. Die Prüfung des Repositorys startet automatisch und läuft unabhängig von Pipeline1. Defender for Cloud zeigt die Ergebnisse für das verbundene Repository an."
+    },
+    "en": {
+      "question": "This question refers to the former CredScan integration with Azure Pipelines.\n\nYou have an Azure DevOps organization that uses Microsoft Defender for DevOps. The organization contains an Azure DevOps repository named Repo1 and an Azure Pipelines pipeline named Pipeline1. Pipeline1 is used to build and deploy code stored in Repo1.\n\nYou need to ensure that when Pipeline1 runs, Microsoft Defender for Cloud can perform secret scanning of the code in Repo1.\n\nWhat should you install in the organization, and where should you add the scanning task in the YAML file of Pipeline1? Select the extension in Field 1 and the YAML section in Field 2.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Secure DevOps Kit for Azure (AzSK)",
+        "B": "The Microsoft Security Code Analysis (MSCA) extension",
+        "C": "The Microsoft Security DevOps extension",
+        "D": "Inputs",
+        "E": "Jobs",
+        "F": "Steps"
+      },
+      "answer": "C,F",
+      "explanation": "Field 1 (C) – The Microsoft Security DevOps extension provided the MicrosoftSecurityDevOps@1 pipeline task, which previously supported CredScan. The original image highlights Microsoft Security Code Analysis (MSCA). Microsoft discontinued MSCA operations on February 26, 2024.\n\nField 2 (F) – Add the task under steps: in the job that checks out the code from Repo1. The jobs: section defines jobs, while inputs: supplies parameters to a task.\n\nCurrent guidance – Microsoft deprecated CredScan in the Microsoft Security DevOps extension on September 20, 2023. Today, enabling GitHub Secret Protection for Azure DevOps on Repo1 automatically starts repository scanning independently of Pipeline1. Defender for Cloud displays the findings for the connected repository."
+    }
+  },
+  {
+    "id": 381,
+    "type": "hotspot",
+    "optionGroups": [
+      "ABCDEF",
+      "GHIJKL"
+    ],
+    "image": "sc-200/381-original.png",
+    "imageAlt": "Six available roles and two empty answer fields for User1 and User2.",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement mit zwei Benutzern namens User1 und User2 sowie einem Microsoft Sentinel-Arbeitsbereich namens workspace1.\n\nDie Benutzer müssen in workspace1 die folgenden Aufgaben ausführen können:\n\n• User1 muss Vorfälle schließen und Benutzern zuweisen können.\n• User2 muss Analyseregeln ändern können.\n\nDie Lösung muss dem Prinzip der geringsten Rechte entsprechen.\n\nWelche Rolle sollten Sie jedem Benutzer zuweisen? Wählen Sie in Feld 1 die Rolle für User1 und in Feld 2 die Rolle für User2 aus. Jede Rolle kann einmal, mehrmals oder gar nicht verwendet werden.\n\nHinweis: Jede richtige Zuordnung ist einen Punkt wert.",
+      "optionen": {
+        "A": "Contributor",
+        "B": "Microsoft Sentinel Automation Contributor",
+        "C": "Microsoft Sentinel Contributor",
+        "D": "Microsoft Sentinel Reader",
+        "E": "Microsoft Sentinel Responder",
+        "F": "Reader",
+        "G": "Contributor",
+        "H": "Microsoft Sentinel Automation Contributor",
+        "I": "Microsoft Sentinel Contributor",
+        "J": "Microsoft Sentinel Reader",
+        "K": "Microsoft Sentinel Responder",
+        "L": "Reader"
+      },
+      "antwort": "E,I",
+      "erklärung": "User1 (E) – Microsoft Sentinel Responder darf Vorfälle verwalten. Damit kann User1 einen Vorfall schließen oder einem anderen Benutzer zuweisen. Microsoft Sentinel Reader erlaubt nur die Anzeige von Vorfällen.\n\nUser2 (I) – Microsoft Sentinel Contributor darf Analyseregeln erstellen und ändern. Microsoft Sentinel Responder fehlen diese Schreibrechte. Die allgemeine Azure-Rolle Contributor würde User2 mehr Berechtigungen gewähren, als für die Aufgabe erforderlich sind."
+    },
+    "en": {
+      "question": "You have an Azure subscription that contains two users named User1 and User2 and a Microsoft Sentinel workspace named workspace1.\n\nYou need to ensure that the users can perform the following tasks in workspace1:\n\n• User1 must be able to dismiss incidents and assign incidents to users.\n• User2 must be able to modify analytics rules.\n\nThe solution must use the principle of least privilege.\n\nWhich role should you assign to each user? Select the role for User1 in Field 1 and the role for User2 in Field 2. Each role may be used once, more than once, or not at all.\n\nNOTE: Each correct selection is worth one point.",
+      "options": {
+        "A": "Contributor",
+        "B": "Microsoft Sentinel Automation Contributor",
+        "C": "Microsoft Sentinel Contributor",
+        "D": "Microsoft Sentinel Reader",
+        "E": "Microsoft Sentinel Responder",
+        "F": "Reader",
+        "G": "Contributor",
+        "H": "Microsoft Sentinel Automation Contributor",
+        "I": "Microsoft Sentinel Contributor",
+        "J": "Microsoft Sentinel Reader",
+        "K": "Microsoft Sentinel Responder",
+        "L": "Reader"
+      },
+      "answer": "E,I",
+      "explanation": "User1 (E) – Microsoft Sentinel Responder can manage incidents. This allows User1 to close incidents and assign them to other users. Microsoft Sentinel Reader only allows User1 to view incidents.\n\nUser2 (I) – Microsoft Sentinel Contributor can create and modify analytics rules. Microsoft Sentinel Responder lacks the required write permissions. The general Azure Contributor role would grant User2 broader permissions than the task requires."
+    }
+  },
+  {
+    "id": 382,
+    "type": "order-list",
+    "image": "sc-200/382-original.png",
+    "imageAlt": "Five available actions for configuring workflow automation and an empty answer area for three ordered steps.",
+    "de": {
+      "frage": "Sie verfügen über ein Azure-Abonnement, das Microsoft Defender for Cloud verwendet.\n\nSie müssen einen Workflow erstellen, der der IT-Abteilung Ihres Unternehmens eine Microsoft Teams-Nachricht sendet, sobald Defender for Cloud eine neue Sicherheitsempfehlung zur Verbesserung des Secure Score generiert.\n\nSie beginnen im Azure-Portal in Defender for Cloud und erstellen die Logik-App im Rahmen der Workflowautomatisierung. Welche drei Aktionen sollten Sie in welcher Reihenfolge ausführen? Wählen Sie die drei Aktionen in der richtigen Reihenfolge aus.",
+      "optionen": {
+        "A": "Die Workflowautomatisierung konfigurieren.",
+        "B": "Eine Azure-Logik-App mit dem Defender for Cloud-Trigger für die Bewertung der Einhaltung gesetzlicher Bestimmungen erstellen.",
+        "C": "Eine Auslösebedingung konfigurieren.",
+        "D": "Eine Azure-Logik-App mit dem Defender for Cloud-Trigger für Sicherheitswarnungen erstellen.",
+        "E": "Eine Azure-Logik-App mit dem Defender for Cloud-Trigger für Sicherheitsempfehlungen erstellen."
+      },
+      "antwort": "A,C,E",
+      "erklärung": "1. (A) Öffnen Sie in Defender for Cloud die Workflowautomatisierung und legen Sie eine neue Automatisierung für das Abonnement an.\n\n2. (C) Wählen Sie Sicherheitsempfehlungen als Ereignistyp und legen Sie fest, welche Empfehlungen den Workflow auslösen sollen. Die Aufgabe bezieht sich auf Empfehlungen, die den Secure Score in Defender for Cloud beeinflussen.\n\n3. (E) Erstellen Sie im Abschnitt „Aktionen“ eine Azure-Logik-App mit dem Trigger für erstellte oder ausgelöste Empfehlungen. Die anderen Trigger reagieren auf Sicherheitswarnungen oder auf Änderungen an Compliancebewertungen.\n\nFügen Sie in der Logik-App die Teams-Aktion „Nachricht in einem Chat oder Kanal posten“ hinzu und wählen Sie den Kanal der IT-Abteilung aus. Speichern Sie die Logik-App, wählen Sie sie in der Workflowautomatisierung aus und speichern Sie die Automatisierung."
+    },
+    "en": {
+      "question": "You have an Azure subscription that uses Microsoft Defender for Cloud.\n\nYou need to create a workflow that sends a Microsoft Teams message to your company's IT department when Defender for Cloud generates a new security recommendation to improve the secure score.\n\nYou start in Defender for Cloud in the Azure portal and create the logic app as part of the workflow automation setup. Which three actions should you perform in sequence? Select the three actions in the correct order.",
+      "options": {
+        "A": "Configure workflow automation.",
+        "B": "Create an Azure logic app that includes the Defender for Cloud regulatory compliance assessment trigger.",
+        "C": "Configure a trigger condition.",
+        "D": "Create an Azure logic app that includes the Defender for Cloud alert trigger.",
+        "E": "Create an Azure logic app that includes a Defender for Cloud recommendation trigger."
+      },
+      "answer": "A,C,E",
+      "explanation": "1. (A) Open Workflow automation in Defender for Cloud and add a new automation for the subscription.\n\n2. (C) Select security recommendations as the event type and specify which recommendations should trigger the workflow. The scenario refers to recommendations that affect the secure score in Defender for Cloud.\n\n3. (E) In the Actions section, create an Azure logic app with the trigger for recommendations being created or triggered. The other triggers respond to security alerts or changes to regulatory compliance assessments.\n\nIn the logic app, add the Microsoft Teams action “Post message in a chat or channel” and select the IT department's channel. Save the logic app, select it in the workflow automation, and save the automation."
     }
   }
 ]

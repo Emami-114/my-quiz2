@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import core1Data from "./core1.json";
 import core2Data from "./core2.json";
 import linuxPlusData from "./linuxPlus.json";
@@ -8,6 +8,7 @@ import pentestData from "./pentest-plus.json";
 import examtopicData from "./examtopic.json";
 import sc200Data from "./sc200.json";
 import sc200NewData from "./sc-200-new.json";
+import sc200New2Data from "./sc-200-new2.json";
 import Sc200CaseStudy from "./components/Sc200CaseStudy";
 import PasswordGate from "./components/PasswordGate";
 import ChangePasswordModal from "./components/ChangePasswordModal";
@@ -104,6 +105,14 @@ const TOPIC_CONFIGS = [
     data: sc200NewData,
   },
   {
+    id: "sc200-new2",
+    nameDe: "SC-200 Neu 2",
+    nameEn: "SC-200 New 2",
+    icon: "🔹",
+    accent: "from-teal-600 to-cyan-600",
+    data: sc200New2Data,
+  },
+  {
     id: "sc200",
     nameDe: "SC-200",
     nameEn: "SC-200",
@@ -178,6 +187,41 @@ function getSavedTopic() {
   return "core1";
 }
 
+function QuizImage({ name, alt, lang, className, onExpand }) {
+  const external = /^https?:\/\//i.test(name);
+  const src = external ? name : `${import.meta.env.BASE_URL}assets/${name}`;
+  const description = typeof alt === "string" ? alt : alt?.[lang] || alt?.en || alt?.de;
+  const image = (
+    <img
+      src={src}
+      alt={description || (lang === "de" ? "Abbildung zur Frage" : "Question diagram")}
+      className={className}
+      onError={({ currentTarget }) => {
+        const fallback = `https://emami-114.github.io/my-quiz2/assets/${name}`;
+        if (!external && currentTarget.getAttribute("src") !== fallback) currentTarget.src = fallback;
+      }}
+    />
+  );
+  if (!onExpand) return image;
+
+  const label = lang === "de" ? "Bild vergrößern" : "Enlarge image";
+  return (
+    <button
+      type="button"
+      title={label}
+      aria-haspopup="dialog"
+      className="block max-w-full cursor-zoom-in rounded-lg hover:ring-2 hover:ring-cyan-400 focus-visible:outline-2 focus-visible:outline-cyan-400"
+      onClick={(event) => onExpand(event.currentTarget.querySelector("img"))}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") event.stopPropagation();
+      }}
+    >
+      <span className="sr-only">{label} </span>
+      {image}
+    </button>
+  );
+}
+
 export default function Quiz() {
   const [activeTopic, setActiveTopic] = useState(() => getSavedTopic());
   const [questions, setQuestions] = useState(() => {
@@ -188,6 +232,8 @@ export default function Quiz() {
   const [selectedAnswers, setSelectedAnswers] = useState([]);
   const [score, setScore] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
+  const imageDialog = useRef(null);
+  const [preview, setPreview] = useState(null);
   const [lang, setLang] = useState("en"); // "en" or "de"
   const [isUnlocked, setIsUnlocked] = useState(() => isAuthenticated());
   const [showPasswordModal, setShowPasswordModal] = useState(false);
@@ -439,11 +485,16 @@ export default function Quiz() {
   // Image source resolution
   const imageName =
     qContent.image || qContent.bild || rawQ?.image || rawQ?.bild || null;
-  const imageUrl = imageName
-    ? imageName.startsWith("http")
-      ? imageName
-      : `${import.meta.env.BASE_URL}assets/${imageName}`
-    : null;
+  const isNewSet = rawQ?._topicId === "sc200-new2";
+  useEffect(() => {
+    // Keep the first exhibit visible when advancing from a long question.
+    if (isUnlocked && isNewSet) window.scrollTo(0, 0);
+  }, [isUnlocked, isNewSet, rawQ?._uid]);
+
+  const expandImage = isNewSet ? (img) => {
+    setPreview({ src: img.src, alt: img.alt, width: img.naturalWidth || img.width });
+    imageDialog.current.showModal();
+  } : undefined;
 
   const questionText = qContent.frage || qContent.question || "Keine Frage vorhanden";
   const paragraphs = questionText.split("\n\n");
@@ -764,15 +815,17 @@ export default function Quiz() {
 
           {/* Question Text */}
           <h1 className="whitespace-pre-wrap break-words text-lg sm:text-xl md:text-2xl font-semibold text-slate-100 mb-6 leading-relaxed">
-            {rawQ?.paragraphImages ? paragraphs.slice(0, imageBreak).map((text, index) => {
+            {rawQ.paragraphImages ? paragraphs.slice(0, imageBreak).map((text, index) => {
               const illustration = rawQ.paragraphImages[index + 1];
               return (
                 <span key={index} className="block mt-6 first:mt-0">
                   {text}
-                  {illustration && (
-                    <img
-                      src={`${import.meta.env.BASE_URL}assets/${illustration.src}`}
-                      alt={illustration.alt[lang] || illustration.alt.en}
+                  {illustration?.src && (
+                    <QuizImage
+                      name={illustration.src}
+                      alt={illustration.alt}
+                      lang={lang}
+                      onExpand={expandImage}
                       className="block mt-3 max-w-full h-auto rounded border border-slate-700"
                     />
                   )}
@@ -782,18 +835,14 @@ export default function Quiz() {
           </h1>
 
           {/* Optional Illustration Image */}
-          {imageUrl && rawQ.imageRole !== "solution" && (
+          {imageName && rawQ.imageRole !== "solution" && (
             <div className="flex justify-center mb-6">
-              <img
-                src={imageUrl}
-                alt={rawQ.imageAlt || "Question diagram"}
-                onError={(e) => {
-                  if (imageName.startsWith("http") || e.currentTarget.src.startsWith("https://emami-114.github.io/my-quiz2/assets/")) return;
-                  // Fallback to GitHub Pages asset hosting if relative image path fails
-                  e.target.onerror = null;
-                  e.target.src = `https://emami-114.github.io/my-quiz2/assets/${imageName}`;
-                }}
-                className="max-h-72 max-w-full whitespace-pre-wrap text-slate-100 rounded-xl border border-slate-700 bg-slate-950/80 p-2 object-contain shadow-lg"
+              <QuizImage
+                name={imageName}
+                alt={rawQ.imageAlt}
+                lang={lang}
+                onExpand={expandImage}
+                className={`${isNewSet ? "h-auto" : "max-h-72"} max-w-full whitespace-pre-wrap text-slate-100 rounded-xl border border-slate-700 bg-slate-950/80 p-2 object-contain shadow-lg`}
               />
             </div>
           )}
@@ -959,10 +1008,12 @@ export default function Quiz() {
                 </span>
               </div>
 
-              {imageUrl && rawQ.imageRole === "solution" && (
-                <img
-                  src={imageUrl}
-                  alt={lang === "de" ? "Markierte Lösung" : "Marked solution"}
+              {imageName && rawQ.imageRole === "solution" && (
+                <QuizImage
+                  name={imageName}
+                  alt={lang === "de" ? "Originalvorlage" : "Original answer area"}
+                  lang={lang}
+                  onExpand={expandImage}
                   className="mt-3 w-full rounded-xl border border-slate-700"
                 />
               )}
@@ -1050,6 +1101,35 @@ export default function Quiz() {
           </div>
         </div>
       </footer>
+
+      {isNewSet && (
+        <dialog
+          ref={imageDialog}
+          aria-label={lang === "de" ? "Bildansicht" : "Image viewer"}
+          className="m-auto max-w-[96vw] rounded-xl bg-slate-900 p-3 text-white shadow-2xl backdrop:bg-black/80"
+          onClose={() => setPreview(null)}
+          onKeyDown={(event) => event.stopPropagation()}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) imageDialog.current.close();
+          }}
+        >
+          <form method="dialog" className="mb-2 flex justify-end">
+            <button type="submit" className="cursor-pointer rounded-lg bg-slate-700 px-3 py-1.5 text-sm font-semibold hover:bg-slate-600">
+              {lang === "de" ? "Schließen" : "Close"} ×
+            </button>
+          </form>
+          {preview && (
+            <div className="max-h-[75dvh] overflow-auto overscroll-contain rounded-lg">
+              <img
+                src={preview.src}
+                alt={preview.alt}
+                className="max-w-none"
+                style={{ width: Math.min(preview.width * 2, 1440) }}
+              />
+            </div>
+          )}
+        </dialog>
+      )}
 
       {/* Password Management Modal */}
       <ChangePasswordModal
