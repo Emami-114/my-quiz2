@@ -311,7 +311,17 @@ export default function Quiz() {
   const isMultipleChoice = correctAnswers.length > 1;
   const isOrdered = rawQ?.type === "order-list";
   const optionGroups = rawQ?.optionGroups;
-  const isCorrect = answersMatch(selectedAnswers, correctAnswers, isOrdered);
+  const answerKeys = useMemo(
+    () => isOrdered && rawQ?.alternativeOrders?.length
+      ? [correctAnswers, ...rawQ.alternativeOrders]
+      : [correctAnswers],
+    [correctAnswers, isOrdered, rawQ]
+  );
+  const isAccepted = useCallback(
+    (selected) => answerKeys.some((key) => answersMatch(selected, key, isOrdered)),
+    [answerKeys, isOrdered]
+  );
+  const isCorrect = isAccepted(selectedAnswers);
   const canCheck = isOrdered || optionGroups
     ? selectedAnswers.length === correctAnswers.length
     : selectedAnswers.length > 0;
@@ -322,7 +332,7 @@ export default function Quiz() {
       if (!rawQ || showAnswer || answersToCheck.length === 0) return;
       setShowAnswer(true);
 
-      if (answersMatch(answersToCheck, correctAnswers, isOrdered)) {
+      if (isAccepted(answersToCheck)) {
         setScore((prev) => prev + 1);
         try {
           const wrong = JSON.parse(localStorage.getItem("wrongAnswers") || "[]");
@@ -353,7 +363,7 @@ export default function Quiz() {
 
       setAnsweredIds((prev) => [...prev, rawQ._uid || rawQ.id]);
     },
-    [rawQ, showAnswer, selectedAnswers, correctAnswers, isOrdered]
+    [rawQ, showAnswer, selectedAnswers, isAccepted]
   );
 
   // Handle option click
@@ -902,8 +912,9 @@ export default function Quiz() {
               );
             }) : optionEntries.map(([key, text]) => {
               const isSelected = selectedAnswers.includes(key);
-              const isCorrectAnswer = correctAnswers.includes(key);
-              const correctPosition = !isOrdered || selectedAnswers.indexOf(key) === correctAnswers.indexOf(key);
+              const isCorrectAnswer = answerKeys.some((answer) => answer.includes(key));
+              const correctPosition = !isOrdered ||
+                answerKeys.some((answer) => answer[selectedAnswers.indexOf(key)] === key);
 
               // Styling calculation based on state
               let btnStyle =
@@ -997,6 +1008,9 @@ export default function Quiz() {
                       ? lang === "de"
                         ? "Richtig! Hervorragend!"
                         : "Correct! Well done!"
+                      : answerKeys.length > 1
+                      ? (lang === "de" ? "Gültige Reihenfolgen: " : "Valid orders: ") +
+                        answerKeys.map((order) => order.join(" → ")).join(lang === "de" ? " oder " : " or ")
                       : lang === "de"
                       ? `Falsch! Richtige Antwort: ${correctAnswers.join(", ")}`
                       : `Incorrect! Correct answer: ${correctAnswers.join(", ")}`}
